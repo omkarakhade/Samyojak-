@@ -13,6 +13,13 @@ import type { InsightCard } from '@/lib/insights'
 const ADMIN_EMAIL = 'omkarakhade083@gmail.com'
 const AI_PLANS = ['Complete']
 
+// One tap for a brand-new account: each sentence creates a real record preview the owner can confirm or cancel.
+const FIRST_STEPS = [
+  'Sold 10 items to Raj at 100 each, he paid',
+  'New lead Sneha, call her on Monday',
+  'Bought 50 units of stock for 20 each from Mehta Traders',
+]
+
 const QUICK_QUESTIONS = [
   'Who has not paid me?',
   'Sales per month',
@@ -1141,6 +1148,17 @@ export default function AIAssistant() {
               <button onClick={chooseNewUser} className="candy-btn px-4 py-2.5 text-sm">I'm new, starting fresh</button>
               <button onClick={chooseMigrate} className="px-4 py-2.5 rounded-xl text-sm font-bold" style={{ background: '#EDE9FE', color: '#6D28D9', border: '2px solid #C4B5FD' }}>I have old data to bring in</button>
             </div>
+            <p className="text-xs font-bold uppercase tracking-wide mt-4 mb-2" style={{ color: '#94A3B8' }}>Not sure what to type? Tap one to see it work</p>
+            <div className="flex flex-wrap gap-2">
+              {FIRST_STEPS.map(s => (
+                <button key={s} onClick={() => { finishWelcome(); sendMessage(s) }}
+                  className="px-3 py-1.5 rounded-full text-xs font-bold"
+                  style={{ background: 'white', color: '#6D28D9', border: '1.5px solid #C4B5FD' }}>
+                  {s}
+                </button>
+              ))}
+            </div>
+            <p className="text-xs mt-2" style={{ color: '#94A3B8' }}>You will see a preview first. Nothing is saved until you confirm, and you can undo it.</p>
           </div>
         )}
 

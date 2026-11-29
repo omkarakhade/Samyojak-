@@ -1,6 +1,6 @@
 import { createSupabaseAdminClient } from '@/lib/supabaseAdmin'
 import { airtableCreateRaw, forgetStoreKind, rowToRecord } from '@/lib/store'
-import { DATA_KEEP_DAYS } from '@/lib/trialLogic'
+import { DATA_KEEP_DAYS, shouldNudgeFirstUse, firstUseNudgeText } from '@/lib/trialLogic'
 
 /**
  * Trial data lifecycle.
@@ -214,4 +214,46 @@ export async function sendTrialNotices(): Promise<{ sent: number; configured: bo
     }
   }
   return { sent, configured: true }
+}
+
+/** One-time nudge to trial users who signed up but never added a record. Uses the same sender as the trial notices. */
+export async function sendFirstUseNudges(): Promise<{ sent: number }> {
+  const key = process.env.RESEND_API_KEY
+  const from = process.env.TRIAL_EMAIL_FROM
+  if (!key || !from) return { sent: 0 }
+
+  const supabase = createSupabaseAdminClient()
+  const { data: subs } = await supabase
+    .from('subscriptions')
+    .select('user_id, email, trial_start_date, notices_sent, subscription_status')
+    .eq('data_store', 'supabase')
+    .eq('subscription_status', 'trial')
+    .is('data_deleted_at', null)
+    .limit(200)
+
+  let sent = 0
+  const text = firstUseNudgeText()
+  for (const s of subs || []) {
+    if (!s.email) continue
+    const startMs = new Date(s.trial_start_date).getTime()
+    const done: Record<string, string> = s.notices_sent || {}
+    const { count } = await supabase.from('records').select('id', { count: 'exact', head: true }).eq('user_id', s.user_id)
+    if (!shouldNudgeFirstUse(startMs, Date.now(), done, count || 0)) continue
+    try {
+      const html = '<div style="font-family:sans-serif;max-width:520px">' +
+        text.body.split('\n\n').map(p => `<p>${p}</p>`).join('') +
+        '<p><a href="https://www.samyojak-erp.com/ai">Open Samyojak</a></p><p style="color:#64748B;font-size:12px">Samyojak</p></div>'
+      const res = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ from, to: [s.email], subject: text.subject, html }),
+      })
+      if (!res.ok) { console.error('nudge email failed:', res.status); continue }
+      await supabase.from('subscriptions').update({ notices_sent: { ...done, nudge: new Date().toISOString() } }).eq('user_id', s.user_id)
+      sent++
+    } catch (e: any) {
+      console.error('nudge email error:', e?.message)
+    }
+  }
+  return { sent }
 }

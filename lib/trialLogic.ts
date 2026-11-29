@@ -131,3 +131,22 @@ export function formatPlanName(tier: PlanTier): string {
   }
   return names[tier]
     }
+
+/** A signup who added nothing: one personal-style nudge between 1 and 10 days after the trial started, never twice. */
+export function shouldNudgeFirstUse(trialStartMs: number, nowMs: number, noticesSent: Record<string, string> | null | undefined, recordCount: number): boolean {
+  if (!Number.isFinite(trialStartMs) || recordCount > 0) return false
+  if (noticesSent && noticesSent.nudge) return false
+  const days = (nowMs - trialStartMs) / (24 * 60 * 60 * 1000)
+  return days >= 1 && days <= 10
+}
+
+export function firstUseNudgeText(): { subject: string; body: string } {
+  return {
+    subject: 'Your first record in Samyojak takes one sentence',
+    body:
+      'Hi, you signed up for Samyojak but have not added anything yet, so here is the quickest way to see it work.\n\n' +
+      'Open the chat, tap one of the example sentences (or type something like "sold 10 items to Raj at 100 each, he paid"). ' +
+      'You will see a preview, and nothing is saved until you confirm.\n\n' +
+      'If you hit anything confusing, just reply to this email and we will help. Your 14-day free trial is running.',
+  }
+}

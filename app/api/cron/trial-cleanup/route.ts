@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createSupabaseAdminClient } from '@/lib/supabaseAdmin'
-import { migrateTrialData, purgeExpiredTrials, sendTrialNotices } from '@/lib/trialData'
+import { migrateTrialData, purgeExpiredTrials, sendTrialNotices, sendFirstUseNudges } from '@/lib/trialData'
 
 export const maxDuration = 60
 
@@ -35,7 +35,8 @@ export async function GET(req: NextRequest) {
   }
 
   const notices = await sendTrialNotices()
+  const nudges = await sendFirstUseNudges()
   const purged = await purgeExpiredTrials()
 
-  return NextResponse.json({ ok: true, usersWaiting: paid?.length || 0, rowsMoved: moved, notices, purged })
+  return NextResponse.json({ ok: true, usersWaiting: paid?.length || 0, rowsMoved: moved, notices, nudges, purged })
 }
