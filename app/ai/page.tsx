@@ -7,6 +7,7 @@ import { Brain, Send, Lock, Zap, Check, X, Undo2, Paperclip, Pin, PinOff, Layout
 import { parseSheetText, matrixToSheet } from '@/lib/csv'
 import { MODULE_FIELDS, MODULE_LABELS, exactFieldMapping } from '@/lib/moduleFields'
 import { nextSteps, type Suggestion } from '@/lib/suggestions'
+import { askedForDetail, DONT_HAVE_IT } from '@/lib/quickReplies'
 import { pickInsightByKeywords } from '@/lib/insights'
 import type { InsightCard } from '@/lib/insights'
 
@@ -1297,6 +1298,21 @@ export default function AIAssistant() {
                         </button>
                       ))}
                     </div>
+                  </div>
+                )}
+
+                {i === messages.length - 1 && msg.role === 'ai' && !msg.status && !loading && askedForDetail(msg.text) && (
+                  <div className="flex flex-wrap gap-2 mt-3">
+                    <button onClick={() => { setTimeout(() => inputRef.current?.focus(), 0) }}
+                      className="px-3 py-1.5 rounded-full text-xs font-bold"
+                      style={{ background: '#EDE9FE', color: '#6D28D9', border: '1.5px solid #C4B5FD' }}>
+                      I have it, let me type it
+                    </button>
+                    <button onClick={() => sendMessage(DONT_HAVE_IT)}
+                      className="px-3 py-1.5 rounded-full text-xs font-bold"
+                      style={{ background: 'white', color: '#64748B', border: '1.5px solid #E2E8F0' }}>
+                      {DONT_HAVE_IT}
+                    </button>
                   </div>
                 )}
 
