@@ -50,7 +50,7 @@ Sent from www.samyojak-erp.com/contact
       },
       body: JSON.stringify({
         from: 'Samyojak Contact <hello@samyojak-erp.com>',
-        to: ['hello.samyojak@gmail.com'],
+        to: ['hello@samyojak-erp.com'],
         reply_to: email,
         subject: `[Samyojak Contact] ${subject || 'New message'} — from ${name}`,
         text: emailBody,

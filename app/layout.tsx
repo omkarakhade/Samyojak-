@@ -94,7 +94,7 @@ const structuredData = {
       description: 'Samyojak builds an agentic ERP: an AI agent that records and answers for growing businesses worldwide.',
       contactPoint: {
         '@type': 'ContactPoint',
-        email: 'hello.samyojak@gmail.com',
+        email: 'hello@samyojak-erp.com',
         contactType: 'customer support',
       },
     },

@@ -25,7 +25,7 @@ async function authHeaders(): Promise<Record<string, string>> {
   return token ? { Authorization: `Bearer ${token}` } : {}
 }
 
-const CORRECT_EMAIL = 'hello.samyojak@gmail.com'
+const CORRECT_EMAIL = 'hello@samyojak-erp.com'
 
 export default function Support() {
   const [userId, setUserId] = useState('')

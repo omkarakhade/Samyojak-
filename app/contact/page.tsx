@@ -23,10 +23,10 @@ export default function Contact() {
       if (data.success) {
         setSent(true)
       } else {
-        setError(data.error || 'Failed to send. Please email us directly at hello.samyojak@gmail.com')
+        setError(data.error || 'Failed to send. Please email us directly at hello@samyojak-erp.com')
       }
     } catch {
-      setError('Failed to send. Please email us directly at hello.samyojak@gmail.com')
+      setError('Failed to send. Please email us directly at hello@samyojak-erp.com')
     }
     setLoading(false)
   }
@@ -97,7 +97,7 @@ export default function Contact() {
                       style={{ color: '#8B5CF6', fontFamily: 'Outfit' }}>Email Us</p>
                     <p className="text-sm font-semibold break-all"
                       style={{ color: '#1E293B', fontFamily: 'Plus Jakarta Sans' }}>
-                      hello.samyojak@gmail.com
+                      hello@samyojak-erp.com
                     </p>
                   </div>
 
@@ -122,8 +122,8 @@ export default function Contact() {
                   <p className="text-sm" style={{ color: '#64748B', fontFamily: 'Plus Jakarta Sans' }}>
                     💬 We typically respond within <strong>24 hours</strong> on business days.
                     For urgent matters email directly at{' '}
-                    <a href="mailto:hello.samyojak@gmail.com" style={{ color: '#8B5CF6', fontWeight: 700 }}>
-                      hello.samyojak@gmail.com
+                    <a href="mailto:hello@samyojak-erp.com" style={{ color: '#8B5CF6', fontWeight: 700 }}>
+                      hello@samyojak-erp.com
                     </a>
                   </p>
                 </div>

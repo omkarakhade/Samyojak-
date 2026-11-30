@@ -63,7 +63,7 @@ export default function UpgradePage() {
 
         <p className="text-xs" style={{ color: '#94A3B8' }}>
           Questions?{' '}
-          <a href="mailto:hello.samyojak@gmail.com" style={{ color: '#8B5CF6', fontWeight: 700 }}>Talk to us</a>
+          <a href="mailto:hello@samyojak-erp.com" style={{ color: '#8B5CF6', fontWeight: 700 }}>Talk to us</a>
         </p>
       </div>
     </div>

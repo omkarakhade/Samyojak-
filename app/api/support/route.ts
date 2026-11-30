@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getAuthedUser, isSafeId } from '@/lib/serverAuth'
 import { createSupabaseAdminClient } from '@/lib/supabaseAdmin'
 
-const SUPPORT_EMAIL = 'hello.samyojak@gmail.com'
+const SUPPORT_EMAIL = 'hello@samyojak-erp.com'
 
 const PRIORITIES = ['Low', 'Medium', 'High', 'Emergency']
 const CATEGORIES = [

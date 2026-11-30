@@ -7,7 +7,7 @@ import { User, Bell, Shield, Trash2, BookOpen, RefreshCw, Check, AlertCircle } f
 import OnboardingTour from '@/components/OnboardingTour'
 import TeamSettings from '@/components/TeamSettings'
 
-const CORRECT_EMAIL = 'hello.samyojak@gmail.com'
+const CORRECT_EMAIL = 'hello@samyojak-erp.com'
 
 export default function Settings() {
   const [user, setUser] = useState<any>(null)
