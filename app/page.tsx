@@ -57,6 +57,8 @@ const FAQS = [
   { q: 'Do you charge per user?', a: 'No per-user fees. Each plan is one flat price for your business.' },
   { q: 'Does the AI actually read my real data?', a: 'Yes. The assistant reads your live records for the modules in your plan, and the numbers in its answers are calculated from your data, not guessed. When it wants to add or change something, it shows a preview and waits for your approval, and you can undo it.' },
   { q: 'Can the assistant change my data without asking?', a: 'No. It shows what it is about to add or change and waits for you to confirm. Every confirmed change goes into an activity log, and you can undo it from the chat.' },
+  { q: 'What happens after my free trial?', a: 'Every plan starts with a 14-day free trial and no payment. When it ends, pick a plan on the pricing page to keep going. Weekly plans are there if you want to pay week by week.' },
+  { q: 'Do I need technical knowledge?', a: 'No. You can upload your spreadsheet and ask in plain words, like a chat. You see a preview before anything is saved.' },
   { q: 'Is my data secure?', a: 'Yes. All data is encrypted in transit. Authentication is handled by Supabase — enterprise grade security. Your data is stored securely and never shared.' },
 ]
 
@@ -144,6 +146,7 @@ export default function Home() {
 
   const navLinks = [
     { href: '/features', label: 'Features' },
+    { href: '/industries', label: 'Industries' },
     { href: '/pricing', label: 'Pricing' },
     { href: '/about', label: 'About' },
     { href: '/contact', label: 'Contact' },
@@ -240,7 +243,7 @@ export default function Home() {
               <h1
                 className={`font-black leading-tight mb-6 transition-all duration-700 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
                 style={{ fontFamily: 'Outfit', fontSize: 'clamp(2.4rem, 5.5vw, 4rem)', color: '#1E293B', transitionDelay: '200ms' }}>
-                An ERP that
+                Your entire business.
                 <br />
                 <span style={{
                   background: 'linear-gradient(135deg, #8B5CF6 0%, #F472B6 50%, #FBBF24 100%)',
@@ -248,15 +251,15 @@ export default function Home() {
                   WebkitTextFillColor: 'transparent',
                   backgroundClip: 'text',
                 }}>
-                  adjusts to you.
+                  One workspace that adjusts to you.
                 </span>
               </h1>
 
               <p
                 className={`text-lg md:text-xl mb-8 max-w-xl mx-auto lg:mx-0 transition-all duration-700 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
                 style={{ color: '#64748B', lineHeight: 1.6, transitionDelay: '300ms' }}>
-                Most software makes you change how you work first. Samyojak starts with what you already
-                have: your spreadsheets, your columns, your way. You approve every change, and you can undo anything.
+                Manage customers, sales, invoices, stock, HR and projects in one place. Bring your own
+                spreadsheet, ask the assistant in plain words, and approve every change before it happens.
               </p>
 
               <div
@@ -270,9 +273,18 @@ export default function Home() {
                     boxShadow: '0 8px 32px rgba(139,92,246,0.35), 4px 4px 0px #1E293B',
                     fontFamily: 'Outfit',
                   }}>
-                  Start Trial <ArrowRight size={22} />
+                  Start Free Trial <ArrowRight size={22} />
                 </Link>
+                <a href="#how-it-works"
+                  className="inline-flex items-center justify-center gap-2 px-8 py-5 rounded-full font-black text-lg transition-all hover:bg-white"
+                  style={{ border: '2px solid #1E293B', color: '#1E293B', fontFamily: 'Outfit' }}>
+                  See How It Works
+                </a>
               </div>
+
+              <p className="text-sm mb-6 text-center lg:text-left" style={{ color: '#64748B' }}>
+                No setup project. Upload your spreadsheet, check the preview and get started.
+              </p>
 
               <div
                 className={`flex flex-wrap gap-3 justify-center lg:justify-start transition-all duration-700 ${mounted ? 'opacity-100' : 'opacity-0'}`}
@@ -314,6 +326,121 @@ export default function Home() {
           )}
         </div>
       </div>
+
+      {/* PROBLEM */}
+      <section className="px-6 py-20" style={{ background: '#FFFDF5' }}>
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-3xl md:text-4xl font-black text-center mb-4" style={{ fontFamily: 'Outfit', color: '#1E293B' }}>
+            Your business shouldn&apos;t be scattered across different tools.
+          </h2>
+          <p className="text-center mb-10 max-w-2xl mx-auto" style={{ color: '#64748B' }}>
+            Most small businesses run on a mix of sheets, apps and memory. Samyojak puts it in one place.
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+            {[
+              'Customer details live in spreadsheets',
+              'Invoices are made somewhere else',
+              'Stock is counted by hand',
+              'Projects sit in another app',
+              'Reports are put together manually',
+              'Hours go into repeat admin work',
+            ].map(p => (
+              <div key={p} className="flex items-start gap-3 p-4 rounded-2xl bg-white"
+                style={{ border: '2px solid #E2E8F0' }}>
+                <span className="text-red-400 font-black flex-shrink-0">✗</span>
+                <span className="text-sm font-medium" style={{ color: '#475569' }}>{p}</span>
+              </div>
+            ))}
+          </div>
+          <div className="p-6 rounded-2xl text-center"
+            style={{ background: '#EDE9FE', border: '2px solid #8B5CF6', boxShadow: '6px 6px 0px #8B5CF6' }}>
+            <p className="font-black text-lg" style={{ fontFamily: 'Outfit', color: '#1E293B' }}>
+              Samyojak keeps customers, sales, invoices, stock, people and projects together, so one change shows up everywhere.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* HOW IT WORKS */}
+      <section id="how-it-works" className="px-6 py-20" style={{ background: '#F8FAFC' }}>
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-3xl md:text-4xl font-black text-center mb-10" style={{ fontFamily: 'Outfit', color: '#1E293B' }}>
+            How Samyojak works
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+            {[
+              { n: '1', t: 'Bring your data', d: 'Upload an Excel, CSV or PDF file. Your own column names stay as they are, and you see a preview first.' },
+              { n: '2', t: 'Work from one place', d: 'Customers, invoices, stock, HR and projects share one workspace on the plan you choose.' },
+              { n: '3', t: 'Ask and approve', d: 'Ask in plain words. For anything that adds or changes records, you see a preview and approve it.' },
+            ].map(s => (
+              <div key={s.n} className="p-6 rounded-2xl bg-white"
+                style={{ border: '2px solid #1E293B', boxShadow: '5px 5px 0px #E2E8F0' }}>
+                <div className="w-10 h-10 rounded-full flex items-center justify-center font-black text-white mb-4"
+                  style={{ background: '#8B5CF6', border: '2px solid #1E293B' }}>{s.n}</div>
+                <h3 className="font-black text-lg mb-2" style={{ fontFamily: 'Outfit', color: '#1E293B' }}>{s.t}</h3>
+                <p className="text-sm" style={{ color: '#64748B' }}>{s.d}</p>
+              </div>
+            ))}
+          </div>
+
+          <h3 className="text-2xl font-black text-center mb-2" style={{ fontFamily: 'Outfit', color: '#1E293B' }}>
+            What a conversation looks like
+          </h3>
+          <p className="text-center text-sm mb-8" style={{ color: '#94A3B8' }}>
+            Example conversations with sample figures. Your own answers come from your own records.
+          </p>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {[
+              {
+                tag: 'Ask your business',
+                you: 'Show me all unpaid invoices.',
+                reply: ['Rao Traders: ₹24,000, due 12 Dec', 'Meera Stores: ₹8,500, 5 days overdue', 'Total unpaid: ₹32,500'],
+                note: 'Read-only: nothing is changed.',
+              },
+              {
+                tag: 'Record a sale',
+                you: 'Raj bought a laptop for ₹12,000.',
+                reply: ['Proposed: invoice for Raj, ₹12,000', 'Stock: laptop −1', 'Waiting for your approval'],
+                note: 'Nothing is saved until you approve. You can undo it later.',
+              },
+              {
+                tag: 'Understand the numbers',
+                you: 'How much did we earn this month?',
+                reply: ['Invoices raised: ₹3,42,000', 'Received: ₹2,86,000', 'Still to collect: ₹56,000'],
+                note: 'Calculated from your records, not guessed.',
+              },
+            ].map(c => (
+              <div key={c.tag} className="p-5 rounded-2xl bg-white" style={{ border: '2px solid #E2E8F0' }}>
+                <p className="text-xs font-black uppercase tracking-wide mb-3" style={{ color: '#8B5CF6' }}>{c.tag}</p>
+                <div className="ml-auto max-w-[85%] px-4 py-2 rounded-2xl text-sm font-medium mb-3"
+                  style={{ background: '#8B5CF6', color: 'white' }}>{c.you}</div>
+                <div className="px-4 py-3 rounded-2xl text-sm space-y-1" style={{ background: '#F1F5F9', color: '#1E293B' }}>
+                  {c.reply.map(r => <p key={r}>{r}</p>)}
+                </div>
+                <p className="text-xs mt-3" style={{ color: '#64748B' }}>{c.note}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* DATA IMPORT */}
+      <section className="px-6 py-20" style={{ background: '#FFFDF5' }}>
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-3xl md:text-4xl font-black mb-4" style={{ fontFamily: 'Outfit', color: '#1E293B' }}>
+            Already have business data? Bring it with you.
+          </h2>
+          <p className="mb-8" style={{ color: '#64748B' }}>
+            Upload the file you already use. You check a preview before anything is saved.
+          </p>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {['Excel, CSV or PDF files', 'Your column names stay yours', 'Preview before saving', 'Export your data when needed'].map(t => (
+              <div key={t} className="p-4 rounded-2xl bg-white text-sm font-bold"
+                style={{ border: '2px solid #E2E8F0', color: '#1E293B' }}>{t}</div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* ADAPTIVE ERP VISION */}
       <section className="px-6 py-24" style={{ background: '#0F172A' }}>
@@ -562,6 +689,34 @@ export default function Home() {
         </div>
       </section>
 
+      {/* TRUST */}
+      <section className="px-6 py-20" style={{ background: '#FFFDF5' }}>
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-3xl md:text-4xl font-black text-center mb-10" style={{ fontFamily: 'Outfit', color: '#1E293B' }}>
+            You stay in control of your data
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {[
+              ['You approve every change', 'The assistant shows a preview and waits. Nothing is added or changed until you confirm.'],
+              ['Activity log and undo', 'Every confirmed change is recorded, and you can undo it from the chat.'],
+              ['Secure sign-in', 'Sign-in is handled by Supabase, and data is encrypted in transit.'],
+              ['Your own data', 'Your records are not shared with third parties. You can export them when needed.'],
+              ['Safe payments', 'Payments are processed by Dodo Payments.'],
+              ['Real support', 'Write to hello@samyojak-erp.com or use the Support page.'],
+            ].map(([t, d]) => (
+              <div key={t} className="p-5 rounded-2xl bg-white flex gap-3"
+                style={{ border: '2px solid #E2E8F0' }}>
+                <ShieldCheck size={22} className="flex-shrink-0 mt-0.5" style={{ color: '#8B5CF6' }} />
+                <div>
+                  <p className="font-black text-sm mb-1" style={{ fontFamily: 'Outfit', color: '#1E293B' }}>{t}</p>
+                  <p className="text-sm" style={{ color: '#64748B' }}>{d}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* INFRASTRUCTURE */}
       <section className="px-6 py-16" style={{ background: '#F8FAFC' }}>
         <div className="max-w-4xl mx-auto text-center">
@@ -616,15 +771,15 @@ export default function Home() {
         <div className="max-w-3xl mx-auto">
           <div className="text-6xl mb-6 float">🚀</div>
           <h2 className="text-4xl md:text-5xl font-black text-white mb-6" style={{ fontFamily: 'Outfit' }}>
-            Stop suffering through setup.
+            Your business deserves
             <br />
-            <span style={{ color: '#8B5CF6' }}>Start running your business.</span>
+            <span style={{ color: '#8B5CF6' }}>a better way to operate.</span>
           </h2>
           <p className="text-lg mb-8" style={{ color: '#94A3B8' }}>
-            Join businesses globally. No setup hell. Cancel anytime.
+            Bring your business together with Samyojak. 14-day free trial, cancel anytime.
           </p>
           <Link href="/signup" className="candy-btn px-12 py-5 text-xl inline-flex items-center gap-2">
-            Start Trial <ArrowRight size={22} />
+            Start Free Trial <ArrowRight size={22} />
           </Link>
         </div>
       </section>
@@ -648,6 +803,8 @@ export default function Home() {
               <p className="font-bold text-white text-sm mb-3" style={{ fontFamily: 'Outfit' }}>Product</p>
               <Link href="/features" className="block text-xs mb-2 hover:text-white transition-colors" style={{ color: '#64748B' }}>Features</Link>
               <Link href="/pricing" className="block text-xs mb-2 hover:text-white transition-colors" style={{ color: '#64748B' }}>Pricing</Link>
+              <Link href="/industries" className="block text-xs mb-2 hover:text-white transition-colors" style={{ color: '#64748B' }}>Industries</Link>
+              <Link href="/solutions" className="block text-xs mb-2 hover:text-white transition-colors" style={{ color: '#64748B' }}>Solutions</Link>
               <Link href="/referral" className="block text-xs mb-2 hover:text-white transition-colors" style={{ color: '#64748B' }}>Referral Program</Link>
             </div>
             <div>
