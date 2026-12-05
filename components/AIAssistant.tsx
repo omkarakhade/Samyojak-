@@ -1,4 +1,5 @@
 'use client'
+import { trackEvent } from '@/lib/track'
 import { useState, useRef, useEffect } from 'react'
 import { Brain, X, Send, Minimize2, Maximize2 } from 'lucide-react'
 
@@ -38,6 +39,7 @@ export default function AIAssistant() {
     setInput('')
     setMessages(prev => [...prev, { role: 'user', content: userMsg }])
     setLoading(true)
+    trackEvent('ai_assistant_used')
 
     try {
       const res = await fetch('/api/ai', {

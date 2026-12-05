@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import HeroDemo from '@/components/HeroDemo'
+import { trackEvent } from '@/lib/track'
 import { detectRegion, planPrices, type Region } from '@/lib/products'
 import {
   ArrowRight, Check, Brain, Users, FileText, Package, UserCheck,
@@ -265,7 +266,7 @@ export default function Home() {
               <div
                 className={`flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-10 transition-all duration-700 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
                 style={{ transitionDelay: '400ms' }}>
-                <Link href="/signup"
+                <Link href="/signup" onClick={() => trackEvent('hero_cta_click')}
                   className="inline-flex items-center justify-center gap-3 px-9 py-5 rounded-full font-black text-lg transition-all hover:scale-105"
                   style={{
                     background: 'linear-gradient(135deg, #8B5CF6, #7C3AED)',
@@ -275,7 +276,7 @@ export default function Home() {
                   }}>
                   Start Free Trial <ArrowRight size={22} />
                 </Link>
-                <a href="#how-it-works"
+                <a href="#how-it-works" onClick={() => trackEvent('how_it_works_click')}
                   className="inline-flex items-center justify-center gap-2 px-8 py-5 rounded-full font-black text-lg transition-all hover:bg-white"
                   style={{ border: '2px solid #1E293B', color: '#1E293B', fontFamily: 'Outfit' }}>
                   See How It Works

@@ -24,6 +24,8 @@ const useCases = [
   'Set reorder levels and get low-stock alerts before you run out',
   'Manage supplier and customer relationships through the CRM module',
   'Invoice clients with GST, VAT, or other applicable tax rates built in',
+  'Define bills of materials and run production jobs that use up parts and add finished goods to stock',
+  'Raise purchase orders to suppliers and receive the goods into stock',
   'Track production-related projects on a Kanban board with deadlines',
   'Import your existing inventory or customer data from spreadsheets without reformatting',
 ]
@@ -36,6 +38,10 @@ const faqs = [
   {
     q: 'Does Samyojak support supplier management?',
     a: 'Supplier and customer relationships can be tracked through Samyojak\'s CRM module, with contact details, communication history, and status tracking.',
+  },
+  {
+    q: 'Can Samyojak track what I make from raw materials?',
+    a: 'Yes. Set up a bill of materials for a product, then run a production job. It uses up the parts and adds the finished goods to your stock, and you can ask the assistant about stock levels in plain words.',
   },
   {
     q: 'Can I import my existing manufacturing data into Samyojak?',

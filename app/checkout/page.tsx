@@ -2,6 +2,7 @@
 import { useState, useEffect, Suspense } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 import Link from 'next/link'
+import { trackEvent } from '@/lib/track'
 import { Lock, CreditCard, User, Mail, ArrowRight } from 'lucide-react'
 
 function CheckoutContent() {
@@ -37,6 +38,7 @@ function CheckoutContent() {
     }
     setLoading(true)
     setError('')
+    trackEvent('checkout_started')
 
     try {
       const res = await fetch('/api/checkout', {

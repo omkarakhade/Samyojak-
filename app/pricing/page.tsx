@@ -1,5 +1,6 @@
 'use client'
 import React, { useState, useEffect } from 'react'
+import { trackEvent } from '@/lib/track'
 import Link from 'next/link'
 import { ArrowRight, Check, ChevronDown, ChevronUp } from 'lucide-react'
 import { detectRegion, planPrices, type Region } from '@/lib/products'
@@ -26,7 +27,7 @@ export default function Pricing() {
   const [region, setRegion] = useState<Region>('global')
   const [openFaq, setOpenFaq] = useState<number | null>(null)
 
-  useEffect(() => { setRegion(detectRegion()) }, [])
+  useEffect(() => { setRegion(detectRegion()); trackEvent('pricing_view') }, [])
 
   const pp = planPrices(region, billing)
   const prices = { crm: pp['CRM Starter'], erp: pp['ERP Basic'], business: pp['Business'], complete: pp['Complete'] }

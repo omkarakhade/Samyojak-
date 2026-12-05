@@ -1,6 +1,7 @@
 'use client'
 import React, { useEffect, useRef, useState } from 'react'
 import Layout from '@/components/Layout'
+import { trackEvent } from '@/lib/track'
 import { supabase } from '@/lib/supabase'
 import { getPlanFromMetadata } from '@/lib/planAccess'
 import { Brain, Send, Lock, Zap, Check, X, Undo2, Paperclip, Pin, PinOff, LayoutDashboard, FileText } from 'lucide-react'
@@ -564,6 +565,7 @@ export default function AIAssistant() {
   }
 
   const askAssistant = async (q: string) => {
+    trackEvent('ai_assistant_used')
     const token = await getToken()
     const res = await fetch('/api/ai', {
       method: 'POST',

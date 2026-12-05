@@ -25,6 +25,8 @@ const useCases = [
   'Build customer relationships with CRM lead tracking and follow-up reminders',
   'Create and send tax-compliant invoices in seconds',
   'Send invoices directly to customers via WhatsApp',
+  'Get a ready WhatsApp message for overdue payments, one tap to send',
+  'Ask the assistant who has not paid or what is low in stock, and approve any change it proposes',
   'Import your existing product catalog or customer list without reformatting',
 ]
 

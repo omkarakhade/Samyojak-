@@ -7,12 +7,15 @@ import { ArrowRight } from 'lucide-react'
 import { landingPath } from '@/lib/landing'
 import { checkPassword } from '@/lib/passwordClient'
 import { checkPasswordRules } from '@/lib/passwordRules'
+import { trackEvent } from '@/lib/track'
 
 export default function Signup() {
   const [form, setForm] = useState({ name: '', email: '', password: '', company: '' })
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const router = useRouter()
+
+  useEffect(() => { trackEvent('signup_started') }, [])
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
@@ -47,9 +50,11 @@ export default function Signup() {
       },
     })
     if (error) {
+      trackEvent('signup_failed')
       setError(error.message)
       setLoading(false)
     } else {
+      trackEvent('signup_completed')
       router.push('/choose-plan')
     }
   }

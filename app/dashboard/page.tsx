@@ -10,6 +10,7 @@ import {
 } from 'lucide-react'
 import { getPlanFromMetadata } from '@/lib/planAccess'
 import OnboardingTour from '@/components/OnboardingTour'
+import { trackEvent } from '@/lib/track'
 
 const ADMIN_EMAIL = 'omkarakhade083@gmail.com'
 const AI_PLANS = ['Complete']
@@ -178,6 +179,7 @@ export default function Dashboard() {
           <OnboardingTour onDismiss={() => {
             setShowOnboarding(false)
             localStorage.setItem('samyojak_onboarding_done', '1')
+            trackEvent('onboarding_completed')
           }} />
         )}
 
