@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react'
 import Layout from '@/components/Layout'
 import LockedModule from '@/components/LockedModule'
 import { supabase } from '@/lib/supabase'
+import { downloadTable, recordsToTable } from '@/lib/exportSheet'
 import { getPlanFromMetadata, canAccessModuleSync } from '@/lib/planAccess'
 import { Download, RefreshCw, TrendingUp, Users, Package, FileText, UserCheck } from 'lucide-react'
 
@@ -99,17 +100,9 @@ export default function Reports() {
   })
 
   const exportReport = (module: string) => {
-    const records = data[module.toLowerCase() as keyof typeof data] || []
+    const records = (data[module.toLowerCase() as keyof typeof data] || []) as any[]
     if (records.length === 0) return
-    const allCols = new Set<string>()
-    records.forEach((r: any) => Object.keys(r.data || {}).forEach(k => allCols.add(k)))
-    const cols = Array.from(allCols)
-    const rows = [cols, ...records.map((r: any) => cols.map(c => r.data?.[c] || ''))]
-    const csv = rows.map(row => row.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n')
-    const a = document.createElement('a')
-    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }))
-    a.download = `${module.toLowerCase()}-report.csv`
-    a.click()
+    downloadTable('xlsx', `${module}-report`, recordsToTable(records), module)
   }
 
   if (checking) return (

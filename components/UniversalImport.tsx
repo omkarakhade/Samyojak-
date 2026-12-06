@@ -1,6 +1,7 @@
 'use client'
 import React, { useState, useRef } from 'react'
 import { Upload, X, Check, FileText, AlertCircle, Trash2, ChevronRight } from 'lucide-react'
+import { excelToCsvFile } from '@/lib/exportSheet'
 
 interface Props {
   userId: string
@@ -81,14 +82,26 @@ export default function UniversalImport({ userId, module, onSuccess, onClose }: 
     reader.readAsText(f)
   }
 
-  const handleFile = (f: File) => {
-    if (!f.name.match(/\.(csv|txt|tsv)$/i)) {
-      setError('Please upload a CSV file. For Excel: File → Save As → CSV.')
+  const handleFile = async (f: File) => {
+    if (/\.xls$/i.test(f.name)) {
+      setError('This is an old .xls file. Open it in Excel and Save As .xlsx (or CSV), then upload again.')
+      return
+    }
+    let use = f
+    if (/\.xlsx$/i.test(f.name)) {
+      try {
+        use = await excelToCsvFile(f)
+      } catch {
+        setError('Could not read this Excel file. Check it opens in Excel, or save it as CSV.')
+        return
+      }
+    } else if (!/\.(csv|txt|tsv)$/i.test(f.name)) {
+      setError('Please upload an Excel (.xlsx) or CSV file.')
       return
     }
     setError('')
-    setFile(f)
-    readPreview(f)
+    setFile(use)
+    readPreview(use)
   }
 
   const handleImport = async () => {
@@ -213,11 +226,11 @@ export default function UniversalImport({ userId, module, onSuccess, onClose }: 
               >
                 <Upload size={40} className="mx-auto mb-4 text-gray-300" />
                 <p className="font-black text-xl mb-2" style={{ fontFamily: 'Outfit', color: '#1E293B' }}>
-                  Drop your CSV file here
+                  Drop your Excel or CSV file here
                 </p>
                 <p className="text-sm text-gray-400 mb-1">or click to browse</p>
                 <p className="text-xs text-gray-400 mb-4">
-                  CSV format required · Excel: save as CSV first
+                  Excel (.xlsx) or CSV · any column layout
                 </p>
                 <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold"
                   style={{ background: color, color: 'white' }}>
@@ -228,7 +241,7 @@ export default function UniversalImport({ userId, module, onSuccess, onClose }: 
               <input
                 ref={fileRef}
                 type="file"
-                accept=".csv,.txt,.tsv"
+                accept=".xlsx,.csv,.txt,.tsv"
                 className="hidden"
                 onChange={e => { const f = e.target.files?.[0]; if (f) handleFile(f) }}
               />

@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import { Download, Trash2, RefreshCw, Upload } from 'lucide-react'
 import FlexibleImport from './FlexibleImport'
+import { downloadTable, recordsToTable } from '@/lib/exportSheet'
 
 interface Props {
   userId: string
@@ -46,18 +47,9 @@ export default function FlexibleDataView({ userId, module, title, color, bg, onM
     }
   }
 
-  const exportCSV = () => {
+  const exportFile = (kind: 'xlsx' | 'csv' = 'xlsx') => {
     if (records.length === 0) return
-    const allCols = columns
-    const rows = [
-      allCols,
-      ...records.map(r => allCols.map(c => r.data[c] || ''))
-    ]
-    const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n')
-    const a = document.createElement('a')
-    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }))
-    a.download = `${module.toLowerCase()}-export.csv`
-    a.click()
+    downloadTable(kind, module, recordsToTable(records, columns), module)
   }
 
   // Show only first 6 columns in table for readability
@@ -101,14 +93,21 @@ export default function FlexibleDataView({ userId, module, title, color, bg, onM
             className="flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-medium"
             style={{ background: bg, color, border: `2px solid ${color}` }}
           >
-            <Upload size={16} /> Import Any CSV
+            <Upload size={16} /> Import Excel / CSV
           </button>
           <button
-            onClick={exportCSV}
+            onClick={() => exportFile('xlsx')}
             disabled={records.length === 0}
             className="flex items-center gap-2 px-3 py-2 border border-gray-300 rounded-xl text-sm hover:bg-gray-50 disabled:opacity-40"
           >
-            <Download size={16} /> Export
+            <Download size={16} /> Export Excel
+          </button>
+          <button
+            onClick={() => exportFile('csv')}
+            disabled={records.length === 0}
+            className="px-3 py-2 border border-gray-300 rounded-xl text-sm hover:bg-gray-50 disabled:opacity-40"
+          >
+            CSV
           </button>
         </div>
       </div>
@@ -141,7 +140,7 @@ export default function FlexibleDataView({ userId, module, title, color, bg, onM
           {hiddenCount > 0 && (
             <p className="text-xs text-gray-400 mb-2">
               Showing {visibleColumns.length} of {columns.length} columns.
-              <button onClick={exportCSV} className="ml-1 underline" style={{ color }}>
+              <button onClick={() => exportFile('xlsx')} className="ml-1 underline" style={{ color }}>
                 Export to see all columns.
               </button>
             </p>

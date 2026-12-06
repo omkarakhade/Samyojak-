@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from 'react'
 import { Download, Trash2, RefreshCw, ChevronLeft, ChevronRight, Upload } from 'lucide-react'
 import UniversalImport from './UniversalImport'
+import { downloadTable, recordsToTable } from '@/lib/exportSheet'
 
 interface Props {
   userId: string
@@ -66,20 +67,9 @@ export default function UniversalDataView({ userId, module, color, bg, rowAction
     setDeletingBatch(null)
   }
 
-  const exportCSV = () => {
+  const exportFile = (kind: 'xlsx' | 'csv' = 'xlsx') => {
     if (records.length === 0) return
-    const rows = [
-      columns,
-      ...records.map(r => columns.map(c => {
-        const val = r.data?.[c] ?? ''
-        return `"${String(val).replace(/"/g, '""')}"`
-      }))
-    ]
-    const csv = rows.map(r => (Array.isArray(r) ? r.join(',') : r)).join('\n')
-    const a = document.createElement('a')
-    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }))
-    a.download = `${module.toLowerCase()}-export.csv`
-    a.click()
+    downloadTable(kind, module, recordsToTable(records, columns), module)
   }
 
   // Pagination
@@ -131,13 +121,19 @@ export default function UniversalDataView({ userId, module, color, bg, rowAction
             onClick={() => setShowImport(true)}
             className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition-all hover:opacity-90"
             style={{ background: bg, color, border: `2px solid ${color}` }}>
-            <Upload size={15} /> Import CSV
+            <Upload size={15} /> Import Excel / CSV
           </button>
           <button
-            onClick={exportCSV}
+            onClick={() => exportFile('xlsx')}
             disabled={records.length === 0}
             className="flex items-center gap-2 px-3 py-2 border border-gray-300 dark:border-white/20 rounded-xl text-sm hover:bg-gray-50 dark:hover:bg-white/10 disabled:opacity-40 transition-colors dark:text-white">
-            <Download size={15} /> Export
+            <Download size={15} /> Export Excel
+          </button>
+          <button
+            onClick={() => exportFile('csv')}
+            disabled={records.length === 0}
+            className="px-3 py-2 border border-gray-300 dark:border-white/20 rounded-xl text-sm hover:bg-gray-50 dark:hover:bg-white/10 disabled:opacity-40 transition-colors dark:text-white">
+            CSV
           </button>
         </div>
       </div>
@@ -208,8 +204,8 @@ export default function UniversalDataView({ userId, module, color, bg, rowAction
           {hiddenCount > 0 && (
             <p className="text-xs text-gray-400">
               Showing {visibleColumns.length} of {columns.length} columns.{' '}
-              <button onClick={exportCSV} className="underline font-bold" style={{ color }}>
-                Export CSV to see all {columns.length} columns →
+              <button onClick={() => exportFile('xlsx')} className="underline font-bold" style={{ color }}>
+                Export Excel to see all {columns.length} columns →
               </button>
             </p>
           )}

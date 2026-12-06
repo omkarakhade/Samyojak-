@@ -1,6 +1,7 @@
 'use client'
 import { useState, useRef } from 'react'
 import { Upload, X, Check, FileText, ArrowRight, AlertCircle } from 'lucide-react'
+import { excelToCsvFile } from '@/lib/exportSheet'
 
 interface Props {
   userId: string
@@ -78,14 +79,26 @@ export default function FlexibleImport({ userId, module, onSuccess, onClose }: P
     reader.readAsText(f)
   }
 
-  const handleFile = (f: File) => {
-    if (!f.name.endsWith('.csv') && !f.name.endsWith('.txt')) {
-      setError('Please upload a CSV file. Excel files: save as CSV first.')
+  const handleFile = async (f: File) => {
+    if (/\.xls$/i.test(f.name)) {
+      setError('This is an old .xls file. Open it in Excel and Save As .xlsx (or CSV), then upload again.')
+      return
+    }
+    let use = f
+    if (/\.xlsx$/i.test(f.name)) {
+      try {
+        use = await excelToCsvFile(f)
+      } catch {
+        setError('Could not read this Excel file. Check it opens in Excel, or save it as CSV.')
+        return
+      }
+    } else if (!/\.(csv|txt|tsv)$/i.test(f.name)) {
+      setError('Please upload an Excel (.xlsx) or CSV file.')
       return
     }
     setError('')
-    setFile(f)
-    readPreview(f)
+    setFile(use)
+    readPreview(use)
   }
 
   const handleImport = async () => {
@@ -197,18 +210,18 @@ export default function FlexibleImport({ userId, module, onSuccess, onClose }: P
                 </p>
                 <p className="text-sm text-gray-400 mb-1">or click to browse</p>
                 <p className="text-xs text-gray-400">
-                  CSV files accepted · Excel: save as CSV first
+                  Excel (.xlsx) or CSV · any column layout
                 </p>
                 <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold mt-4"
                   style={{ background: color, color: 'white' }}>
-                  <FileText size={16} /> Choose CSV File
+                  <FileText size={16} /> Choose Excel or CSV File
                 </div>
               </div>
 
               <input
                 ref={fileRef}
                 type="file"
-                accept=".csv,.txt"
+                accept=".xlsx,.csv,.txt,.tsv"
                 className="hidden"
                 onChange={e => { const f = e.target.files?.[0]; if (f) handleFile(f) }}
               />

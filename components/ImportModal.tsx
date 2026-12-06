@@ -2,6 +2,7 @@
 import React, { useState, useRef } from 'react'
 import { Upload, X, Check, FileText, AlertCircle, ChevronRight } from 'lucide-react'
 import { supabase } from '@/lib/supabase'
+import { excelToCsvFile } from '@/lib/exportSheet'
 
 interface Props {
   module: string
@@ -111,14 +112,26 @@ export default function ImportModal({ module, onClose, onSuccess }: Props) {
     reader.readAsText(f)
   }
 
-  const handleFile = (f: File) => {
-    if (!f.name.match(/\.(csv|txt|tsv)$/i)) {
-      setError('Please upload a CSV file. For Excel: File → Save As → CSV format.')
+  const handleFile = async (f: File) => {
+    if (/\.xls$/i.test(f.name)) {
+      setError('This is an old .xls file. Open it in Excel and Save As .xlsx (or CSV), then upload again.')
+      return
+    }
+    let use = f
+    if (/\.xlsx$/i.test(f.name)) {
+      try {
+        use = await excelToCsvFile(f)
+      } catch {
+        setError('Could not read this Excel file. Check it opens in Excel, or save it as CSV.')
+        return
+      }
+    } else if (!/\.(csv|txt|tsv)$/i.test(f.name)) {
+      setError('Please upload an Excel (.xlsx) or CSV file.')
       return
     }
     setError('')
-    setFile(f)
-    readPreview(f)
+    setFile(use)
+    readPreview(use)
   }
 
   const handleImport = async () => {
@@ -247,22 +260,22 @@ export default function ImportModal({ module, onClose, onSuccess }: Props) {
               >
                 <Upload size={44} className="mx-auto mb-4" style={{ color: '#CBD5E1' }} />
                 <p className="font-black text-xl mb-2" style={{ fontFamily: 'Outfit', color: '#1E293B' }}>
-                  Drop your CSV file here
+                  Drop your Excel or CSV file here
                 </p>
                 <p className="text-sm text-gray-400 mb-1">or click to choose file</p>
                 <p className="text-xs text-gray-400 mb-5">
-                  Any CSV format from any software accepted
+                  Excel or CSV from any software accepted
                 </p>
                 <div className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-bold"
                   style={{ background: color, color: 'white' }}>
-                  <FileText size={16} /> Choose CSV File
+                  <FileText size={16} /> Choose Excel or CSV File
                 </div>
               </div>
 
               <input
                 ref={fileRef}
                 type="file"
-                accept=".csv,.txt,.tsv"
+                accept=".xlsx,.csv,.txt,.tsv"
                 className="hidden"
                 onChange={e => { const f = e.target.files?.[0]; if (f) handleFile(f) }}
               />
