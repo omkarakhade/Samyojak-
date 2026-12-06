@@ -1,6 +1,6 @@
 import { createSupabaseAdminClient } from '@/lib/supabaseAdmin'
 import { airtableCreateRaw, forgetStoreKind, rowToRecord } from '@/lib/store'
-import { DATA_KEEP_DAYS, shouldNudgeFirstUse, firstUseNudgeText } from '@/lib/trialLogic'
+import { DATA_KEEP_DAYS, nextJourneyEmail } from '@/lib/trialLogic'
 
 /**
  * Trial data lifecycle.
@@ -232,27 +232,32 @@ export async function sendFirstUseNudges(): Promise<{ sent: number }> {
     .limit(200)
 
   let sent = 0
-  const text = firstUseNudgeText()
   for (const s of subs || []) {
     if (!s.email) continue
     const startMs = new Date(s.trial_start_date).getTime()
     const done: Record<string, string> = s.notices_sent || {}
     const { count } = await supabase.from('records').select('id', { count: 'exact', head: true }).eq('user_id', s.user_id)
-    if (!shouldNudgeFirstUse(startMs, Date.now(), done, count || 0)) continue
+    let invoices = 0
+    if ((count || 0) > 0) {
+      const inv = await supabase.from('records').select('id', { count: 'exact', head: true }).eq('user_id', s.user_id).eq('module', 'Invoices')
+      invoices = inv.count || 0
+    }
+    const mail = nextJourneyEmail({ trialStartMs: startMs, nowMs: Date.now(), noticesSent: done, recordCount: count || 0, invoiceCount: invoices })
+    if (!mail) continue
     try {
       const html = '<div style="font-family:sans-serif;max-width:520px">' +
-        text.body.split('\n\n').map(p => `<p>${p}</p>`).join('') +
-        '<p><a href="https://www.samyojak-erp.com/ai">Open Samyojak</a></p><p style="color:#64748B;font-size:12px">Samyojak</p></div>'
+        mail.body.split('\n\n').map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`).join('') +
+        '<p><a href="https://www.samyojak-erp.com/dashboard">Open Samyojak</a></p><p style="color:#64748B;font-size:12px">Samyojak</p></div>'
       const res = await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ from, to: [s.email], subject: text.subject, html }),
+        body: JSON.stringify({ from, to: [s.email], subject: mail.subject, html, text: mail.body }),
       })
-      if (!res.ok) { console.error('nudge email failed:', res.status); continue }
-      await supabase.from('subscriptions').update({ notices_sent: { ...done, nudge: new Date().toISOString() } }).eq('user_id', s.user_id)
+      if (!res.ok) { console.error('journey email failed:', res.status); continue }
+      await supabase.from('subscriptions').update({ notices_sent: { ...done, [mail.key]: new Date().toISOString() } }).eq('user_id', s.user_id)
       sent++
     } catch (e: any) {
-      console.error('nudge email error:', e?.message)
+      console.error('journey email error:', e?.message)
     }
   }
   return { sent }

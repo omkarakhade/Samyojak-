@@ -150,3 +150,86 @@ export function firstUseNudgeText(): { subject: string; body: string } {
       'If you hit anything confusing, just reply to this email and we will help. Your 14-day free trial is running.',
   }
 }
+
+
+// ---- Email journeys (sent from the daily cron, at most one email per person per run) ----
+// A: new registration -> welcome. B: inactive trial user -> nudge, then import help.
+// C: active trial user -> first invoice, then reports. The trial-ending notices live in lib/trialData.ts.
+export type JourneyKey = 'welcome' | 'nudge' | 'import_help' | 'first_invoice' | 'reports_tip'
+
+export interface JourneyContext {
+  trialStartMs: number
+  nowMs: number
+  noticesSent: Record<string, string> | null | undefined
+  recordCount: number
+  invoiceCount: number
+}
+
+const DAY_MS = 24 * 60 * 60 * 1000
+const OPT_OUT = '\n\nDo not want these tips? Reply "stop" and we will not send any more.'
+
+/** Picks the single next journey email for a trial user, or null. Each key is sent once, never twice. */
+export function nextJourneyEmail(c: JourneyContext): { key: JourneyKey; subject: string; body: string } | null {
+  if (!Number.isFinite(c.trialStartMs)) return null
+  const done = c.noticesSent || {}
+  const days = (c.nowMs - c.trialStartMs) / DAY_MS
+  if (days < 0 || days > 12) return null
+  // Never send two journey emails less than two days apart.
+  const keys: JourneyKey[] = ['welcome', 'nudge', 'import_help', 'first_invoice', 'reports_tip']
+  const lastSent = Math.max(0, ...keys.map(k => (done[k] ? new Date(done[k]).getTime() || 0 : 0)))
+  if (lastSent && c.nowMs - lastSent < 2 * DAY_MS) return null
+
+  if (!done.welcome && days < 3) {
+    return {
+      key: 'welcome',
+      subject: 'Welcome to Samyojak: two ways to get started',
+      body:
+        'Hi, welcome to Samyojak. Your 14-day free trial is running.\n\n' +
+        'There are two quick ways to see it work with your own business:\n' +
+        '1. Bring your data: upload an Excel or CSV file, check the preview, and confirm.\n' +
+        '2. Meet the assistant: type a sentence such as "sold 10 items to Raj at 100 each, he paid". You see a preview first and nothing is saved until you confirm.\n\n' +
+        'If anything is unclear, reply to this email and we will help.' + OPT_OUT,
+    }
+  }
+  if (c.recordCount === 0) {
+    if (!done.nudge && days >= 1) {
+      const t = firstUseNudgeText()
+      return { key: 'nudge', subject: t.subject, body: t.body + OPT_OUT }
+    }
+    if (done.nudge && !done.import_help && days >= 4) {
+      return {
+        key: 'import_help',
+        subject: 'Already keep your records in a spreadsheet?',
+        body:
+          'Hi, if your customers, stock or invoices already live in Excel or Google Sheets, you do not need to retype anything.\n\n' +
+          'Open the import page, upload the file, and check the preview before anything is saved. Then ask the assistant a question such as "which customers have not paid?"\n\n' +
+          'Stuck on a file? Reply with what it looks like and we will tell you how to import it.' + OPT_OUT,
+      }
+    }
+    return null
+  }
+  if (c.invoiceCount === 0) {
+    if (!done.first_invoice && days >= 3) {
+      return {
+        key: 'first_invoice',
+        subject: 'Your data is in. Next: send your first invoice',
+        body:
+          'Hi, you have started adding data to Samyojak, which is the hard part.\n\n' +
+          'The next step that usually matters most is a first invoice: open Invoices, pick a customer, add the items, and tax is worked out for your country. You can then share it with the customer.\n\n' +
+          'Reply to this email if you want help setting it up.' + OPT_OUT,
+      }
+    }
+    return null
+  }
+  if (!done.reports_tip && days >= 4) {
+    return {
+      key: 'reports_tip',
+      subject: 'See how your business is doing in one screen',
+      body:
+        'Hi, you have created invoices in Samyojak, so your reports now have real numbers behind them.\n\n' +
+        'Open Reports to see revenue, paid and unpaid invoices, and your leads in one place. You can also ask the assistant "what are my sales this month?" or "which customers have not paid?"\n\n' +
+        'Your free trial is still running. If something is missing for your business, reply and tell us.' + OPT_OUT,
+    }
+  }
+  return null
+}

@@ -8,10 +8,10 @@ import { SpeedInsights } from '@vercel/speed-insights/next'
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.samyojak-erp.com'),
   title: {
-    default: 'Samyojak — The AI Agent That Runs Your Business Records',
+    default: 'Samyojak: One Workspace for Your Whole Business',
     template: '%s | Samyojak ERP',
   },
-  description: 'Tell Samyojak what happened and it records it. Invoice clients, track stock, see who has not paid. You approve every change and can undo it.',
+  description: 'One workspace for customers, sales, invoices, stock, HR and projects. Import your spreadsheet, ask the assistant, and approve every change before it is saved.',
   keywords: [
     'ERP', 'CRM', 'GST invoicing', 'inventory management',
     'HR software', 'project management', 'SaaS ERP',
@@ -37,13 +37,13 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: 'https://www.samyojak-erp.com',
     siteName: 'Samyojak',
-    title: 'Samyojak — The AI Agent That Runs Your Business Records',
-    description: 'Tell Samyojak what happened and it records it. Invoice clients, track stock, see who has not paid. You approve every change and can undo it.',
+    title: 'Samyojak: One Workspace for Your Whole Business',
+    description: 'One workspace for customers, sales, invoices, stock, HR and projects. Import your spreadsheet, ask the assistant, and approve every change before it is saved.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Samyojak — The AI Agent That Runs Your Business Records',
-    description: 'Tell Samyojak what happened and it records it. Invoice clients, track stock, see who has not paid. You approve every change and can undo it.',
+    title: 'Samyojak: One Workspace for Your Whole Business',
+    description: 'One workspace for customers, sales, invoices, stock, HR and projects. Import your spreadsheet, ask the assistant, and approve every change before it is saved.',
   },
   alternates: { canonical: './' },
   icons: { icon: '/favicon.svg', shortcut: '/favicon.svg' },

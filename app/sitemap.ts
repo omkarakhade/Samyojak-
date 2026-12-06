@@ -60,6 +60,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/best/erp-for-small-business',
     '/best/crm-software',
     '/best/adaptive-erp',
+    '/best/ai-powered-erp',
     '/best/affordable-erp',
     '/learn',
     '/learn/what-is-erp',

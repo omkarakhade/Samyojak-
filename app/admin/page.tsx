@@ -1,5 +1,5 @@
 'use client'
-import { FUNNEL_STAGES, funnelCounts } from '@/lib/funnel'
+import { FUNNEL_STAGES, funnelCounts, funnelInsights, biggestDropOff } from '@/lib/funnel'
 import React, { useEffect, useState } from 'react'
 import Layout from '@/components/Layout'
 import { supabase } from '@/lib/supabase'
@@ -272,6 +272,33 @@ export default function AdminPanel() {
         {/* USERS TAB */}
         {activeTab === 'users' && (
           <div className="space-y-4">
+            <div className="bg-white dark:bg-[#1a2740] rounded-2xl border border-gray-100 dark:border-white/10 p-4">
+              <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase">Where people stop</p>
+              <p className="text-sm font-bold dark:text-white mt-1">{biggestDropOff(funnelCounts(users))}</p>
+              {(() => {
+                const ins = funnelInsights(users, Date.now())
+                const items: [string, number, string][] = [
+                  ['Stuck: signed up, no data', ins.stuckNoData, 'Signed up over a day ago and added nothing'],
+                  ['Active this week', ins.activeWeek, 'Did something in the last 7 days'],
+                  ['Trial ending in 3 days', ins.trialEndingSoon, 'Best time to reach out personally'],
+                  ['Trial ended, not paying', ins.expiredUnpaid, 'Ask them what was missing'],
+                ]
+                return (
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-3">
+                    {items.map(([label, n, hint]) => (
+                      <div key={label} className="rounded-xl bg-gray-50 dark:bg-white/5 p-3">
+                        <p className="text-xl font-black dark:text-white">{n}</p>
+                        <p className="text-xs font-semibold dark:text-white">{label}</p>
+                        <p className="text-xs text-gray-400">{hint}</p>
+                      </div>
+                    ))}
+                  </div>
+                )
+              })()}
+              <p className="text-xs text-gray-400 mt-3">
+                Visitors, button clicks and sign-up steps (hero_cta_click, signup_started, signup_completed, checkout_started and others) are in the Vercel Analytics dashboard under Web Analytics. The numbers on this page come from your own database.
+              </p>
+            </div>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
               {FUNNEL_STAGES.map((st, i) => {
                 const counts = funnelCounts(users)

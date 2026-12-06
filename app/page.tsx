@@ -425,6 +425,22 @@ export default function Home() {
         </div>
       </section>
 
+      {/* REAL SCREEN */}
+      <section className="px-6 py-16" style={{ background: '#FFFDF5' }}>
+        <div className="max-w-3xl mx-auto text-center">
+          <h2 className="text-3xl md:text-4xl font-black mb-3" style={{ fontFamily: 'Outfit', color: '#1E293B' }}>
+            This is the real app, not a mock-up.
+          </h2>
+          <p className="text-base mb-6" style={{ color: '#64748B' }}>
+            Revenue, invoices, leads and team in one Reports screen. Figures shown are sample data from a test account.
+          </p>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/demo/reports-sample.jpg" width={806} height={524} loading="lazy"
+            alt="Samyojak Reports and Analytics screen showing total leads, revenue collected, invoice summary and team figures"
+            className="w-full h-auto rounded-2xl" style={{ border: '2px solid #1E293B', boxShadow: '6px 6px 0px #8B5CF6' }} />
+        </div>
+      </section>
+
       {/* DATA IMPORT */}
       <section className="px-6 py-20" style={{ background: '#FFFDF5' }}>
         <div className="max-w-4xl mx-auto text-center">

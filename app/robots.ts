@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 
-const PRIVATE = ['/dashboard', '/crm', '/invoices', '/inventory', '/hr', '/projects', '/reports', '/api', '/upgrade', '/debug', '/debug-airtable', '/debug-payment', '/admin']
+const PRIVATE = ['/dashboard', '/crm', '/invoices', '/inventory', '/hr', '/projects', '/reports', '/api', '/upgrade', '/debug', '/debug-airtable', '/debug-payment', '/admin', '/demo', '/login', '/choose-plan', '/checkout']
 
 // Bots that collect pages to train AI models or bulk-copy sites: blocked everywhere.
 const TRAINING_BOTS = [

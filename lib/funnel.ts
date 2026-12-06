@@ -36,3 +36,41 @@ export function funnelCounts(users: FunnelUser[]): Record<FunnelStage, number> {
   }
   return out
 }
+
+export interface InsightUser extends FunnelUser {
+  created_at?: string | null
+  last_activity?: string | null
+  trial_end_date?: string | null
+}
+
+/** Plain-language numbers for the owner: who is stuck, who is active, who is about to run out. Owner account excluded. */
+export function funnelInsights(users: InsightUser[], nowMs: number) {
+  const DAY = 24 * 60 * 60 * 1000
+  let stuckNoData = 0, activeWeek = 0, trialEndingSoon = 0, expiredUnpaid = 0, trialing = 0
+  for (const u of users) {
+    if (u.is_admin) continue
+    const created = u.created_at ? new Date(u.created_at).getTime() : NaN
+    const last = u.last_activity ? new Date(u.last_activity).getTime() : NaN
+    if (Number.isFinite(last) && nowMs - last <= 7 * DAY) activeWeek++
+    if (u.subscription_status === 'active') continue
+    if ((u.records || 0) === 0 && Number.isFinite(created) && nowMs - created >= DAY) stuckNoData++
+    const end = u.trial_end_date ? new Date(u.trial_end_date).getTime() : NaN
+    if (Number.isFinite(end)) {
+      if (end < nowMs) expiredUnpaid++
+      else { trialing++; if (end - nowMs <= 3 * DAY) trialEndingSoon++ }
+    }
+  }
+  return { stuckNoData, activeWeek, trialEndingSoon, expiredUnpaid, trialing }
+}
+
+/** The one sentence the owner needs: where the biggest share of people stop. */
+export function biggestDropOff(counts: Record<FunnelStage, number>): string {
+  let worst: { from: FunnelStage; to: FunnelStage; lost: number } | null = null
+  for (let i = 1; i < ORDER.length; i++) {
+    const lost = counts[ORDER[i - 1]] - counts[ORDER[i]]
+    if (lost > 0 && (!worst || lost > worst.lost)) worst = { from: ORDER[i - 1], to: ORDER[i], lost }
+  }
+  if (!worst) return counts.signed_up === 0 ? 'No signups yet.' : 'Nobody has dropped between steps yet.'
+  const label = (id: FunnelStage) => FUNNEL_STAGES.find(s => s.id === id)!.label.toLowerCase()
+  return `Most people stop between "${label(worst.from)}" and "${label(worst.to)}" (${worst.lost} of ${counts[worst.from]}).`
+}

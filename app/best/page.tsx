@@ -21,6 +21,7 @@ const guides = [
   { title: 'Best ERP for Small Business', desc: 'What to look for in an ERP when budget and setup time matter most.', href: '/best/erp-for-small-business', icon: Building2, color: '#8B5CF6', bg: '#EDE9FE' },
   { title: 'Best CRM Software', desc: 'Comparing CRM options for lead tracking, pipeline management, and follow-ups.', href: '/best/crm-software', icon: Users, color: '#F472B6', bg: '#FCE7F3' },
   { title: 'Best Adaptive ERP', desc: 'Why adaptive data import matters and how to evaluate it.', href: '/best/adaptive-erp', icon: Award, color: '#34D399', bg: '#D1FAE5' },
+  { title: 'AI-Powered ERP', desc: 'Seven checks to tell a useful assistant from a chat box.', href: '/best/ai-powered-erp', icon: Award, color: '#8B5CF6', bg: '#EDE9FE' },
   { title: 'Best Affordable ERP', desc: 'ERP options that don\'t require per-user fees or annual contracts.', href: '/best/affordable-erp', icon: DollarSign, color: '#FBBF24', bg: '#FEF3C7' },
 ]
 
