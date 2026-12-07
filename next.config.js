@@ -30,7 +30,7 @@ const nextConfig = {
     return [
       {
         // tool pages and the API are never for search engines or AI crawlers
-        source: '/:path(debug-payment|admin|api)/:rest*',
+        source: '/:path(debug|debug-payment|admin|api)/:rest*',
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive, noimageindex' }],
       },
       {

@@ -95,6 +95,7 @@ const NAV_SECTIONS: NavSection[] = [
       { href: '/support', icon: Ticket, label: 'Help & Support' },
       { href: '/settings', icon: Settings, label: 'Settings' },
       { href: '/admin', icon: Settings, label: 'Admin Panel', adminOnly: true },
+      { href: '/debug', icon: ShieldCheck, label: 'Health Check', adminOnly: true },
     ],
   },
 ]

@@ -3,7 +3,7 @@ import { DATA_KEEP_DAYS, nextJourneyEmail } from '@/lib/trialLogic'
 
 /**
  * Trial data lifecycle. All data lives in Supabase (public.records), for trial and paid accounts alike.
- *  - Paid        : nothing to move, the data simply stays
+ *  - Paid        : nothing to move, the data simply stays (and is never auto-deleted)
  *  - No payment  : notices on days 7, 12, 14, 25; data deleted on day 30 (purgeExpiredTrials)
  */
 
@@ -18,6 +18,7 @@ export async function purgeExpiredTrials(): Promise<number> {
     .from('subscriptions')
     .select('user_id, email, notices_sent')
     .eq('data_store', 'supabase')
+    .is('payment_completed_at', null) // anyone who has ever paid keeps their data
     .neq('subscription_status', 'active')
     .is('data_deleted_at', null)
     .lt('trial_start_date', cutoff)
@@ -54,7 +55,7 @@ function noticeText(day: number, deleteOn: string, daysLeft: number) {
     const left = Math.max(1, Math.min(14 - day, daysLeft))
     return {
       subject: `${left} ${left === 1 ? 'day' : 'days'} left in your Samyojak trial`,
-      body: `Your free trial ends in ${left} ${left === 1 ? 'day' : 'days'}. Choose a plan any time and everything you have added moves with you automatically. Short on budget? A weekly plan lets you pay week by week and keep your data.`,
+      body: `Your free trial ends in ${left} ${left === 1 ? 'day' : 'days'}. Choose a plan any time and everything you have added stays right where it is. Short on budget? A weekly plan lets you pay week by week and keep your data.`,
       link,
     }
   }
@@ -86,6 +87,7 @@ export async function sendTrialNotices(): Promise<{ sent: number; configured: bo
     .from('subscriptions')
     .select('user_id, email, trial_start_date, notices_sent, subscription_status')
     .eq('data_store', 'supabase')
+    .is('payment_completed_at', null) // trial reminders are for people who have never paid
     .neq('subscription_status', 'active')
     .neq('subscription_status', 'cancelled')
     .is('data_deleted_at', null)
@@ -146,6 +148,7 @@ export async function sendFirstUseNudges(): Promise<{ sent: number }> {
     .select('user_id, email, trial_start_date, notices_sent, subscription_status')
     .eq('data_store', 'supabase')
     .eq('subscription_status', 'trial')
+    .is('payment_completed_at', null)
     .is('data_deleted_at', null)
     .limit(200)
 

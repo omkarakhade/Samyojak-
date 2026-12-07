@@ -599,6 +599,11 @@ export default function AdminPanel() {
             </div>
 
             <div className="flex gap-3 flex-wrap">
+              <a href="/debug" target="_blank"
+                className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold hover:opacity-80 transition-opacity"
+                style={{ background: '#FEF3C7', color: '#92400E', border: '1.5px solid #FBBF24' }}>
+                🩺 Health Check
+              </a>
               <a href="https://vercel.com/dashboard" target="_blank"
                 className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold hover:opacity-80 transition-opacity"
                 style={{ background: '#F1F5F9', color: '#1E293B', border: '1.5px solid #E2E8F0' }}>
@@ -615,7 +620,8 @@ export default function AdminPanel() {
               style={{ background: '#F0FDF4', border: '1.5px solid #34D399' }}>
               <p className="text-sm font-bold text-green-800 mb-2">✅ All systems operational</p>
               <p className="text-xs text-green-700">
-                Supabase · Groq AI · Dodo Payments · Vercel — all connected and running.
+                Supabase · Groq AI · Dodo Payments · Vercel.
+                Open the Health Check for live status.
               </p>
             </div>
           </div>
