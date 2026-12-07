@@ -4,7 +4,7 @@ import { fetchUserRecords } from '@/lib/userData'
 import { computeSummary } from '@/lib/insights'
 import { getEntitlement, moduleAllowed } from '@/lib/access'
 
-/** Live numbers for the side panel next to the chat. One Airtable query. */
+/** Live numbers for the side panel next to the chat. One query. */
 export async function GET(req: NextRequest) {
   try {
     const user = await getAuthedUser(req)

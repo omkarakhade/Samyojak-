@@ -59,7 +59,7 @@ export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url)
   const importId = searchParams.get('importId')
 
-  // ?modules=CRM,Invoices,... → many modules with ONE Airtable query
+  // ?modules=CRM,Invoices,... → many modules with ONE query
   const modulesParam = searchParams.get('modules')
   if (modulesParam) {
     const modules = Array.from(new Set(modulesParam.split(',').map(m => m.trim()).filter(Boolean))).slice(0, 10)

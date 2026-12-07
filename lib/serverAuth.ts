@@ -71,7 +71,7 @@ export function isAdminUser(user: { email?: string | null } | null) {
   return !!user && user.email === ADMIN_EMAIL
 }
 
-/** Supabase user ids are UUIDs. Anything else must never reach an Airtable formula. */
+/** Supabase user ids are UUIDs. Anything else is rejected before it reaches a query. */
 export function isSafeId(id: unknown): id is string {
   return typeof id === 'string' && /^[A-Za-z0-9-]{8,64}$/.test(id)
 }
@@ -81,7 +81,7 @@ export function isSafeModule(m: unknown): m is string {
   return typeof m === 'string' && /^[A-Za-z0-9 _-]{1,40}$/.test(m)
 }
 
-/** Record ids: Airtable ids (recXXXXXXXXXXXXXX) or Supabase UUIDs (trial accounts). */
+/** Record ids: Supabase UUIDs (older recXXXXXXXXXXXXXX ids are still accepted so nothing breaks). */
 export function isSafeRecordId(id: unknown): id is string {
   return isStoreRecordId(id)
 }

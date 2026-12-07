@@ -1,96 +1,14 @@
 import { createSupabaseAdminClient } from '@/lib/supabaseAdmin'
-import { airtableCreateRaw, forgetStoreKind, rowToRecord } from '@/lib/store'
 import { DATA_KEEP_DAYS, nextJourneyEmail } from '@/lib/trialLogic'
 
 /**
- * Trial data lifecycle.
- *  - Free trial  : data lives in Supabase (public.records)
- *  - Payment     : data is copied to Airtable, then removed from Supabase (migrateTrialData)
+ * Trial data lifecycle. All data lives in Supabase (public.records), for trial and paid accounts alike.
+ *  - Paid        : nothing to move, the data simply stays
  *  - No payment  : notices on days 7, 12, 14, 25; data deleted on day 30 (purgeExpiredTrials)
  */
 
 const DAY = 24 * 60 * 60 * 1000
-const MOVE_CHUNK = 10 // rows per Airtable request; marked as moved right after each one
-const MOVE_TO_AIRTABLE = false
 const NOTICE_DAYS = [7, 12, 14, 25]
-
-/** Only one mover per user at a time (webhook and daily job can overlap). */
-async function claimLock(userId: string): Promise<boolean> {
-  const supabase = createSupabaseAdminClient()
-  const stale = new Date(Date.now() - 2 * 60 * 1000).toISOString()
-  const { data } = await supabase
-    .from('subscriptions')
-    .update({ migration_lock: new Date().toISOString() })
-    .eq('user_id', userId)
-    .or(`migration_lock.is.null,migration_lock.lt.${stale}`)
-    .select('id')
-  return !!data && data.length > 0
-}
-
-async function releaseLock(userId: string) {
-  await createSupabaseAdminClient().from('subscriptions').update({ migration_lock: null }).eq('user_id', userId)
-}
-
-export interface MoveResult {
-  done: boolean
-  moved: number
-  skipped?: string
-}
-
-/**
- * Copy a paid user's trial data from Supabase to Airtable.
- * Safe to run again: rows already copied are marked, and the user keeps reading from
- * Supabase until the very last step flips subscriptions.data_store to 'airtable'.
- */
-export async function migrateTrialData(userId: string, budgetMs = 40_000): Promise<MoveResult> {
-  const supabase = createSupabaseAdminClient()
-  const started = Date.now()
-
-  const { data: sub } = await supabase
-    .from('subscriptions')
-    .select('data_store, subscription_status')
-    .eq('user_id', userId)
-    .maybeSingle()
-  if (!sub) return { done: false, moved: 0, skipped: 'no subscription' }
-  if (sub.data_store !== 'supabase') return { done: true, moved: 0, skipped: 'already on Airtable' }
-  if (sub.subscription_status !== 'active') return { done: false, moved: 0, skipped: 'not paid' }
-  // Paid accounts keep their data in Supabase (no record cap, nothing to move).
-  if (!MOVE_TO_AIRTABLE) return { done: true, moved: 0, skipped: 'stays on Supabase' }
-
-  if (!(await claimLock(userId))) return { done: false, moved: 0, skipped: 'another move is running' }
-
-  let moved = 0
-  try {
-    while (Date.now() - started < budgetMs) {
-      const { data: rows, error } = await supabase
-        .from('records')
-        .select('*')
-        .eq('user_id', userId)
-        .eq('moved', false)
-        .order('created_at', { ascending: true })
-        .limit(MOVE_CHUNK)
-      if (error) throw new Error(error.message)
-
-      if (!rows || rows.length === 0) {
-        // Everything is in Airtable. Remove the Supabase copy and switch over.
-        await supabase.from('records').delete().eq('user_id', userId)
-        await supabase.from('subscriptions').update({ data_store: 'airtable' }).eq('user_id', userId)
-        forgetStoreKind(userId)
-        return { done: true, moved }
-      }
-
-      await airtableCreateRaw(rows.map(r => ({ fields: rowToRecord(r).fields })))
-      await supabase.from('records').update({ moved: true }).in('id', rows.map((r: any) => r.id))
-      moved += rows.length
-    }
-    return { done: false, moved }
-  } catch (e: any) {
-    console.error('migrateTrialData error:', userId, e?.message)
-    return { done: false, moved, skipped: e?.full ? 'Airtable full' : 'error' }
-  } finally {
-    await releaseLock(userId)
-  }
-}
 
 /** Delete trial data of people who never paid, 30 days after their trial started. */
 export async function purgeExpiredTrials(): Promise<number> {

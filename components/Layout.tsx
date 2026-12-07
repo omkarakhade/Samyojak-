@@ -8,7 +8,7 @@ import {
   LayoutDashboard, Users, FileText, Package, UserCheck,
   FolderOpen, BarChart3, Brain, Settings, LogOut,
   ChevronLeft, ChevronRight, Menu, X, FileCheck,
-  RefreshCw, UserPlus, TrendingUp, Ticket, Bug, Wallet, Truck, ClipboardList, RotateCcw, Factory, ShieldCheck, Clock, Laptop, BookOpen, Layers
+  RefreshCw, UserPlus, TrendingUp, Ticket, Wallet, Truck, ClipboardList, RotateCcw, Factory, ShieldCheck, Clock, Laptop, BookOpen, Layers
 } from 'lucide-react'
 
 const ADMIN_EMAIL = 'omkarakhade083@gmail.com'
@@ -94,7 +94,6 @@ const NAV_SECTIONS: NavSection[] = [
     items: [
       { href: '/support', icon: Ticket, label: 'Help & Support' },
       { href: '/settings', icon: Settings, label: 'Settings' },
-      { href: '/debug', icon: Bug, label: 'Debug', adminOnly: true },
       { href: '/admin', icon: Settings, label: 'Admin Panel', adminOnly: true },
     ],
   },

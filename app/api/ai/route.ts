@@ -31,13 +31,6 @@ async function fetchAllUserData(userId: string, allowed: string[]): Promise<Reco
 }
 
 async function buildContext(userId?: string, allowed: string[] = []) {
-  // Legacy shared tables are no longer read (they were visible to every user)
-  const airtableLeads: any[] = []
-  const airtableInvoices: any[] = []
-  const airtableProducts: any[] = []
-  const airtableEmployees: any[] = []
-  const airtableProjects: any[] = []
-
   let userLeads: any[] = []
   let userInvoices: any[] = []
   let userProducts: any[] = []
@@ -53,25 +46,19 @@ async function buildContext(userId?: string, allowed: string[] = []) {
     userProjects = all.Projects
   }
 
-  // Merge airtable + userdata
   const allLeads = [
-    ...airtableLeads.map((r: any) => r.fields || {}),
     ...userLeads,
   ]
   const allInvoices = [
-    ...airtableInvoices.map((r: any) => r.fields || {}),
     ...userInvoices,
   ]
   const allProducts = [
-    ...airtableProducts.map((r: any) => r.fields || {}),
     ...userProducts,
   ]
   const allEmployees = [
-    ...airtableEmployees.map((r: any) => r.fields || {}),
     ...userEmployees,
   ]
   const allProjects = [
-    ...airtableProjects.map((r: any) => r.fields || {}),
     ...userProjects,
   ]
 

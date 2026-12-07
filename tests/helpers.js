@@ -7,7 +7,7 @@ const Module = require('module')
 const ROOT = path.resolve(__dirname, '..')
 const cache = {}
 
-/** In-memory stand-ins, so tests never touch Supabase, Airtable or the AI model. */
+/** In-memory stand-ins, so tests never touch Supabase or the AI model. */
 const state = { rows: [] }
 const fakeStore = () => ({
   storeList: async () => state.rows,

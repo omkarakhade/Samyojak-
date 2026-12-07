@@ -229,7 +229,6 @@ export default function AdminPanel() {
                   {[
                     { label: 'Generate Demo Link', action: () => setActiveTab('demo-links'), color: '#8B5CF6', emoji: '🔗' },
                     { label: 'View All Users', action: () => setActiveTab('users'), color: '#34D399', emoji: '👥' },
-                    { label: 'Open Debug Page', action: () => window.open('/debug', '_blank'), color: '#FBBF24', emoji: '🐛' },
                     { label: 'View System Status', action: () => setActiveTab('system'), color: '#F472B6', emoji: '⚙️' },
                   ].map(a => (
                     <button key={a.label} onClick={a.action}
@@ -582,8 +581,7 @@ export default function AdminPanel() {
               {[
                 { label: 'Product', value: 'Samyojak ERP', icon: '🚀' },
                 { label: 'Version', value: 'Next.js 15.3.6', icon: '⚡' },
-                { label: 'Database', value: 'Airtable', icon: '🗄️' },
-                { label: 'Auth', value: 'Supabase', icon: '🔒' },
+                { label: 'Database & Auth', value: 'Supabase', icon: '🗄️' },
                 { label: 'AI Model', value: 'openai/gpt-oss-20b (Groq)', icon: '🤖' },
                 { label: 'Payments', value: 'Dodo Payments', icon: '💳' },
                 { label: 'Email', value: 'Resend', icon: '📧' },
@@ -601,16 +599,6 @@ export default function AdminPanel() {
             </div>
 
             <div className="flex gap-3 flex-wrap">
-              <a href="/debug" target="_blank"
-                className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold hover:opacity-80 transition-opacity"
-                style={{ background: '#FEF3C7', color: '#92400E', border: '1.5px solid #FBBF24' }}>
-                🐛 Open Debug Page
-              </a>
-              <a href="https://airtable.com" target="_blank"
-                className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold hover:opacity-80 transition-opacity"
-                style={{ background: '#EDE9FE', color: '#8B5CF6', border: '1.5px solid #8B5CF6' }}>
-                📊 Open Airtable
-              </a>
               <a href="https://vercel.com/dashboard" target="_blank"
                 className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold hover:opacity-80 transition-opacity"
                 style={{ background: '#F1F5F9', color: '#1E293B', border: '1.5px solid #E2E8F0' }}>
@@ -627,8 +615,7 @@ export default function AdminPanel() {
               style={{ background: '#F0FDF4', border: '1.5px solid #34D399' }}>
               <p className="text-sm font-bold text-green-800 mb-2">✅ All systems operational</p>
               <p className="text-xs text-green-700">
-                Airtable · Supabase · Groq AI · Dodo Payments · Vercel — all connected and running.
-                Check /debug page for detailed health status.
+                Supabase · Groq AI · Dodo Payments · Vercel — all connected and running.
               </p>
             </div>
           </div>

@@ -30,7 +30,7 @@ const nextConfig = {
     return [
       {
         // tool pages and the API are never for search engines or AI crawlers
-        source: '/:path(debug|debug-airtable|debug-payment|admin|api)/:rest*',
+        source: '/:path(debug-payment|admin|api)/:rest*',
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive, noimageindex' }],
       },
       {
@@ -64,7 +64,7 @@ const nextConfig = {
               "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
               "font-src 'self' https://fonts.gstatic.com data:",
               "img-src 'self' data: https: blob:",
-              "connect-src 'self' https://*.supabase.co https://api.airtable.com https://api.qrserver.com https://api.groq.com https://api.dodopayments.com https://test.dodopayments.com wss://*.supabase.co",
+              "connect-src 'self' https://*.supabase.co https://api.qrserver.com https://api.groq.com https://api.dodopayments.com https://test.dodopayments.com wss://*.supabase.co",
               "frame-src 'self' https://*.dodopayments.com https://checkout.dodopayments.com https://test.checkout.dodopayments.com",
               "frame-ancestors 'self'",
             ].join('; '),

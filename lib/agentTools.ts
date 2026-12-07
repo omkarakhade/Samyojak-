@@ -164,7 +164,7 @@ export function sanitizeActions(raw: any): AgentAction[] {
   return actions
 }
 
-// ───────────────────────── Airtable helpers ─────────────────────────
+// ───────────────────────── Record helpers ─────────────────────────
 
 function assertSafeUserId(userId: string) {
   if (!/^[A-Za-z0-9-]{8,64}$/.test(userId)) throw new Error('Invalid user id')

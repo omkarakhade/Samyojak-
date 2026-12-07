@@ -9,7 +9,7 @@ export interface UserRow {
 
 /**
  * All records of one user for several modules, from wherever their data lives
- * (Supabase while on trial, Airtable once paid).
+ * (Supabase).
  * Returns { CRM: [...], Invoices: [...] } with the parsed record data (no _meta).
  */
 export async function fetchUserRecords(

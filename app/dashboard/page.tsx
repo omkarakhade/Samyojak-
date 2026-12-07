@@ -59,7 +59,7 @@ export default function Dashboard() {
   const loadStats = async (uid: string) => {
     try {
       const modules = ['CRM', 'Invoices', 'Inventory', 'HR', 'Projects', 'Quotations', 'Recruiting']
-      // One request for all modules (keeps Airtable API usage low)
+      // One request for all modules (fewer round trips)
       const all = await fetch(`/api/universal-data?modules=${modules.join(',')}`).then(r => r.json())
       const byModule = all.modules || {}
 

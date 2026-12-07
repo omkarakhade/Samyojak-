@@ -30,7 +30,7 @@ export default function BIDashboard() {
   const loadData = async () => {
     setLoading(true)
     try {
-      // One request for all modules (keeps Airtable API usage low)
+      // One request for all modules (fewer round trips)
       const all = await fetch('/api/universal-data?modules=CRM,Invoices,Inventory,HR,Projects').then(r => r.json())
       const m = all.modules || {}
       const [crm, invoices, inventory, hr, projects] = [m.CRM, m.Invoices, m.Inventory, m.HR, m.Projects].map(

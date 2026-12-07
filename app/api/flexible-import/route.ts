@@ -3,7 +3,7 @@ import { getAuthedUser, isSafeModule } from '@/lib/serverAuth'
 import { storeCreate } from '@/lib/store'
 import { lockedModules, lockedText } from '@/lib/access'
 
-async function saveToAirtable(userId: string, module: string, records: Record<string, unknown>[], source: string) {
+async function saveRecords(userId: string, module: string, records: Record<string, unknown>[], source: string) {
   const today = new Date().toISOString().split('T')[0]
   const items = records.map(record => ({
     fields: {
@@ -79,7 +79,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Could not read CSV file. Make sure it has headers in the first row.' }, { status: 400 })
     }
 
-    const results = await saveToAirtable(userId, module, rows, source)
+    const results = await saveRecords(userId, module, rows, source)
 
     return NextResponse.json({
       success: true,

@@ -1,7 +1,6 @@
-import { NextRequest, NextResponse, after } from 'next/server'
+import { NextRequest, NextResponse } from 'next/server'
 import crypto from 'crypto'
 import { createSubscriptionRecord, getSubscriptionByUserId, updateSubscriptionStatus } from '@/lib/subscriptionDb'
-import { migrateTrialData } from '@/lib/trialData'
 import { setPlanLabel } from '@/lib/productLookup'
 import { isSafeId } from '@/lib/serverAuth'
 import type { PlanTier, PlanType } from '@/lib/trialLogic'
@@ -79,11 +78,6 @@ export async function POST(req: NextRequest) {
       ...(planType ? { planType } : {}),
     })
     if (planTier) await setPlanLabel(userId, planTier)
-
-    // Move trial data to Airtable after replying. The daily job finishes it if it runs long.
-    after(async () => {
-      try { await migrateTrialData(userId) } catch (e) { console.error('trial data move failed:', e) }
-    })
 
     return NextResponse.json({ received: true, unlocked: true })
   } catch (err) {

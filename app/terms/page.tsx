@@ -27,7 +27,7 @@ export default function Terms() {
           </section>
           <section>
             <h2 className="text-xl font-bold text-gray-900 mb-3">5. Service Availability</h2>
-            <p>We strive for 99.9% uptime but cannot guarantee uninterrupted service. We are not liable for any downtime or data loss caused by third-party services including Supabase, Airtable, or Vercel.</p>
+            <p>We strive for 99.9% uptime but cannot guarantee uninterrupted service. We are not liable for any downtime or data loss caused by third-party services including Supabase or Vercel.</p>
           </section>
           <section>
             <h2 className="text-xl font-bold text-gray-900 mb-3">6. Governing Law</h2>
