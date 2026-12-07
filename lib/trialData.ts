@@ -47,6 +47,91 @@ export async function purgeExpiredTrials(): Promise<number> {
   return purged
 }
 
+// ───────────── renewal reminders (people who paid before) ─────────────
+
+function renewalText(step: 'r0' | 'r7' | 'r30') {
+  const link = 'https://www.samyojak-erp.com/pricing'
+  if (step === 'r0') {
+    return {
+      subject: 'Your Samyojak plan has ended. Your data is safe',
+      body: 'Your plan has ended, but nothing has been deleted. Everything you added is kept exactly as it was. Renew whenever you are ready and carry on where you stopped. A weekly plan is there if money is tight this month.',
+      link,
+    }
+  }
+  if (step === 'r7') {
+    return {
+      subject: 'Your Samyojak data is waiting for you',
+      body: 'A quick note that your records are still safe with us. Whenever you want to come back, choose a plan and everything is there. A weekly plan lets you pay week by week.',
+      link,
+    }
+  }
+  return {
+    subject: 'Still here when you need us',
+    body: 'Your Samyojak records are still safe and untouched. If things got busy or money is tight, a weekly plan is the easiest way back. Just pick a plan and carry on.',
+    link,
+  }
+}
+
+/**
+ * People who paid at some point and whose plan has lapsed (a missed weekly payment, a cancellation).
+ * They get up to three gentle reminders (on the day we notice, after 7 days, after 30 days).
+ * Their data is never deleted. If they pay again, the cycle starts fresh at the next lapse.
+ */
+export async function sendRenewalReminders(): Promise<{ sent: number }> {
+  const key = process.env.RESEND_API_KEY
+  const from = process.env.TRIAL_EMAIL_FROM
+  if (!key || !from) return { sent: 0 }
+
+  const supabase = createSupabaseAdminClient()
+  const { data: subs } = await supabase
+    .from('subscriptions')
+    .select('user_id, email, notices_sent, subscription_status, payment_completed_at')
+    .eq('data_store', 'supabase')
+    .not('payment_completed_at', 'is', null)
+    .in('subscription_status', ['expired', 'cancelled'])
+    .limit(500)
+
+  let sent = 0
+  for (const s of subs || []) {
+    if (!s.email) continue
+    let done: Record<string, string> = { ...((s as any).notices_sent || {}) }
+    const paidAt = new Date(s.payment_completed_at as string).getTime()
+    const seen = done.lapse_seen ? new Date(done.lapse_seen).getTime() : 0
+    // a payment after the last lapse means this is a new lapse: start the reminders again
+    if (seen && paidAt > seen) {
+      for (const k of ['lapse_seen', 'r0', 'r7', 'r30']) delete done[k]
+    }
+    const now = Date.now()
+    if (!done.lapse_seen) done.lapse_seen = new Date(now).toISOString()
+    const days = Math.floor((now - new Date(done.lapse_seen).getTime()) / DAY)
+    const due: ('r0' | 'r7' | 'r30') | null = !done.r0 ? 'r0' : days >= 30 && !done.r30 ? 'r30' : days >= 7 && !done.r7 && !done.r30 ? 'r7' : null
+
+    if (due) {
+      const t = renewalText(due)
+      try {
+        const res = await fetch('https://api.resend.com/emails', {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            from,
+            to: [s.email],
+            subject: t.subject,
+            html: `<div style="font-family:sans-serif;max-width:520px"><p>${t.body}</p><p><a href="${t.link}">Choose a plan</a></p><p style="color:#64748B;font-size:12px">Samyojak</p></div>`,
+          }),
+        })
+        if (!res.ok) { console.error('renewal email failed:', res.status); continue }
+        done[due] = new Date(now).toISOString()
+        sent++
+      } catch (e: any) {
+        console.error('renewal email error:', e?.message)
+        continue
+      }
+    }
+    await supabase.from('subscriptions').update({ notices_sent: done }).eq('user_id', s.user_id)
+  }
+  return { sent }
+}
+
 // ───────────── reminder emails ─────────────
 
 function noticeText(day: number, deleteOn: string, daysLeft: number) {

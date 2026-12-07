@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getAuthedUser, ADMIN_EMAIL } from '@/lib/serverAuth'
 import { createSupabaseAdminClient } from '@/lib/supabaseAdmin'
-import { MAX_TRIAL_ROWS } from '@/lib/store'
+import { MAX_TRIAL_ROWS, MAX_PAID_ROWS } from '@/lib/store'
 
 export const maxDuration = 30
 
@@ -26,7 +26,7 @@ export async function GET(req: NextRequest) {
   // Read test
   const t0 = Date.now()
   const { count: recordCount, error: readErr } = await db.from('records').select('id', { count: 'exact', head: true })
-  out.read = readErr ? { ok: false, error: readErr.message } : { ok: true, ms: Date.now() - t0, records: recordCount || 0, cap: MAX_TRIAL_ROWS }
+  out.read = readErr ? { ok: false, error: readErr.message } : { ok: true, ms: Date.now() - t0, records: recordCount || 0, cap: MAX_TRIAL_ROWS, paidCap: MAX_PAID_ROWS }
 
   // Write, read back, delete (a throw-away row for the admin account)
   try {

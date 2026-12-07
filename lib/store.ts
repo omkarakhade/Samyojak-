@@ -16,7 +16,8 @@ export interface StoreRecord {
   fields: Record<string, any>
 }
 
-export const MAX_TRIAL_ROWS = 20000
+export const MAX_TRIAL_ROWS = 20000 // free trial accounts
+export const MAX_PAID_ROWS = 500000 // anyone who has paid
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const LEGACY_ID_RE = /^rec[A-Za-z0-9]{10,20}$/
@@ -117,7 +118,7 @@ export async function storeFindBatch(userId: string, batchId: string): Promise<s
 
 /**
  * Create records. Each item is { fields } in the app's record shape. Returns the new ids.
- * On failure throws an Error with .created (how many were saved first) and .full (storage cap reached).
+ * On failure throws an Error with .created (how many were saved first) and .full (account record limit reached).
  */
 export async function storeCreate(userId: string, items: { fields: Record<string, any> }[]): Promise<string[]> {
   assertUser(userId)
@@ -127,7 +128,10 @@ export async function storeCreate(userId: string, items: { fields: Record<string
   const supabase = createSupabaseAdminClient()
   const { count } = await supabase
     .from('records').select('id', { count: 'exact', head: true }).eq('user_id', userId)
-  if ((count || 0) + items.length > MAX_TRIAL_ROWS) {
+  const { data: sub } = await supabase
+    .from('subscriptions').select('payment_completed_at').eq('user_id', userId).maybeSingle()
+  const cap = sub?.payment_completed_at ? MAX_PAID_ROWS : MAX_TRIAL_ROWS
+  if ((count || 0) + items.length > cap) {
     throw Object.assign(new Error('full'), { created: 0, full: true })
   }
   const rows = items.map(i => fieldsToRow(userId, i.fields))

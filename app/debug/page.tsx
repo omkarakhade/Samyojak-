@@ -47,7 +47,7 @@ export default function HealthPage() {
             </p>
             <section>
               <h2 className="text-white font-bold mb-2">Database</h2>
-              <Row label="Read" ok={!!res.read?.ok} note={res.read?.ok ? `${res.read.records} records, ${res.read.ms} ms (limit ${res.read.cap} per account)` : res.read?.error} />
+              <Row label="Read" ok={!!res.read?.ok} note={res.read?.ok ? `${res.read.records} records, ${res.read.ms} ms (limit ${res.read.cap} per trial account, ${res.read.paidCap} once paid)` : res.read?.error} />
               <Row label="Write, read back, delete" ok={!!res.write?.ok} note={res.write?.error} />
               <Row label="Accounts table" ok={!!res.accounts?.ok} note={res.accounts?.error} />
             </section>
