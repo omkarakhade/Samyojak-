@@ -430,7 +430,8 @@ const rowsCache: Record<number, Record<string, string>[]> = {}
 function plainText(t: string): string {
   return (t || '')
     .replace(/\u20B9\s?/g, 'Rs ')
-    .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '')
+    .replace(/[\uD83C-\uD83E][\uDC00-\uDFFF]/g, '')
+    .replace(/[\u2600-\u27BF\uFE0F\u200D]/g, '')
     .replace(/[ \t]{2,}/g, ' ')
     .trim()
 }
