@@ -1083,7 +1083,7 @@ export default function AIAssistant() {
 
   return (
     <Layout>
-      <div className="max-w-5xl mx-auto flex gap-4" style={{ height: 'calc(100vh - 120px)' }}>
+      <div className="w-full flex gap-5" style={{ height: 'calc(100vh - 112px)', minHeight: 520 }}>
       <div className="flex flex-col flex-1 min-w-0 h-full">
 
         {/* Header */}
@@ -1124,7 +1124,7 @@ export default function AIAssistant() {
         <SummaryTiles summary={summary} />
 
         {pins.length > 0 && (
-          <div className="flex gap-2 flex-wrap mb-3 flex-shrink-0 lg:hidden">
+          <div className="flex gap-2 flex-wrap mb-3 flex-shrink-0 xl:hidden">
             {pins.map(id => (
               <button key={id} onClick={() => showPinned(id)}
                 className="flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold"
@@ -1230,8 +1230,8 @@ export default function AIAssistant() {
                 </div>
               )}
               <div
-                className={`px-4 py-3 rounded-2xl text-sm leading-relaxed ${
-                  msg.actions || msg.card || msg.migration ? 'w-full max-w-full md:max-w-xl' : 'max-w-xs md:max-w-md lg:max-w-lg'
+                className={`px-5 py-4 rounded-2xl text-[15px] md:text-base leading-relaxed ${
+                  msg.actions || msg.card || msg.migration ? 'w-full max-w-full md:max-w-4xl' : 'max-w-[88%] md:max-w-3xl'
                 } ${msg.role === 'user' ? 'text-white' : 'dark:text-gray-200 text-gray-800'}`}
                 style={{
                   background: msg.role === 'user' ? '#8B5CF6' : 'white',
@@ -1394,7 +1394,7 @@ export default function AIAssistant() {
             disabled={loading}
             aria-label="Attach a file"
             title="Attach a sheet, a PDF, or a photo of a bill or stock list"
-            className="px-3 py-3 rounded-xl font-bold text-sm disabled:opacity-40 flex-shrink-0"
+            className="px-4 py-4 rounded-2xl font-bold text-sm disabled:opacity-40 flex-shrink-0"
             style={{ background: '#EDE9FE', color: '#8B5CF6', border: '1.5px solid #C4B5FD' }}>
             <Paperclip size={18} />
           </button>
@@ -1404,12 +1404,12 @@ export default function AIAssistant() {
             onChange={e => setInput(e.target.value)}
             onKeyDown={e => e.key === 'Enter' && !e.shiftKey && sendMessage()}
             placeholder="Ask a question, or tell me what to record..."
-            className="flex-1 px-4 py-3 rounded-xl text-sm outline-none border border-gray-300 dark:border-white/20 focus:ring-2 focus:ring-violet-500 dark:bg-[#1a2740] dark:text-white"
+            className="flex-1 px-5 py-4 rounded-2xl text-base outline-none border border-gray-300 dark:border-white/20 focus:ring-2 focus:ring-violet-500 dark:bg-[#1a2740] dark:text-white"
           />
           <button
             onClick={() => sendMessage()}
             disabled={!input.trim() || loading}
-            className="px-4 py-3 rounded-xl text-white font-bold text-sm disabled:opacity-40 transition-opacity hover:opacity-90 flex-shrink-0"
+            className="px-5 py-4 rounded-2xl text-white font-bold text-sm disabled:opacity-40 transition-opacity hover:opacity-90 flex-shrink-0"
             style={{ background: '#8B5CF6' }}>
             <Send size={18} />
           </button>
@@ -1417,7 +1417,7 @@ export default function AIAssistant() {
 
       </div>
 
-      <aside className="hidden lg:block w-64 flex-shrink-0 space-y-4 overflow-y-auto">
+      <aside className="hidden xl:block w-72 flex-shrink-0 space-y-4 overflow-y-auto">
         <div className="rounded-2xl p-4" style={{ background: 'white', border: '1.5px solid #E2E8F0' }}>
           <p className="text-xs font-black uppercase tracking-wide mb-3" style={{ color: '#94A3B8' }}>Your dashboard</p>
           <div className="space-y-1.5">
