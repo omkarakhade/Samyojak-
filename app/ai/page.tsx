@@ -426,6 +426,15 @@ let chatCache: Message[] = []
 let chatCacheUser = ''
 const rowsCache: Record<number, Record<string, string>[]> = {}
 
+// Old Windows/Chrome setups draw emoji and the rupee sign as empty boxes. Show plain text instead.
+function plainText(t: string): string {
+  return (t || '')
+    .replace(/\u20B9\s?/g, 'Rs ')
+    .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '')
+    .replace(/[ \t]{2,}/g, ' ')
+    .trim()
+}
+
 export default function AIAssistant() {
   const [plan, setPlan] = useState('')
   const [userId, setUserId] = useState('')
@@ -1101,6 +1110,7 @@ export default function AIAssistant() {
           </select>
         </div>
 
+        <div className="flex-1 min-h-0 overflow-y-auto pr-1 flex flex-col">
         {ent?.status === 'trial' && (
           <div className="mb-3 px-4 py-2 rounded-xl text-xs flex-shrink-0 flex flex-wrap items-center gap-x-3 gap-y-1"
             style={{ background: '#FEF3C7', border: '1px solid #FBBF24', color: '#92400E' }}>
@@ -1137,7 +1147,7 @@ export default function AIAssistant() {
                 <span className="text-xs text-gray-500">Analyzing your data...</span>
               </div>
             ) : (
-              <p className="text-sm leading-relaxed" style={{ color: '#C4B5FD' }}>{greeting}</p>
+              <p className="text-sm leading-relaxed" style={{ color: '#C4B5FD' }}>{plainText(greeting)}</p>
             )}
           </div>
         )}
@@ -1209,7 +1219,7 @@ export default function AIAssistant() {
         )}
 
         {/* Messages */}
-        <div className="flex-1 overflow-y-auto space-y-3 mb-4 pr-1">
+        <div className="space-y-3 mb-4 flex-1">
           {messages.map((msg, i) => (
             <div key={i} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
               {msg.role === 'ai' && (
@@ -1226,7 +1236,7 @@ export default function AIAssistant() {
                   background: msg.role === 'user' ? '#8B5CF6' : 'white',
                   border: msg.role === 'ai' ? '1.5px solid #E2E8F0' : 'none',
                 }}>
-                {msg.text}
+                {msg.role === 'ai' ? plainText(msg.text) : msg.text}
 
                 {msg.card && (
                   <InsightView
@@ -1273,7 +1283,7 @@ export default function AIAssistant() {
                 {msg.status === 'saved' && (
                   <div className="flex items-center gap-3 mt-3 flex-wrap">
                     <span className="text-xs font-bold" style={{ color: '#065F46' }}>
-                      ✅ {[
+                      {[
                         msg.count ? `Added ${msg.count} record${msg.count > 1 ? 's' : ''}` : '',
                         msg.updated ? `Updated ${msg.updated} record${msg.updated > 1 ? 's' : ''}` : '',
                       ].filter(Boolean).join(' · ') || 'Done'}
@@ -1348,6 +1358,7 @@ export default function AIAssistant() {
           )}
           <div ref={bottomRef} />
         </div>
+        </div>
 
         {/* Once a conversation is going, the things I noticed stay one tap away */}
         {messages.length > 0 && noticedList.length > 0 && (
@@ -1355,7 +1366,7 @@ export default function AIAssistant() {
             <button onClick={() => setNudgeOpen(o => !o)}
               className="w-full text-left px-3 py-2 rounded-xl text-xs font-bold"
               style={{ background: '#FFFBEB', color: '#92400E', border: '1.5px solid #FCD34D' }}>
-              💡 {noticedList.length} {noticedList.length === 1 ? 'thing' : 'things'} I noticed {nudgeOpen ? '▲' : '▼'}
+              {noticedList.length} {noticedList.length === 1 ? 'thing' : 'things'} I noticed {nudgeOpen ? '▲' : '▼'}
             </button>
             {nudgeOpen && (
               <div className="mt-1 p-3 rounded-xl space-y-2" style={{ background: '#FFFBEB', border: '1.5px solid #FCD34D' }}>
