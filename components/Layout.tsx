@@ -8,7 +8,7 @@ import {
   LayoutDashboard, Users, FileText, Package, UserCheck,
   FolderOpen, BarChart3, Brain, Settings, LogOut,
   ChevronLeft, ChevronRight, Menu, X, FileCheck,
-  RefreshCw, UserPlus, TrendingUp, Ticket, Wallet, Truck, ClipboardList, RotateCcw, Factory, ShieldCheck, Clock, Laptop, BookOpen, Layers
+  RefreshCw, UserPlus, TrendingUp, Ticket, Wallet, Truck, ClipboardList, RotateCcw, Factory, ShieldCheck, Clock, Laptop, BookOpen, Layers, ShoppingCart
 } from 'lucide-react'
 
 const ADMIN_EMAIL = 'omkarakhade083@gmail.com'
@@ -42,6 +42,7 @@ const NAV_SECTIONS: NavSection[] = [
       { href: '/crm', icon: Users, label: 'Leads & CRM' },
       { href: '/quotations', icon: FileCheck, label: 'Quotations' },
       { href: '/sales-orders', icon: ClipboardList, label: 'Sales Orders' },
+      { href: '/counter', icon: ShoppingCart, label: 'Counter (POS)', badge: '🆕' },
       { href: '/invoices', icon: FileText, label: 'Invoices' },
       { href: '/recurring', icon: RefreshCw, label: 'Recurring Invoices' },
       { href: '/returns', icon: RotateCcw, label: 'Returns & Refunds' },

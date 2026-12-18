@@ -8,6 +8,8 @@ import { Plus, AlertCircle, RefreshCw } from 'lucide-react'
 import { parseLineItems, lineItemsTotal } from '@/lib/lineItems'
 import UniversalDataView from '@/components/UniversalDataView'
 import { invoiceWhatsapp } from '@/lib/whatsapp'
+import PaymentSplitInput, { partsFromAmounts } from '@/components/PaymentSplitInput'
+import { formatSplit } from '@/lib/paymentSplit'
 
 const TAX_SYSTEMS: Record<string, { name: string; rates: number[]; label: string }> = {
   IN: { name: 'GST (India)', rates: [0, 5, 12, 18, 28], label: 'GST' },
@@ -39,6 +41,7 @@ export default function Invoices() {
   const [refreshKey, setRefreshKey] = useState(0)
   const [deductStockFlag, setDeductStockFlag] = useState(true)
   const [notice, setNotice] = useState('')
+  const [payAmounts, setPayAmounts] = useState<Record<string, string>>({})
   const [form, setForm] = useState({
     clientName: '',
     clientEmail: '',
@@ -89,6 +92,8 @@ export default function Invoices() {
       if (form.clientPhone) record['Client Phone'] = form.clientPhone.trim()
       if (form.dueDate) record['Due Date'] = form.dueDate
       if (form.extraNotes) record['Notes'] = form.extraNotes.trim()
+      const payParts = partsFromAmounts(payAmounts)
+      if (payParts.length > 0) record['Payment Split'] = formatSplit(payParts)
 
       const res = await fetch('/api/add-record', {
         method: 'POST',
@@ -101,6 +106,7 @@ export default function Invoices() {
       setShowModal(false)
       setNotice(Array.isArray(data.stockNotes) ? data.stockNotes.join(' ') : '')
       setForm({ clientName: '', clientEmail: '', clientPhone: '', lineItems: '', amount: '', dueDate: '', extraNotes: '' })
+      setPayAmounts({})
       setRefreshKey(k => k + 1)
     } catch (e: any) {
       setError('Failed to create invoice: ' + e.message)
@@ -277,6 +283,9 @@ export default function Invoices() {
                       <span style={{ color: '#8B5CF6' }}>₹{total.toLocaleString()}</span>
                     </div>
                   </div>
+                )}
+                {total > 0 && (
+                  <PaymentSplitInput total={total} amounts={payAmounts} onChange={setPayAmounts} />
                 )}
                 <div className="flex gap-3 pt-2">
                   <button

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getAuthedUser, isSafeModule } from '@/lib/serverAuth'
 import { storeCreate } from '@/lib/store'
 import { lockedModules, lockedText } from '@/lib/access'
+import { applyPayments, parseSplit } from '@/lib/paymentSplit'
 import { deductStock, restoreStock, formatDeducted, describeStock } from '@/lib/stockSync'
 
 export async function POST(req: NextRequest) {
@@ -30,12 +31,22 @@ export async function POST(req: NextRequest) {
     if (module === 'Invoices') {
       const { 'Stock Deducted': _ignored, ...rest } = record as Record<string, any>
       record = rest
-      if (body.deductStock !== false && typeof rest['Line Items'] === 'string' && rest['Line Items'].trim()) {
+      // Split payment: the server works out Amount Received, Balance Due and Paid/Unpaid, never the browser.
+      const parts = parseSplit((record as any)['Payment Split'])
+      if (parts.length > 0) {
+        const { 'Amount Received': _r, 'Balance Due': _b, 'Paid Date': _d, ...clean } = record as Record<string, any>
+        const total = Number(String(clean['Total'] ?? '').replace(/[^0-9.\-]/g, '')) || Number(String(clean['Amount'] ?? '').replace(/[^0-9.\-]/g, '')) || 0
+        record = { ...clean, ...applyPayments(total, '', 0, parts).fields }
+      } else if ('Payment Split' in (record as any)) {
+        const { 'Payment Split': _s, ...noSplit } = record as Record<string, any>
+        record = noSplit
+      }
+      if (body.deductStock !== false && typeof (record as any)['Line Items'] === 'string' && (record as any)['Line Items'].trim()) {
         try {
-          const result = await deductStock(userId, rest['Line Items'])
+          const result = await deductStock(userId, (record as any)['Line Items'])
           deductedText = formatDeducted(result)
           stockNotes = describeStock(result)
-          if (deductedText) record = { ...rest, 'Stock Deducted': deductedText }
+          if (deductedText) record = { ...record, 'Stock Deducted': deductedText }
         } catch (e: any) {
           console.error('stock deduct failed:', e?.message)
           stockNotes = ['The invoice was saved, but I could not update stock. Please check Inventory.']

@@ -1,5 +1,6 @@
 // The agent's prompt and the step that turns the model's JSON into safe, checked actions.
 // Kept out of the route file so tests can load it without Next.js.
+import { applyPayments, normalizeMethod, mergeParts, describeSplit, type PaymentPart } from '@/lib/paymentSplit'
 import { planTransfer } from '@/lib/stockReports'
 import { currencyCode } from '@/lib/currency'
 import { payrollFor } from '@/lib/payroll'
@@ -40,6 +41,7 @@ Each operation is one of:
    {"op":"update","module":"CRM","find":"Neha","changes":{"Status":"Contacted"}}
 3. Mark an invoice paid:
    {"op":"mark_paid","find":"Sharma","amount":5000}
+   If the customer paid by more than one method, list them: {"op":"mark_paid","find":"Sharma","payments":[{"method":"Cash","amount":300},{"method":"UPI","amount":500}]}
 4. Turn an accepted quotation into an invoice:
    {"op":"convert_quote","find":"Mehta"}
 5. Finish (or report progress on) a production job; this also updates stock:
@@ -95,7 +97,7 @@ RULES:
 - Phone numbers are strings of digits.
 - For a new Invoice, set Issue Date to today's date unless the user gives another date.
 - Use "update" when the user wants to change something that already exists (status, stock, phone, deadline). Put only the changed fields in "changes".
-- Use "mark_paid" when the user says an invoice or client has paid. Always include "amount" when the user says how much was paid. If no unpaid invoice exists for that client, the system records the payment as a new paid invoice, so a brand new account works too.
+- Use "mark_paid" when the user says an invoice or client has paid. Always include "amount" when the user says how much was paid. When the user says how it was paid (cash, UPI, card, bank transfer), include "payments" with one entry per method; "300 cash and 500 UPI" is two entries, and a part payment stays open with the balance due. If no unpaid invoice exists for that client, the system records the payment as a new paid invoice, so a brand new account works too.
 - "We made 480 brackets" or "bracket job is done" means finish_job with made set to the number the owner said (leave made out if they gave no number). Say done true only when the job is finished; for "made 200 so far" use done false. Do not add a new Production Jobs record for a job that already exists.
 - "Received the steel sheets" or "Raj Traders delivered the order" means receive_po (add "received" only if the owner gave a number different from the order). Do not also change stock with an update. If no purchase order exists, add one with Status Received instead.
 - "Move 50 steel sheets to the Pune shop" means transfer_stock (from defaults to Main). Do not use update for moving stock between warehouses.
@@ -171,6 +173,20 @@ async function dropExistingLeads(userId: string, acts: AgentAction[], notes: str
     if (fresh.length) out.push({ ...a, records: fresh })
   }
   return out
+}
+
+/** Payment parts the owner stated for mark_paid: "payments" list, or a single "method" with "amount". */
+function paymentParts(op: any): PaymentPart[] {
+  const out: PaymentPart[] = []
+  if (Array.isArray(op?.payments)) {
+    for (const p of op.payments.slice(0, 6)) {
+      const amount = toAmount(p?.amount)
+      if (amount > 0) out.push({ method: normalizeMethod(p?.method), amount })
+    }
+  } else if (op?.method && toAmount(op?.amount) > 0) {
+    out.push({ method: normalizeMethod(op.method), amount: toAmount(op.amount) })
+  }
+  return mergeParts(out)
 }
 
 export async function resolveOperations(userId: string, ops: RawOp[], userText = '') {
@@ -489,7 +505,8 @@ export async function resolveOperations(userId: string, ops: RawOp[], userText =
       const { matches } = await findRecords(userId, module, find, { onlyUnpaid: isPaid })
       if (matches.length === 0 && isPaid) {
         // Nothing unpaid to settle. If the owner said how much, record the money received as a paid invoice.
-        const amount = toAmount((op as any).amount)
+        const parts = paymentParts(op)
+        const amount = parts.length ? parts.reduce((n, p) => n + p.amount, 0) : toAmount((op as any).amount)
         if (amount > 0) {
           const added = sanitizeActions([{
             type: 'add',
@@ -500,6 +517,7 @@ export async function resolveOperations(userId: string, ops: RawOp[], userText =
               'Payment Status': 'Paid',
               'Issue Date': today,
               'Paid Date': today,
+              ...(parts.length ? { 'Payment Split': describeSplit(parts).replace(/,/g, ';'), 'Amount Received': amount, 'Balance Due': 0 } : {}),
               Notes: 'Payment received (no earlier invoice was recorded)',
             }],
           }])
@@ -525,6 +543,39 @@ export async function resolveOperations(userId: string, ops: RawOp[], userText =
       }
 
       const target = matches[0]
+
+      // The owner said how it was paid (cash / UPI / card): record each part, keep the balance open if not covered.
+      const parts = isPaid ? paymentParts(op) : []
+      if (isPaid && parts.length) {
+        const total = toAmount(target.data['Total']) || toAmount(target.data['Amount'])
+        const state = total > 0
+          ? applyPayments(total, target.data['Payment Split'], target.data['Amount Received'], parts)
+          : null
+        const fields: AgentRecord = state
+          ? state.fields
+          : { 'Payment Split': describeSplit(parts).replace(/,/g, ';'), 'Payment Status': 'Paid', 'Paid Date': today }
+        const keys = Object.keys(fields)
+        const before: AgentRecord = {}
+        for (const k of keys) {
+          const v = target.data[k]
+          if (typeof v === 'string' || typeof v === 'number') before[k] = v
+        }
+        actions.push({
+          type: 'update',
+          module,
+          recordId: target.id,
+          label: recordLabel(target.data),
+          changes: fields,
+          before,
+          kind: !state || state.settled ? 'mark_paid' : 'edit',
+        })
+        const got = describeSplit(parts)
+        notes.push(state && !state.settled
+          ? `${find} paid ${got}. ${state.balance} is still due, so I'll keep the invoice open.`
+          : `${find} paid ${got}.${state && state.overpaid > 0 ? ` That is ${state.overpaid} more than the bill, so give that back as change.` : ''}`)
+        updateCount++
+        continue
+      }
 
       // A payment smaller than the invoice is a part payment: keep it Unpaid and track the balance.
       const kind: UpdateAction['kind'] = isPaid ? 'mark_paid' : 'edit'

@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 import { createSupabaseMiddlewareClient } from '@/lib/supabaseMiddleware'
 
-const PROTECTED_ROUTES = ['/dashboard', '/crm', '/invoices', '/inventory', '/hr', '/projects', '/reports']
+const PROTECTED_ROUTES = ['/dashboard', '/crm', '/invoices', '/counter', '/inventory', '/hr', '/projects', '/reports']
 
 export async function middleware(req: NextRequest) {
   const { supabase, response } = createSupabaseMiddlewareClient(req)
