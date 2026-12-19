@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getAuthedUser, isSafeModule } from '@/lib/serverAuth'
-import { storeCreate } from '@/lib/store'
+import { storeCreate, storeFindBatch } from '@/lib/store'
 import { lockedModules, lockedText } from '@/lib/access'
 import { applyPayments, parseSplit } from '@/lib/paymentSplit'
 import { deductStock, restoreStock, formatDeducted, describeStock } from '@/lib/stockSync'
@@ -23,6 +23,14 @@ export async function POST(req: NextRequest) {
 
     const locked = await lockedModules(user, [module])
     if (locked.length) return NextResponse.json({ error: lockedText(locked[0]) }, { status: 403 })
+
+    // A sale saved offline is sent again until it gets through; the same Offline Ref must never make two invoices.
+    const offlineRef = module === 'Invoices' && typeof record['Offline Ref'] === 'string' && /^[A-Za-z0-9_-]{6,60}$/.test(record['Offline Ref'])
+      ? `offline_${record['Offline Ref']}` : ''
+    if (offlineRef) {
+      const existing = await storeFindBatch(userId, offlineRef)
+      if (existing.length > 0) return NextResponse.json({ success: true, id: existing[0], stockNotes: [], duplicate: true })
+    }
 
     // A new invoice with items takes them off Inventory (unless the owner switched that off).
     // 'Stock Deducted' is only ever written here, so a value sent by the browser is dropped.
@@ -54,7 +62,7 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    const importId = `manual_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`
+    const importId = offlineRef || `manual_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`
 
     const payload = {
       fields: {

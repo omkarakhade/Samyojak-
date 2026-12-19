@@ -7,7 +7,8 @@ import { supabase } from '@/lib/supabase'
 import { getPlanFromMetadata, canAccessModuleSync } from '@/lib/planAccess'
 import { formatSplit, totalsByMethod, parseSplit } from '@/lib/paymentSplit'
 import { whatsappLink } from '@/lib/whatsapp'
-import { Search, ScanLine, Minus, Plus, Trash2, Printer, X, ShoppingBag, ClipboardList } from 'lucide-react'
+import { enqueueSale, loadQueue, syncQueue } from '@/lib/offlineQueue'
+import { Search, ScanLine, Minus, Plus, Trash2, Printer, X, ShoppingBag, ClipboardList, WifiOff } from 'lucide-react'
 
 // Counter: tap products, take payment (cash / UPI / card, or part of each), print the receipt, close the day.
 // Every sale is a normal Invoice, so stock, books, reports and the AI agent all see it.
@@ -78,17 +79,33 @@ export default function Counter() {
   const [customPrice, setCustomPrice] = useState('')
   const [todayRows, setTodayRows] = useState<Record<string, any>[]>([])
   const [loadingToday, setLoadingToday] = useState(false)
+  const [online, setOnline] = useState(true)
+  const [pending, setPending] = useState(0)
+  const [savedOffline, setSavedOffline] = useState(false)
 
   useEffect(() => {
     setTaxRate(safeGet('counter_tax', '0'))
     setShopName(safeGet('counter_shop', ''))
-    supabase.auth.getUser().then(({ data: { user } }) => {
+    supabase.auth.getUser().then(async ({ data: { user: fresh } }) => {
+      // Offline: the sign-in saved on this phone is used.
+      let user = fresh
+      if (!user) user = (await supabase.auth.getSession()).data.session?.user || null
       if (user) {
         setPlan(getPlanFromMetadata(user))
         setUserId(user.id)
         setChecking(false)
       }
     })
+    try {
+      if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {})
+    } catch { /* the Counter still works online */ }
+    setOnline(navigator.onLine)
+    setPending(loadQueue(localStorage).length)
+    const up = () => setOnline(true)
+    const down = () => setOnline(false)
+    window.addEventListener('online', up)
+    window.addEventListener('offline', down)
+    return () => { window.removeEventListener('online', up); window.removeEventListener('offline', down) }
   }, [])
 
   const loadProducts = useCallback(async (uid: string) => {
@@ -118,8 +135,15 @@ export default function Counter() {
         })
       }
       setProducts(rows)
+      safeSet('counter_products_' + uid, JSON.stringify(rows))
     } catch (e: any) {
-      setError(e.message || 'Could not load your products.')
+      // No internet: sell from the product list saved the last time it loaded.
+      const saved = safeGet('counter_products_' + uid)
+      if (saved) {
+        try { setProducts(JSON.parse(saved)); setNotice('You are offline. Selling from the saved product list; sales are kept on this phone and sent when the internet is back.') } catch { setError('Could not load your products.') }
+      } else {
+        setError(navigator.onLine ? (e.message || 'Could not load your products.') : 'You are offline and this phone has no saved product list yet. Open the Counter once with internet first.')
+      }
     }
     setLoading(false)
   }, [])
@@ -182,6 +206,34 @@ export default function Counter() {
   const paidNow = money(payParts.reduce((n, p) => n + p.amount, 0))
   const balance = money(Math.max(total - paidNow, 0))
 
+  const runSync = useCallback(async () => {
+    if (!userId || loadQueue(localStorage).length === 0) { setPending(loadQueue(localStorage).length); return }
+    const r = await syncQueue(localStorage, async sale => {
+      try {
+        const res = await fetch('/api/add-record', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ userId, module: 'Invoices', record: sale.record, deductStock: true }),
+        })
+        if (res.ok) return 'ok'
+        // Signed out or a server problem is worth retrying; a plan or validation refusal is not.
+        return res.status === 401 || res.status >= 500 ? 'network' : 'rejected'
+      } catch { return 'network' }
+    })
+    setPending(r.left)
+    if (r.sent > 0) { setNotice(`${r.sent} sale${r.sent === 1 ? '' : 's'} saved offline ${r.sent === 1 ? 'is' : 'are'} now sent to your books.`); loadProducts(userId) }
+    if (r.rejected > 0) setError(`${r.rejected} offline sale${r.rejected === 1 ? ' was' : 's were'} refused by the server (check your plan) and could not be saved.`)
+  }, [userId, loadProducts])
+
+  useEffect(() => {
+    if (!userId) return
+    runSync()
+    const t = setInterval(() => { if (navigator.onLine) runSync() }, 30000)
+    const onUp = () => runSync()
+    window.addEventListener('online', onUp)
+    return () => { clearInterval(t); window.removeEventListener('online', onUp) }
+  }, [userId, runSync])
+
   const charge = async () => {
     if (!cart.length || total <= 0) return
     setSaving(true)
@@ -204,13 +256,37 @@ export default function Counter() {
       if (phone.trim()) record['Client Phone'] = phone.trim()
       if (disc > 0) record['Discount'] = String(disc)
       if (payParts.length) record['Payment Split'] = formatSplit(payParts)
-      const res = await fetch('/api/add-record', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ userId, module: 'Invoices', record, deductStock: true }),
-      })
-      const data = await res.json()
-      if (!res.ok || data.error) throw new Error(data.error || 'Could not save the sale')
+      let data: any = {}
+      let offlineSaved = false
+      try {
+        if (!navigator.onLine) throw new TypeError('offline')
+        const res = await fetch('/api/add-record', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ userId, module: 'Invoices', record: { ...record, 'Offline Ref': number.replace(/[^A-Za-z0-9_-]/g, '_') }, deductStock: true }),
+        })
+        data = await res.json()
+        if (!res.ok || data.error) throw new Error(data.error || 'Could not save the sale')
+      } catch (e: any) {
+        // A network failure (not a refusal by the server) means: keep the sale on this phone and send it later.
+        if (e instanceof TypeError || !navigator.onLine) {
+          enqueueSale(localStorage, number.replace(/[^A-Za-z0-9_-]/g, '_'), record)
+          offlineSaved = true
+          setPending(loadQueue(localStorage).length)
+          // show the sale in the saved stock numbers too
+          setProducts(ps => {
+            const next = ps.map(p => {
+              const hit = cart.filter(l => l.key === p.name.toLowerCase()).reduce((n, l) => n + l.qty, 0)
+              return hit > 0 && p.stock !== null ? { ...p, stock: Math.max(0, p.stock - hit) } : p
+            })
+            safeSet('counter_products_' + userId, JSON.stringify(next))
+            return next
+          })
+        } else {
+          throw e
+        }
+      }
+      setSavedOffline(offlineSaved)
       safeSet('counter_tax', String(rate))
       const received = Math.min(paidNow, total)
       setSale({
@@ -219,9 +295,9 @@ export default function Counter() {
         split: formatSplit(payParts.length ? payParts : []), received, balance: money(total - received),
         change: paidNow > total ? money(paidNow - total) : 0,
       })
-      setNotice(Array.isArray(data.stockNotes) ? data.stockNotes.join(' ') : '')
+      setNotice(offlineSaved ? '' : Array.isArray(data.stockNotes) ? data.stockNotes.join(' ') : '')
       setCart([]); setPay({}); setDiscount(''); setCustomer(''); setPhone('')
-      loadProducts(userId)
+      if (!offlineSaved) loadProducts(userId)
     } catch (e: any) {
       setError(e.message || 'Could not save the sale')
     }
@@ -332,6 +408,16 @@ export default function Counter() {
           </div>
         </div>
 
+        {(!online || pending > 0) && (
+          <div className="no-print bg-amber-50 border border-amber-300 rounded-xl p-3 text-amber-900 text-sm flex items-center gap-2">
+            <WifiOff size={16} className="flex-shrink-0" />
+            <span className="flex-1">
+              {!online ? 'No internet. You can keep selling; sales are kept on this phone.' : 'Internet is back.'}
+              {pending > 0 && ` ${pending} sale${pending === 1 ? '' : 's'} waiting to be sent.`}
+            </span>
+            {online && pending > 0 && <button onClick={runSync} className="px-3 py-1 rounded-lg bg-amber-500 text-white text-xs font-semibold">Send now</button>}
+          </div>
+        )}
         {error && <div className="no-print bg-red-50 border border-red-200 rounded-xl p-3 text-red-700 text-sm flex gap-2"><span className="flex-1">{error}</span><button onClick={() => setError('')}><X size={14} /></button></div>}
         {notice && <div className="no-print bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-emerald-800 text-sm flex gap-2"><span className="flex-1">{notice}</span><button onClick={() => setNotice('')}><X size={14} /></button></div>}
 
@@ -494,6 +580,7 @@ export default function Counter() {
                 {sale.change > 0 && <div className="flex justify-between"><span>Change given</span><span>{sale.change.toLocaleString()}</span></div>}
                 {sale.balance > 0 && <div className="flex justify-between font-bold"><span>BALANCE DUE</span><span>{sale.balance.toLocaleString()}</span></div>}
                 <div className="text-center pt-2">Thank you!</div>
+                {savedOffline && <div className="text-center text-[10px] pt-1">(saved offline, sent to books when online)</div>}
               </div>
               <div className="flex gap-2 mt-4 flex-wrap">
                 <button onClick={() => window.print()} className="flex-1 candy-btn py-2 text-sm flex items-center justify-center gap-2"><Printer size={14} /> Print</button>

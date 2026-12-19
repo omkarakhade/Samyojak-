@@ -119,7 +119,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const router = useRouter()
 
   useEffect(() => {
-    supabase.auth.getUser().then(({ data: { user } }) => {
+    supabase.auth.getUser().then(async ({ data: { user: fresh } }) => {
+      // Offline (shop wifi down): the saved sign-in on this phone is enough to keep the Counter open.
+      let user = fresh
+      if (!user) {
+        const { data: { session } } = await supabase.auth.getSession()
+        user = session?.user || null
+      }
       if (!user) { router.push('/login'); return }
       setUser(user)
       setPlan(getPlanFromMetadata(user) || 'No Plan')

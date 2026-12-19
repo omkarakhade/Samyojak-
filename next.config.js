@@ -34,6 +34,11 @@ const nextConfig = {
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive, noimageindex' }],
       },
       {
+        // the service worker must always be re-checked so a new version reaches phones
+        source: '/sw.js',
+        headers: [{ key: 'Cache-Control', value: 'no-cache' }, { key: 'Service-Worker-Allowed', value: '/' }],
+      },
+      {
         source: '/(.*)',
         headers: [
           {
