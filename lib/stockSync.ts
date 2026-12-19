@@ -76,7 +76,7 @@ async function adjustStock(
     handled.add(key)
 
     const before = toNum(data[stockKey])
-    const after = direction < 0 ? Math.max(0, before - want.qty) : before + want.qty
+    const after = Math.round((direction < 0 ? Math.max(0, before - want.qty) : before + want.qty) * 1000) / 1000
     const applied = Math.abs(after - before)
     if (applied > 0) {
       const nextData = { ...data, [stockKey]: typeof data[stockKey] === 'number' ? after : String(after) }

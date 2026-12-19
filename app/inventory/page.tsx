@@ -6,6 +6,8 @@ import { supabase } from '@/lib/supabase'
 import { getPlanFromMetadata, canAccessModuleSync } from '@/lib/planAccess'
 import { Plus, AlertCircle, RefreshCw, QrCode } from 'lucide-react'
 import UniversalDataView from '@/components/UniversalDataView'
+import { SHOP_TEMPLATES, templateById } from '@/lib/shopTemplates'
+import { downloadTable } from '@/lib/exportSheet'
 
 export default function Inventory() {
   const [plan, setPlan] = useState<string | null>(null)
@@ -22,7 +24,9 @@ export default function Inventory() {
     'Current Stock': '',
     'Reorder Level': '',
     'Unit Price': '',
+    Unit: '',
   })
+  const [templateId, setTemplateId] = useState('general')
 
   useEffect(() => {
     supabase.auth.getUser().then(({ data: { user } }) => {
@@ -49,6 +53,7 @@ export default function Inventory() {
       if (form['Current Stock']) record['Current Stock'] = form['Current Stock']
       if (form['Reorder Level']) record['Reorder Level'] = form['Reorder Level']
       if (form['Unit Price']) record['Unit Price'] = form['Unit Price']
+      if (form.Unit.trim()) record['Unit'] = form.Unit.trim()
 
       const res = await fetch('/api/add-record', {
         method: 'POST',
@@ -59,7 +64,7 @@ export default function Inventory() {
       if (!res.ok || data.error) throw new Error(data.error || 'Failed to save')
 
       setShowModal(false)
-      setForm({ 'Item Name': '', SKU: '', Category: '', 'Current Stock': '', 'Reorder Level': '', 'Unit Price': '' })
+      setForm({ 'Item Name': '', SKU: '', Category: '', 'Current Stock': '', 'Reorder Level': '', 'Unit Price': '', Unit: '' })
       setRefreshKey(k => k + 1)
     } catch (e: any) {
       setError('Failed to save: ' + e.message)
@@ -98,7 +103,16 @@ export default function Inventory() {
             </h2>
             <p className="text-gray-500 text-sm">Products, stock levels, and QR codes</p>
           </div>
-          <div className="flex gap-2">
+          <div className="flex gap-2 flex-wrap">
+            <select value={templateId} onChange={e => setTemplateId(e.target.value)}
+              className="border border-gray-300 dark:border-white/20 rounded-xl px-2 py-2 text-sm dark:bg-[#1a2740] dark:text-white">
+              {SHOP_TEMPLATES.map(t => <option key={t.id} value={t.id}>{t.label}</option>)}
+            </select>
+            <button
+              onClick={() => { const t = templateById(templateId); downloadTable('xlsx', 'inventory-template-' + t.id, { headers: t.headers, rows: t.rows }, 'Inventory') }}
+              className="flex items-center gap-2 px-3 py-2 text-sm border border-gray-300 dark:border-white/20 rounded-xl hover:bg-gray-50 dark:hover:bg-white/10 text-gray-700 dark:text-gray-200">
+              Template
+            </button>
             <a
               href="/inventory/labels"
               className="flex items-center gap-2 px-3 py-2 text-sm border border-gray-300 dark:border-white/20 rounded-xl hover:bg-gray-50 dark:hover:bg-white/10 transition-colors text-gray-700 dark:text-gray-200">
@@ -148,6 +162,7 @@ export default function Inventory() {
                   { key: 'Current Stock', label: 'Current Stock *', type: 'number', required: true, ph: '0' },
                   { key: 'Reorder Level', label: 'Reorder Alert Level', type: 'number', required: false, ph: '10' },
                   { key: 'Unit Price', label: 'Unit Price (₹)', type: 'number', required: false, ph: '0' },
+                  { key: 'Unit', label: 'Sold by (pcs, kg, L, pack)', type: 'text', required: false, ph: 'pcs' },
                 ].map(f => (
                   <div key={f.key}>
                     <label className="block text-xs font-bold uppercase tracking-wide mb-1 dark:text-gray-300"

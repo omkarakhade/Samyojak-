@@ -103,7 +103,7 @@ function sanitizeRecord(raw: any): AgentRecord | null {
     const cleanKey = String(key).trim().slice(0, 60)
     if (!cleanKey || cleanKey.startsWith('_')) continue
     // Written only by the server when production is posted to stock.
-    if (cleanKey === 'Stock Posted' || cleanKey === 'Stock Posted Qty' || cleanKey === 'Stock Received') continue
+    if (cleanKey === 'Stock Posted' || cleanKey === 'Stock Posted Qty' || cleanKey === 'Stock Posted Rejected' || cleanKey === 'Stock Received') continue
     if (typeof value === 'number' && Number.isFinite(value)) {
       out[cleanKey] = value
       count++
@@ -386,10 +386,12 @@ export async function applyAgentUpdates(userId: string, updates: UpdateAction[])
     // Finishing a job uses up its materials and adds the goods made, once per unit.
     if (u.kind === 'finish_job' && u.module === 'Production Jobs') {
       try {
-        const post = await postProduction(userId, data, Number(u.changes['Quantity Made']) || 0)
+        const post = await postProduction(userId, data, Number(u.changes['Quantity Made']) || 0, Number(u.changes['Quantity Rejected']) || 0)
         stockNotes.push(...post.notes)
-        if (post.delta > 0) {
-          nextData['Stock Posted Qty'] = Number(u.changes['Quantity Made']) || 0
+        if (post.delta > 0 || post.deltaRejected > 0) {
+          nextData['Stock Posted Qty'] = Math.max(Number(u.changes['Quantity Made']) || 0, Number(data['Stock Posted Qty']) || 0)
+          nextData['Stock Posted Rejected'] = Math.max(Number(u.changes['Quantity Rejected']) || 0, Number(data['Stock Posted Rejected']) || 0)
+          previous['Stock Posted Rejected'] = 'Stock Posted Rejected' in data ? data['Stock Posted Rejected'] : null
           nextData['Stock Posted'] = [data['Stock Posted'], post.text].filter(Boolean).join('; ').slice(0, 450)
           previous['Stock Posted Qty'] = 'Stock Posted Qty' in data ? data['Stock Posted Qty'] : null
           previous['Stock Posted'] = 'Stock Posted' in data ? data['Stock Posted'] : null

@@ -7,14 +7,15 @@ import { supabase } from '@/lib/supabase'
 import { getPlanFromMetadata, canAccessModuleSync } from '@/lib/planAccess'
 import { formatSplit, totalsByMethod, parseSplit } from '@/lib/paymentSplit'
 import { whatsappLink } from '@/lib/whatsapp'
+import { isWeighed, normalizeUnit, stepFor, presetsFor, formatQty } from '@/lib/units'
 import { enqueueSale, loadQueue, syncQueue } from '@/lib/offlineQueue'
 import { Search, ScanLine, Minus, Plus, Trash2, Printer, X, ShoppingBag, ClipboardList, WifiOff } from 'lucide-react'
 
 // Counter: tap products, take payment (cash / UPI / card, or part of each), print the receipt, close the day.
 // Every sale is a normal Invoice, so stock, books, reports and the AI agent all see it.
 
-type Product = { id: string; name: string; sku: string; price: number; stock: number | null; image: string; category: string }
-type CartLine = { key: string; name: string; price: number; qty: number }
+type Product = { id: string; name: string; sku: string; price: number; stock: number | null; image: string; category: string; unit: string }
+type CartLine = { key: string; name: string; price: number; qty: number; unit: string }
 type Sale = {
   number: string
   date: string
@@ -136,6 +137,7 @@ export default function Counter() {
           stock: stockText === '' ? null : toNum(stockText),
           image: /^https?:\/\//i.test(img) ? img : '',
           category: pick(r.data, /categor|type|group/i),
+          unit: normalizeUnit(pick(r.data, /^(unit|uom|unit of measure(ment)?)$/i)),
         })
       }
       setProducts(rows)
@@ -177,16 +179,19 @@ export default function Counter() {
     )
   }, [products, query, category])
 
-  const addToCart = (name: string, price: number) => {
+  const addToCart = (name: string, price: number, unit = '') => {
     const key = name.toLowerCase()
     setCart(c => {
       const hit = c.find(l => l.key === key && l.price === price)
-      if (hit) return c.map(l => (l === hit ? { ...l, qty: l.qty + 1 } : l))
-      return [...c, { key, name: cleanName(name), price, qty: 1 }]
+      // Loose goods (kg, litre) go in as 1 unit; the cashier then types or taps the real weight.
+      if (hit) return c.map(l => (l === hit ? { ...l, qty: Math.round((l.qty + stepFor(unit)) * 1000) / 1000 } : l))
+      return [...c, { key, name: cleanName(name), price, qty: 1, unit }]
     })
   }
   const changeQty = (i: number, d: number) =>
-    setCart(c => c.map((l, idx) => (idx === i ? { ...l, qty: Math.max(0, l.qty + d) } : l)).filter(l => l.qty > 0))
+    setCart(c => c.map((l, idx) => (idx === i ? { ...l, qty: Math.max(0, Math.round((l.qty + d) * 1000) / 1000) } : l)).filter(l => l.qty > 0))
+  const setQty = (i: number, q: number) =>
+    setCart(c => c.map((l, idx) => (idx === i ? { ...l, qty: Math.max(0, Math.round(q * 1000) / 1000) } : l)).filter(l => l.qty > 0))
 
   const matchCode = (raw: string): boolean => {
     const code = raw.trim().toLowerCase()
@@ -195,7 +200,7 @@ export default function Counter() {
     const wanted = (fromQr ? fromQr[1] : code).trim()
     const p = products.find(x => x.sku && x.sku.toLowerCase() === wanted) || products.find(x => x.name.toLowerCase() === wanted)
     if (!p) { setNotice(`No product with code "${raw.trim()}". Check the SKU in Inventory.`); return false }
-    addToCart(p.name, p.price)
+    addToCart(p.name, p.price, p.unit)
     setNotice(`${p.name} added`)
     return true
   }
@@ -357,7 +362,7 @@ export default function Counter() {
                 const fromQr = v.toLowerCase().match(/sku\s+([^|]+)/)
                 const wanted = (fromQr ? fromQr[1] : v).trim().toLowerCase()
                 const hit = p.find(x => x.sku && x.sku.toLowerCase() === wanted) || p.find(x => x.name.toLowerCase() === wanted)
-                if (hit) { addToCart(hit.name, hit.price); setNotice(`${hit.name} added`) }
+                if (hit) { addToCart(hit.name, hit.price, hit.unit); setNotice(`${hit.name} added`) }
                 else setNotice(`No product with code "${v}"`)
               }
             }
@@ -469,7 +474,7 @@ export default function Counter() {
                 ) : (
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                     {shown.map(p => (
-                      <button key={p.id} onClick={() => addToCart(p.name, p.price)}
+                      <button key={p.id} onClick={() => addToCart(p.name, p.price, p.unit)}
                         className="text-left rounded-xl border border-gray-200 dark:border-white/20 bg-white dark:bg-white/5 overflow-hidden hover:border-violet-500 active:scale-[0.98] transition">
                         {p.image
                           ? <img src={p.image} alt="" className="w-full h-24 object-cover" loading="lazy" />
@@ -477,8 +482,8 @@ export default function Counter() {
                         <div className="p-2">
                           <div className="text-sm font-semibold dark:text-white leading-tight break-words">{p.name}</div>
                           <div className="text-xs text-gray-500 flex justify-between mt-1">
-                            <span>{p.price > 0 ? p.price.toLocaleString() : 'no price'}</span>
-                            {p.stock !== null && <span className={p.stock <= 0 ? 'text-red-500' : ''}>{p.stock <= 0 ? 'out' : p.stock + ' left'}</span>}
+                            <span>{p.price > 0 ? p.price.toLocaleString() + (isWeighed(p.unit) ? '/' + p.unit : '') : 'no price'}</span>
+                            {p.stock !== null && <span className={p.stock <= 0 ? 'text-red-500' : ''}>{p.stock <= 0 ? 'out' : formatQty(p.stock, p.unit) + ' left'}</span>}
                           </div>
                         </div>
                       </button>
@@ -506,11 +511,20 @@ export default function Counter() {
                       <div key={i} className="flex items-center gap-2 text-sm dark:text-gray-100">
                         <div className="flex-1 min-w-0">
                           <div className="truncate">{l.name}</div>
-                          <div className="text-xs text-gray-500">{l.price.toLocaleString()} each</div>
+                          <div className="text-xs text-gray-500">{l.price.toLocaleString()}{isWeighed(l.unit) ? ' per ' + l.unit : ' each'}</div>
+                          {presetsFor(l.unit).length > 0 && (
+                            <div className="flex gap-1 mt-1 flex-wrap">
+                              {presetsFor(l.unit).map(q => (
+                                <button key={q} onClick={() => setQty(i, q)} className="px-2 py-0.5 rounded-md text-[11px] border border-gray-300 dark:border-white/20">{formatQty(q, l.unit)}</button>
+                              ))}
+                            </div>
+                          )}
                         </div>
-                        <button onClick={() => changeQty(i, -1)} className="p-1 border rounded-lg dark:border-white/20"><Minus size={12} /></button>
-                        <span className="w-6 text-center">{l.qty}</span>
-                        <button onClick={() => changeQty(i, 1)} className="p-1 border rounded-lg dark:border-white/20"><Plus size={12} /></button>
+                        <button onClick={() => changeQty(i, -stepFor(l.unit))} className="p-1 border rounded-lg dark:border-white/20"><Minus size={12} /></button>
+                        <input type="number" min="0" step="any" inputMode="decimal" value={l.qty}
+                          onChange={e => setQty(i, Number(e.target.value) || 0)}
+                          className="w-14 text-center border border-gray-300 dark:border-white/20 rounded-lg py-1 text-sm dark:bg-white/5 dark:text-white" />
+                        <button onClick={() => changeQty(i, stepFor(l.unit))} className="p-1 border rounded-lg dark:border-white/20"><Plus size={12} /></button>
                         <span className="w-16 text-right font-semibold">{money(l.qty * l.price).toLocaleString()}</span>
                         <button onClick={() => changeQty(i, -l.qty)} className="text-red-500"><Trash2 size={14} /></button>
                       </div>
@@ -605,7 +619,7 @@ export default function Counter() {
                 {sale.customer !== 'Walk-in' && <div>Customer: {sale.customer}</div>}
                 <div>--------------------------------</div>
                 {sale.lines.map((l, i) => (
-                  <div key={i} className="flex justify-between gap-2"><span className="break-words">{l.name} x{l.qty}</span><span>{money(l.qty * l.price).toLocaleString()}</span></div>
+                  <div key={i} className="flex justify-between gap-2"><span className="break-words">{l.name} {isWeighed(l.unit) ? formatQty(l.qty, l.unit) + ' @' + l.price : 'x' + l.qty}</span><span>{money(l.qty * l.price).toLocaleString()}</span></div>
                 ))}
                 <div>--------------------------------</div>
                 <div className="flex justify-between"><span>Subtotal</span><span>{sale.subtotal.toLocaleString()}</span></div>

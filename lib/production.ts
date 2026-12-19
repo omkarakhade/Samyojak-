@@ -13,8 +13,10 @@ function toNum(v: unknown): number {
 }
 
 export interface ProductionPost {
-  /** Units newly posted by this call (made now minus already posted before). */
+  /** Good units newly posted by this call (made now minus already posted before). */
   delta: number
+  /** Rejected units newly posted: their materials are used up, but nothing is added to stock. */
+  deltaRejected: number
   notes: string[]
   /** What was really moved, stored on the job so undo can reverse it: "C:Steel sheet:960; P:Bracket:480". */
   text: string
@@ -38,12 +40,15 @@ async function loadModule(userId: string, module: string) {
 const clean = (s: string) => s.replace(/[;:]/g, ' ').trim()
 const fmt = (n: number) => String(Math.round(n * 100) / 100)
 
-export async function postProduction(userId: string, job: Record<string, any>, madeTotal: number): Promise<ProductionPost> {
+export async function postProduction(userId: string, job: Record<string, any>, madeTotal: number, rejectedTotal = 0): Promise<ProductionPost> {
   const product = String(job['Product'] ?? '').trim()
   const already = toNum(job['Stock Posted Qty'])
-  const delta = Math.round((madeTotal - already) * 100) / 100
-  const result: ProductionPost = { delta, notes: [], text: '' }
-  if (!product || !(delta > 0)) return result
+  const delta = Math.max(0, Math.round((madeTotal - already) * 100) / 100)
+  const deltaRejected = Math.max(0, Math.round((rejectedTotal - toNum(job['Stock Posted Rejected'])) * 100) / 100)
+  const result: ProductionPost = { delta, deltaRejected, notes: [], text: '' }
+  if (!product || !(delta > 0 || deltaRejected > 0)) return result
+  // Rejected units still used their materials; only the good ones become stock.
+  const consumed = delta + deltaRejected
 
   const parts: string[] = []
   const boms = await loadModule(userId, 'Bills of Materials')
@@ -53,10 +58,10 @@ export async function postProduction(userId: string, job: Record<string, any>, m
   if (comps.length === 0) {
     result.notes.push(`There is no bill of materials for ${product}, so no materials were used up. Tell me what goes into one ${product} and I will track it next time.`)
   } else {
-    const used = await adjustStockItems(userId, comps.map(c => ({ name: c.name, qty: c.qty * delta })), -1)
+    const used = await adjustStockItems(userId, comps.map(c => ({ name: c.name, qty: c.qty * consumed })), -1)
     const taken = used.changes.filter(c => c.applied > 0)
     if (taken.length) {
-      result.notes.push(`Materials used for ${fmt(delta)} ${product}: ${taken.map(c => `${c.name} ${fmt(c.applied)} (stock ${fmt(c.before)} to ${fmt(c.after)})`).join(', ')}.`)
+      result.notes.push(`Materials used for ${fmt(consumed)} ${product}${deltaRejected > 0 ? ` (${fmt(delta)} good, ${fmt(deltaRejected)} rejected)` : ''}: ${taken.map(c => `${c.name} ${fmt(c.applied)} (stock ${fmt(c.before)} to ${fmt(c.after)})`).join(', ')}.`)
       for (const c of taken) parts.push(`C:${clean(c.name)}:${fmt(c.applied)}`)
     }
     const short = used.changes.filter(c => c.applied < c.requested)
@@ -64,6 +69,11 @@ export async function postProduction(userId: string, job: Record<string, any>, m
     if (used.missing.length) result.notes.push(`Not in Inventory, so not reduced: ${used.missing.join(', ')}.`)
   }
 
+  if (deltaRejected > 0) result.notes.push(`${fmt(deltaRejected)} ${product} rejected: materials used, nothing added to stock.`)
+  if (!(delta > 0)) {
+    result.text = parts.join('; ').slice(0, 450)
+    return result
+  }
   const made = await adjustStockItems(userId, [{ name: product, qty: delta }], 1)
   if (made.missing.length) {
     // First time this product is made: it becomes an Inventory item, so there is nothing to set up.
