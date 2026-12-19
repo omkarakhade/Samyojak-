@@ -22,9 +22,18 @@ export interface BomLine {
   qty: number
 }
 
+/** Extra material that is lost in making (cutting waste, spillage, rejects): 5 means 5% more than the clean quantity. */
+export function wastagePercent(bom: Record<string, any>): number {
+  const key = pick(bom, 'Wastage %', /wast|scrap|loss/i)
+  const w = key ? num(bom[key]) : 0
+  return w > 0 && w <= 100 ? w : 0
+}
+
+/** Parts for ONE unit. Wastage is included, so stock use, needs and cost all count the real amount. */
 export function bomComponents(bom: Record<string, any>): BomLine[] {
   const key = pick(bom, 'Components', /component|material|part|items?/i)
-  return key ? parseLineItems(bom[key]).map(i => ({ name: i.name, qty: i.qty })) : []
+  const factor = 1 + wastagePercent(bom) / 100
+  return key ? parseLineItems(bom[key]).map(i => ({ name: i.name, qty: Math.round(i.qty * factor * 10000) / 10000 })) : []
 }
 
 export function findBomRow(boms: Row[], product: string): Row | null {
@@ -129,6 +138,7 @@ export interface ProductCost {
   product: string
   material: number
   labour: number
+  overhead: number
   total: number
   selling: number
   /** Parts that have no price in Inventory, so the cost is understated. */
@@ -151,15 +161,51 @@ export function productCosts(boms: Row[], inventory: Row[]): ProductCost[] {
       else unpriced.push(c.name)
     }
     const labour = labourK ? num(b.data[labourK]) : 0
+    const overheadK = pick(b.data, 'Overhead Cost', /overhead|power|electric|fuel|machine/i)
+    const overhead = overheadK ? num(b.data[overheadK]) : 0
     const sold = stock.get(itemKey(product))
     out.push({
       product,
       material: Math.round(material * 100) / 100,
       labour,
-      total: Math.round((material + labour) * 100) / 100,
+      overhead,
+      total: Math.round((material + labour + overhead) * 100) / 100,
       selling: sold ? sold.price : 0,
       unpriced,
     })
   }
   return out
+}
+
+export interface CanMake {
+  product: string
+  /** Whole units that current stock of every part allows. */
+  units: number
+  /** The part that runs out first. */
+  limitedBy: string
+  /** Parts that are not in Inventory at all. */
+  missing: string[]
+}
+
+/** How many of each product can be made right now from the parts in stock. */
+export function canMake(boms: Row[], inventory: Row[]): CanMake[] {
+  const stock = stockMap(inventory)
+  const out: CanMake[] = []
+  for (const b of boms) {
+    const productK = pick(b.data, 'Product', /product|item|name/i)
+    const product = productK ? String(b.data[productK] ?? '').trim() : ''
+    const comps = bomComponents(b.data).filter(c => c.qty > 0)
+    if (!product || comps.length === 0) continue
+    let units = Infinity
+    let limitedBy = ''
+    const missing: string[] = []
+    for (const c of comps) {
+      const s = stock.get(itemKey(c.name))
+      if (!s) { missing.push(c.name); units = 0; limitedBy = limitedBy || c.name; continue }
+      const n = Math.floor(s.stock / c.qty + 1e-9)
+      if (n < units) { units = n; limitedBy = s.name }
+    }
+    out.push({ product, units: Number.isFinite(units) ? Math.max(0, units) : 0, limitedBy, missing })
+  }
+  return out.sort((a, b) => a.units - b.units)
 }

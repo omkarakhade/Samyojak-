@@ -3,7 +3,7 @@
 //   "Cash 300; UPI 500; Card 200"
 // Pure functions (no storage, no network).
 
-export const PAYMENT_METHODS = ['Cash', 'UPI', 'Card', 'Bank Transfer', 'Online', 'Cheque', 'Wallet'] as const
+export const PAYMENT_METHODS = ['Cash', 'UPI', 'Card', 'Bank Transfer', 'Online', 'Cheque', 'Wallet', 'Platform'] as const
 
 export interface PaymentPart {
   method: string
@@ -22,6 +22,7 @@ function toNum(v: unknown): number {
 export function normalizeMethod(raw: unknown): string {
   const t = String(raw ?? '').toLowerCase().trim()
   if (!t) return 'Other'
+  if (/zomato|swiggy|platform|aggregator|dunzo|ubereats|uber eats|doordash|deliveroo|just ?eat/.test(t)) return 'Platform'
   if (/cash|nagad|naqad|hand/.test(t)) return 'Cash'
   if (/upi|gpay|google ?pay|phone ?pe|paytm|bhim|qr/.test(t)) return 'UPI'
   if (/card|credit|debit|visa|master|rupay|pos|swipe/.test(t)) return 'Card'

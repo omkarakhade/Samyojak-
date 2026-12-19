@@ -405,6 +405,8 @@ const PIN_LABELS: Record<string, string> = {
   recurring_due: 'Recurring bills',
   production_materials: 'Materials for jobs',
   product_cost: 'Cost to make',
+  can_make: 'What can I make',
+  sales_by_channel: 'Sales by channel',
   balance_sheet: 'Balance sheet',
   trial_balance: 'Trial balance',
   cash_position: 'Cash position',

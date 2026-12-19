@@ -25,6 +25,7 @@ export const CASH = 'Cash and Bank'
 export const AR = 'Accounts Receivable'
 export const AP = 'Accounts Payable'
 export const SALES = 'Sales'
+export const PLATFORM_FEES = 'Platform Fees'
 export const TAX = 'Tax Payable'
 export const FIXED = 'Fixed Assets'
 export const RETURNS = 'Sales Returns'
@@ -103,7 +104,10 @@ export function buildLedger(data: LedgerData, today?: string): Entry[] {
     const status = pick(d, ['Payment Status', 'Status'])
     const payDate = iso(pick(d, ['Paid Date'])) || date
     if (paid(status)) {
-      pair(out, payDate, 'Payments', `Payment from ${client}`, gross, asset(CASH), asset(AR))
+      // Zomato / Swiggy and other platforms keep a commission: it is an expense, and only the rest reaches the bank.
+      const fee = Math.min(money(num(pick(d, ['Platform Fee'])) * fx), gross)
+      pair(out, payDate, 'Payments', `Payment from ${client}`, money(gross - fee), asset(CASH), asset(AR))
+      if (fee > 0) pair(out, payDate, 'Payments', `Platform fee on ${client}`, fee, expense(PLATFORM_FEES), asset(AR))
     } else {
       const got = num(pick(d, ['Amount Received'])) * fx
       if (got > 0) pair(out, payDate, 'Payments', `Part payment from ${client}`, Math.min(got, gross), asset(CASH), asset(AR))

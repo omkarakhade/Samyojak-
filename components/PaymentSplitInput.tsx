@@ -6,7 +6,8 @@ import { PaymentPart } from '@/lib/paymentSplit'
 export const SPLIT_METHODS = ['Cash', 'UPI', 'Card', 'Bank Transfer'] as const
 
 export function partsFromAmounts(amounts: Record<string, string>): PaymentPart[] {
-  return SPLIT_METHODS
+  // 'Platform' is not typed by hand: the Counter fills it for Zomato / Swiggy orders (paid through the app).
+  return [...SPLIT_METHODS, 'Platform']
     .map(m => ({ method: m as string, amount: Number(amounts[m]) || 0 }))
     .filter(p => p.amount > 0)
 }

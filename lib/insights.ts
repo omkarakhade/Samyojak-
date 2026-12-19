@@ -9,6 +9,7 @@ import { openTickets, pendingApprovals } from '@/lib/tickets'
 import { payrollFor, onLeaveOn, fieldValue } from '@/lib/payroll'
 import { dueRecurring, monthlyRecurringTotal } from '@/lib/recurring'
 import { materialNeeds, productCosts } from '@/lib/productionPlan'
+import { canMake } from '@/lib/productionPlan'
 import { buildLedger, balances, position, type AccountType } from '@/lib/ledger'
 import { parseLineItems, itemKey } from '@/lib/lineItems'
 import { scoreLeads } from '@/lib/leadScore'
@@ -44,6 +45,8 @@ export type InsightId =
   | 'recurring_due'
   | 'production_materials'
   | 'product_cost'
+  | 'can_make'
+  | 'sales_by_channel'
   | 'balance_sheet'
   | 'trial_balance'
   | 'cash_position'
@@ -85,6 +88,8 @@ export const INSIGHT_IDS: InsightId[] = [
   'recurring_due',
   'production_materials',
   'product_cost',
+  'can_make',
+  'sales_by_channel',
   'balance_sheet',
   'trial_balance',
   'cash_position',
@@ -131,6 +136,8 @@ export const INSIGHT_MODULES: Record<InsightId, string[]> = {
   recurring_due: ['Recurring Invoices'],
   production_materials: ['Production Jobs', 'Bills of Materials', 'Inventory'],
   product_cost: ['Bills of Materials', 'Inventory'],
+  can_make: ['Bills of Materials', 'Inventory'],
+  sales_by_channel: ['Invoices'],
   balance_sheet: ACCOUNTING_MODULES,
   trial_balance: ACCOUNTING_MODULES,
   cash_position: ACCOUNTING_MODULES,
@@ -977,6 +984,46 @@ export function computeInsight(id: InsightId, data: ByModule): InsightCard {
     }
   }
 
+  if (id === 'can_make') {
+    const list = canMake(data['Bills of Materials'] || [], data.Inventory || [])
+    return {
+      id,
+      title: 'What you can make from stock',
+      kind: 'table',
+      columns: ['Product', 'Can make', 'Runs out first'],
+      rows: list.slice(0, 20).map(c => [c.product, String(c.units), c.units > 0 ? c.limitedBy : (c.missing.length ? `${c.missing.slice(0, 2).join(', ')} not in stock` : c.limitedBy)]),
+      total: list.length ? `${list.length} product${list.length === 1 ? '' : 's'} with a bill of materials` : undefined,
+      note: list.length === 0 ? 'No bills of materials yet. Tell me, for example, "one bracket needs 2 steel sheets and 8 bolts".' : 'Counts whole units, including the wastage % you set on each bill of materials.',
+    }
+  }
+
+  if (id === 'sales_by_channel') {
+    // Where orders come from: the counter, Zomato, Swiggy, phone, website. This month, with what the platforms kept.
+    const month = new Date().toISOString().slice(0, 7)
+    const groups = new Map<string, { orders: number; billed: number; fees: number }>()
+    for (const r of invoices) {
+      const d = r.data
+      if (String(d['Issue Date'] ?? '').slice(0, 7) !== month) continue
+      const ch = String(d['Sales Channel'] ?? '').trim() || 'Direct'
+      const g = groups.get(ch) || { orders: 0, billed: 0, fees: 0 }
+      g.orders++
+      g.billed += toNumber(d['Total']) || toNumber(d['Amount'])
+      g.fees += toNumber(d['Platform Fee'])
+      groups.set(ch, g)
+    }
+    const rows = Array.from(groups, ([ch, g]) => ({ ch, ...g })).sort((a, b) => b.billed - a.billed)
+    const all = rows.reduce((n, r) => n + r.billed, 0)
+    return {
+      id,
+      title: 'Sales by channel this month',
+      kind: 'table',
+      columns: ['Channel', 'Orders', 'Billed', 'Platform fee', 'You keep', 'Share'],
+      rows: rows.map(r => [r.ch, String(r.orders), inr(r.billed), r.fees > 0 ? inr(r.fees) : '—', inr(r.billed - r.fees), all > 0 ? `${Math.round((r.billed / all) * 100)}%` : '—']),
+      total: rows.length ? `${rows.reduce((n, r) => n + r.orders, 0)} orders, ${inr(all)} billed` : undefined,
+      note: rows.length === 0 ? 'No invoices this month yet. Zomato and Swiggy orders count here when the invoice has a Sales Channel, for example from the Counter screen or by telling me "Zomato order 450".' : undefined,
+    }
+  }
+
   if (id === 'product_cost') {
     // What one unit costs to make, from the parts' prices in Inventory plus labour.
     const costs = productCosts(data['Bills of Materials'] || [], data.Inventory || [])
@@ -989,11 +1036,12 @@ export function computeInsight(id: InsightId, data: ByModule): InsightCard {
       id,
       title: 'Cost to make one unit',
       kind: 'table',
-      columns: ['Product', 'Materials', 'Labour', 'Cost', 'Sells for', 'Margin'],
+      columns: ['Product', 'Materials', 'Labour', 'Overhead', 'Cost', 'Sells for', 'Margin'],
       rows: costs.slice(0, 20).map(c => [
         c.product,
         inr(c.material),
         c.labour > 0 ? inr(c.labour) : '—',
+        c.overhead > 0 ? inr(c.overhead) : '—',
         inr(c.total),
         c.selling > 0 ? inr(c.selling) : '—',
         c.selling > 0 && c.total > 0 ? `${Math.round(((c.selling - c.total) / c.selling) * 100)}%` : '—',
@@ -1480,6 +1528,8 @@ export function pickInsightByKeywords(q: string): InsightId | null {
   if (/approvals?|waiting for (my )?(approval|decision|yes)|pending (requests?|decisions?)|needs? my (ok|approval)/.test(t)) return 'approvals_pending'
   if (/payroll|salar(y|ies)|pay(ing)? (my )?(staff|employees|team|people)|who('s| is| are) on leave|leave (balance|requests?)|expense claims?|attendance/.test(t)) return 'payroll'
   if (/recurring|subscriptions? (due|bill)|(monthly|regular|repeat) (bills?|clients?|invoices?)|bill (the )?(monthly|recurring)|what('s| is) due to bill|retainers?/.test(t)) return 'recurring_due'
+  if (/how many .{0,40}(can|could) i (make|build|produce)|what (can|could) i (make|build|produce)|can make from (my )?stock|how much can i (make|produce)/.test(t)) return 'can_make'
+  if (/zomato|swiggy|delivery app|online orders?|sales channels?|by channel|which channel|where (do|are) (my )?(orders|sales) come/.test(t)) return 'sales_by_channel'
   if (/(materials?|components?|raw (material|stock)|parts?).*(need|short|requir|enough|buy)|can i (make|build|produce)|enough (materials?|stock|parts?) (to|for)|what (do i|should i) (buy|order).*(production|jobs?)|material (requirement|shortage|plan)|\bmrp\b/.test(t)) return 'production_materials'
   if (/(cost|price) (to|of) (make|making|produc|build|manufactur)|how much does it cost to make|production cost|\bbom\b.*cost|product cost|margin on (my )?products?|cost per unit/.test(t)) return 'product_cost'
   if (/balance sheet|net worth|assets and liabilities|what (do )?i own and (do )?(i )?owe/.test(t)) return 'balance_sheet'

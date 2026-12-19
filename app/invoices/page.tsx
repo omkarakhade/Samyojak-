@@ -41,6 +41,7 @@ export default function Invoices() {
   const [refreshKey, setRefreshKey] = useState(0)
   const [deductStockFlag, setDeductStockFlag] = useState(true)
   const [notice, setNotice] = useState('')
+  const [channel, setChannel] = useState('')
   const [payAmounts, setPayAmounts] = useState<Record<string, string>>({})
   const [form, setForm] = useState({
     clientName: '',
@@ -92,6 +93,7 @@ export default function Invoices() {
       if (form.clientPhone) record['Client Phone'] = form.clientPhone.trim()
       if (form.dueDate) record['Due Date'] = form.dueDate
       if (form.extraNotes) record['Notes'] = form.extraNotes.trim()
+      if (channel) record['Sales Channel'] = channel
       const payParts = partsFromAmounts(payAmounts)
       if (payParts.length > 0) record['Payment Split'] = formatSplit(payParts)
 
@@ -107,6 +109,7 @@ export default function Invoices() {
       setNotice(Array.isArray(data.stockNotes) ? data.stockNotes.join(' ') : '')
       setForm({ clientName: '', clientEmail: '', clientPhone: '', lineItems: '', amount: '', dueDate: '', extraNotes: '' })
       setPayAmounts({})
+      setChannel('')
       setRefreshKey(k => k + 1)
     } catch (e: any) {
       setError('Failed to create invoice: ' + e.message)
@@ -284,6 +287,15 @@ export default function Invoices() {
                     </div>
                   </div>
                 )}
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wide mb-1 dark:text-gray-300"
+                    style={{ fontFamily: 'Outfit' }}>Order came from (optional)</label>
+                  <select value={channel} onChange={e => setChannel(e.target.value)}
+                    className="w-full border border-gray-300 dark:border-white/20 rounded-xl px-4 py-2 text-sm outline-none dark:bg-[#1a2740] dark:text-white">
+                    <option value="">Direct</option>
+                    {['Zomato', 'Swiggy', 'Website', 'Phone / WhatsApp', 'Walk-in', 'Other'].map(c => <option key={c} value={c}>{c}</option>)}
+                  </select>
+                </div>
                 {total > 0 && (
                   <PaymentSplitInput total={total} amounts={payAmounts} onChange={setPayAmounts} />
                 )}

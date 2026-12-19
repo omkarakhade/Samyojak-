@@ -41,6 +41,8 @@ const toNum = (v: unknown) => {
   return Number.isFinite(n) ? n : 0
 }
 const money = (n: number) => Math.round(n * 100) / 100
+const CHANNELS = ['Counter', 'Zomato', 'Swiggy', 'Phone / WhatsApp', 'Website', 'Other'] as const
+const PLATFORM_CHANNELS = ['Zomato', 'Swiggy']
 const cleanName = (s: string) => s.replace(/[;|@\n]/g, ' ').replace(/\s+/g, ' ').trim()
 const today = () => {
   const d = new Date()
@@ -68,6 +70,8 @@ export default function Counter() {
   const [phone, setPhone] = useState('')
   const [discount, setDiscount] = useState('')
   const [taxRate, setTaxRate] = useState('0')
+  const [channel, setChannel] = useState<string>('Counter')
+  const [commission, setCommission] = useState('')
   const [pay, setPay] = useState<Record<string, string>>({})
   const [saving, setSaving] = useState(false)
   const [sale, setSale] = useState<Sale | null>(null)
@@ -202,7 +206,11 @@ export default function Counter() {
   const afterDisc = money(subtotal - disc)
   const tax = money((afterDisc * rate) / 100)
   const total = money(afterDisc + tax)
-  const payParts = partsFromAmounts(pay)
+  const isPlatform = PLATFORM_CHANNELS.includes(channel)
+  // A Zomato / Swiggy order is paid through the app: the whole bill is received from the platform.
+  const payParts = isPlatform && total > 0 ? [{ method: 'Platform', amount: total }] : partsFromAmounts(pay)
+  const feeRate = isPlatform ? Math.min(Math.max(Number(commission) || 0, 0), 100) : 0
+  const platformFee = money((total * feeRate) / 100)
   const paidNow = money(payParts.reduce((n, p) => n + p.amount, 0))
   const balance = money(Math.max(total - paidNow, 0))
 
@@ -255,6 +263,8 @@ export default function Counter() {
       }
       if (phone.trim()) record['Client Phone'] = phone.trim()
       if (disc > 0) record['Discount'] = String(disc)
+      if (channel !== 'Counter') record['Sales Channel'] = channel
+      if (platformFee > 0) { record['Platform Commission %'] = String(feeRate); record['Platform Fee'] = String(platformFee) }
       if (payParts.length) record['Payment Split'] = formatSplit(payParts)
       let data: any = {}
       let offlineSaved = false
@@ -296,7 +306,7 @@ export default function Counter() {
         change: paidNow > total ? money(paidNow - total) : 0,
       })
       setNotice(offlineSaved ? '' : Array.isArray(data.stockNotes) ? data.stockNotes.join(' ') : '')
-      setCart([]); setPay({}); setDiscount(''); setCustomer(''); setPhone('')
+      setCart([]); setPay({}); setChannel('Counter'); setDiscount(''); setCustomer(''); setPhone('')
       if (!offlineSaved) loadProducts(userId)
     } catch (e: any) {
       setError(e.message || 'Could not save the sale')
@@ -366,7 +376,14 @@ export default function Counter() {
     const billed = todayRows.reduce((n, d) => n + (toNum(d['Total']) || toNum(d['Amount'])), 0)
     const methods = totalsByMethod(todayRows)
     const received = methods.reduce((n, m) => n + m.amount, 0)
-    return { billed: money(billed), methods, received: money(received), due: money(Math.max(billed - received, 0)), count: todayRows.length }
+    const byChannel = new Map<string, { orders: number; billed: number }>()
+    for (const d of todayRows) {
+      const ch = String(d['Sales Channel'] || 'Counter')
+      const g = byChannel.get(ch) || { orders: 0, billed: 0 }
+      g.orders++; g.billed += toNum(d['Total']) || toNum(d['Amount'])
+      byChannel.set(ch, g)
+    }
+    return { channels: Array.from(byChannel, ([channel, g]) => ({ channel, orders: g.orders, billed: money(g.billed) })), billed: money(billed), methods, received: money(received), due: money(Math.max(billed - received, 0)), count: todayRows.length }
   }, [todayRows])
 
   if (checking) return <Layout><div className="flex justify-center py-12"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-violet-500"></div></div></Layout>
@@ -516,7 +533,20 @@ export default function Counter() {
                   {tax > 0 && <div className="flex justify-between"><span>Tax ({rate}%)</span><span>{tax.toLocaleString()}</span></div>}
                   <div className="flex justify-between font-black text-lg"><span>Total</span><span style={{ color: '#8B5CF6' }}>{total.toLocaleString()}</span></div>
                 </div>
-                {total > 0 && <PaymentSplitInput total={total} amounts={pay} onChange={setPay} symbol="" />}
+                <label className="block"><span className="block text-xs text-gray-500 mb-1">Order from</span>
+                  <select value={channel} onChange={e => setChannel(e.target.value)} className={inputCls}>
+                    {CHANNELS.map(c => <option key={c} value={c}>{c}</option>)}
+                  </select></label>
+                {isPlatform ? (
+                  <div className="rounded-xl border border-gray-200 dark:border-white/20 p-3 space-y-2 text-sm dark:text-gray-200">
+                    <div>Paid through {channel}. The app pays you later, so no cash is taken here.</div>
+                    <label className="block"><span className="block text-xs text-gray-500 mb-1">{channel} commission % (optional)</span>
+                      <input type="number" min="0" max="100" inputMode="decimal" value={commission} onChange={e => setCommission(e.target.value)} placeholder="e.g. 22" className={inputCls} /></label>
+                    {platformFee > 0 && <div className="text-xs text-gray-500">{channel} keeps {platformFee.toLocaleString()}; you receive {money(total - platformFee).toLocaleString()}.</div>}
+                  </div>
+                ) : (
+                  total > 0 && <PaymentSplitInput total={total} amounts={pay} onChange={setPay} symbol="" />
+                )}
                 <button onClick={charge} disabled={saving || !cart.length || total <= 0}
                   className="candy-btn w-full py-3 text-base disabled:opacity-50">
                   {saving ? 'Saving...' : paidNow >= total && total > 0 ? `Charge ${total.toLocaleString()}` : paidNow > 0 ? `Save, ${balance.toLocaleString()} due` : 'Save as unpaid (credit)'}
@@ -540,6 +570,12 @@ export default function Counter() {
                 <div className="text-xs text-gray-500">Day-end report, {today()}</div>
                 <div className="flex justify-between"><span>Bills today</span><b>{todayTotals.count}</b></div>
                 <div className="flex justify-between"><span>Total billed</span><b>{todayTotals.billed.toLocaleString()}</b></div>
+                {todayTotals.channels.length > 1 && (
+                  <>
+                    <div className="border-t pt-2 text-xs uppercase text-gray-500">By order source</div>
+                    {todayTotals.channels.map(c => <div key={c.channel} className="flex justify-between"><span>{c.channel} ({c.orders})</span><b>{c.billed.toLocaleString()}</b></div>)}
+                  </>
+                )}
                 <div className="border-t pt-2 text-xs uppercase text-gray-500">Money received</div>
                 {todayTotals.methods.length === 0 ? <div className="text-sm text-gray-500">No payments recorded today.</div>
                   : todayTotals.methods.map(m => <div key={m.method} className="flex justify-between"><span>{m.method}</span><b>{m.amount.toLocaleString()}</b></div>)}

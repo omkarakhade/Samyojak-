@@ -9,7 +9,7 @@ export const MODULE_FIELDS: Record<string, string[]> = {
   Recruiting: ['Candidate Name', 'Role', 'Department', 'Stage', 'Email', 'Phone', 'Interview Date'],
   'Production Jobs': ['Job No', 'Product', 'Quantity Planned', 'Quantity Made', 'Start Date', 'Due Date', 'Status', 'Line', 'Notes'],
   'Quality Issues': ['Issue No', 'Product', 'Defect', 'Quantity Affected', 'Severity', 'Root Cause', 'Corrective Action', 'Status', 'Reported Date', 'Owner'],
-  'Bills of Materials': ['Product', 'Components', 'Labour Cost', 'Notes'],
+  'Bills of Materials': ['Product', 'Components', 'Labour Cost', 'Overhead Cost', 'Wastage %', 'Notes'],
   'Journal Entries': ['Date', 'Debit Account', 'Credit Account', 'Amount', 'Narration'],
   Timesheets: ['Date', 'Person', 'Project', 'Client', 'Task', 'Hours', 'Billable', 'Hourly Rate', 'Notes'],
   Assets: ['Asset Name', 'Category', 'Serial No', 'Purchase Date', 'Purchase Cost', 'Useful Life Years', 'Salvage Value', 'Assigned To', 'Location', 'Status', 'Warranty Until', 'Notes'],
