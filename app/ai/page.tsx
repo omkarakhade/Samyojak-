@@ -4,6 +4,7 @@ import Layout from '@/components/Layout'
 import { trackEvent } from '@/lib/track'
 import { supabase } from '@/lib/supabase'
 import { getPlanFromMetadata } from '@/lib/planAccess'
+import VoiceButton from '@/components/VoiceButton'
 import { Brain, Send, Lock, Zap, Check, X, Undo2, Paperclip, Pin, PinOff, LayoutDashboard, FileText } from 'lucide-react'
 import { parseSheetText, matrixToSheet } from '@/lib/csv'
 import { MODULE_FIELDS, MODULE_LABELS, exactFieldMapping } from '@/lib/moduleFields'
@@ -1400,6 +1401,7 @@ export default function AIAssistant() {
             style={{ background: '#EDE9FE', color: '#8B5CF6', border: '1.5px solid #C4B5FD' }}>
             <Paperclip size={18} />
           </button>
+          <VoiceButton getText={() => input} setText={setInput} disabled={loading} />
           <input
             ref={inputRef}
             value={input}
