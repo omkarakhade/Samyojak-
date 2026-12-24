@@ -73,6 +73,13 @@ export default function Counter() {
   const [taxRate, setTaxRate] = useState('0')
   const [channel, setChannel] = useState<string>('Counter')
   const [commission, setCommission] = useState('')
+  const [otherCharges, setOtherCharges] = useState('')
+  // Remember each app's rates on this phone, so the owner types them once.
+  useEffect(() => {
+    if (!PLATFORM_CHANNELS.includes(channel)) return
+    setCommission(safeGet('platform_commission_' + channel))
+    setOtherCharges(safeGet('platform_other_' + channel))
+  }, [channel])
   const [pay, setPay] = useState<Record<string, string>>({})
   const [saving, setSaving] = useState(false)
   const [sale, setSale] = useState<Sale | null>(null)
@@ -215,7 +222,8 @@ export default function Counter() {
   // A Zomato / Swiggy order is paid through the app: the whole bill is received from the platform.
   const payParts = isPlatform && total > 0 ? [{ method: 'Platform', amount: total }] : partsFromAmounts(pay)
   const feeRate = isPlatform ? Math.min(Math.max(Number(commission) || 0, 0), 100) : 0
-  const platformFee = money((total * feeRate) / 100)
+  const otherRate = isPlatform ? Math.min(Math.max(Number(otherCharges) || 0, 0), 100) : 0
+  const platformFee = money((total * (feeRate + otherRate)) / 100)
   const paidNow = money(payParts.reduce((n, p) => n + p.amount, 0))
   const balance = money(Math.max(total - paidNow, 0))
 
@@ -269,7 +277,7 @@ export default function Counter() {
       if (phone.trim()) record['Client Phone'] = phone.trim()
       if (disc > 0) record['Discount'] = String(disc)
       if (channel !== 'Counter') record['Sales Channel'] = channel
-      if (platformFee > 0) { record['Platform Commission %'] = String(feeRate); record['Platform Fee'] = String(platformFee) }
+      if (platformFee > 0) { record['Platform Commission %'] = String(feeRate); if (otherRate > 0) record['Platform Other Charges %'] = String(otherRate); record['Platform Fee'] = String(platformFee) }
       if (payParts.length) record['Payment Split'] = formatSplit(payParts)
       let data: any = {}
       let offlineSaved = false
@@ -555,7 +563,9 @@ export default function Counter() {
                   <div className="rounded-xl border border-gray-200 dark:border-white/20 p-3 space-y-2 text-sm dark:text-gray-200">
                     <div>Paid through {channel}. The app pays you later, so no cash is taken here.</div>
                     <label className="block"><span className="block text-xs text-gray-500 mb-1">{channel} commission % (optional)</span>
-                      <input type="number" min="0" max="100" inputMode="decimal" value={commission} onChange={e => setCommission(e.target.value)} placeholder="e.g. 22" className={inputCls} /></label>
+                      <input type="number" min="0" max="100" inputMode="decimal" value={commission} onChange={e => { setCommission(e.target.value); safeSet('platform_commission_' + channel, e.target.value) }} placeholder="Your contract rate, e.g. 22" className={inputCls} /></label>
+                    <label className="block"><span className="block text-xs text-gray-500 mb-1">Other charges % (payment fee, ads, GST on fees)</span>
+                      <input type="number" min="0" max="100" inputMode="decimal" value={otherCharges} onChange={e => { setOtherCharges(e.target.value); safeSet('platform_other_' + channel, e.target.value) }} placeholder="Check your payout statement" className={inputCls} /></label>
                     {platformFee > 0 && <div className="text-xs text-gray-500">{channel} keeps {platformFee.toLocaleString()}; you receive {money(total - platformFee).toLocaleString()}.</div>}
                   </div>
                 ) : (

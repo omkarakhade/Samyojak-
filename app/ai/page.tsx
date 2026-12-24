@@ -409,6 +409,7 @@ const PIN_LABELS: Record<string, string> = {
   can_make: 'What can I make',
   sales_by_channel: 'Sales by channel',
   items_by_channel: 'Items sold by channel',
+  channel_profit: 'Profit by channel',
   balance_sheet: 'Balance sheet',
   trial_balance: 'Trial balance',
   cash_position: 'Cash position',

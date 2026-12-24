@@ -48,6 +48,7 @@ export type InsightId =
   | 'can_make'
   | 'sales_by_channel'
   | 'items_by_channel'
+  | 'channel_profit'
   | 'balance_sheet'
   | 'trial_balance'
   | 'cash_position'
@@ -92,6 +93,7 @@ export const INSIGHT_IDS: InsightId[] = [
   'can_make',
   'sales_by_channel',
   'items_by_channel',
+  'channel_profit',
   'balance_sheet',
   'trial_balance',
   'cash_position',
@@ -141,6 +143,7 @@ export const INSIGHT_MODULES: Record<InsightId, string[]> = {
   can_make: ['Bills of Materials', 'Inventory'],
   sales_by_channel: ['Invoices'],
   items_by_channel: ['Invoices'],
+  channel_profit: ['Invoices', 'Inventory'],
   balance_sheet: ACCOUNTING_MODULES,
   trial_balance: ACCOUNTING_MODULES,
   cash_position: ACCOUNTING_MODULES,
@@ -1000,6 +1003,45 @@ export function computeInsight(id: InsightId, data: ByModule): InsightCard {
     }
   }
 
+  if (id === 'channel_profit') {
+    // What each channel really leaves in your pocket this month: money billed, minus what the app keeps, minus the cost of the food sold.
+    const month = new Date().toISOString().slice(0, 7)
+    const nameF = findField(stock, ['Item Name', 'Name', /^item|^product/i])
+    const costF = findField(stock, ['Cost Price', /cost/i])
+    const cost = new Map<string, number>()
+    if (nameF && costF) for (const r of stock) { const c = toNumber(r.data[costF]); if (c > 0) cost.set(itemKey(String(r.data[nameF] ?? '')), c) }
+    const groups = new Map<string, { billed: number; fees: number; food: number; unknown: number }>()
+    for (const r of invoices) {
+      const d = r.data
+      if (String(d['Issue Date'] ?? '').slice(0, 7) !== month) continue
+      const ch = String(d['Sales Channel'] ?? '').trim() || 'Direct'
+      const g = groups.get(ch) || { billed: 0, fees: 0, food: 0, unknown: 0 }
+      g.billed += toNumber(d['Total']) || toNumber(d['Amount'])
+      g.fees += toNumber(d['Platform Fee'])
+      for (const l of parseLineItems(d['Line Items'])) {
+        const c = cost.get(itemKey(l.name))
+        if (c === undefined) g.unknown++
+        else g.food += c * l.qty
+      }
+      groups.set(ch, g)
+    }
+    const rows = Array.from(groups, ([ch, g]) => ({ ch, ...g, keep: g.billed - g.fees - g.food })).sort((a, b) => b.billed - a.billed)
+    const missing = rows.reduce((n, r) => n + r.unknown, 0)
+    const notes: string[] = []
+    if (rows.length === 0) notes.push('No invoices this month yet.')
+    if (missing > 0) notes.push(`${missing} item line${missing === 1 ? ' has' : 's have'} no Cost Price in Inventory, so the real profit is lower than shown. Add a Cost Price to each dish or product.`)
+    if (rows.some(r => r.ch !== 'Direct' && r.fees === 0 && /zomato|swiggy/i.test(r.ch))) notes.push('Some Zomato or Swiggy orders have no platform charges entered, so their profit looks higher than it is.')
+    return {
+      id,
+      title: 'Profit by channel this month',
+      kind: 'table',
+      columns: ['Channel', 'Billed', 'App charges', 'Cost of items', 'You keep', 'Margin'],
+      rows: rows.map(r => [r.ch, inr(r.billed), r.fees > 0 ? inr(r.fees) : '—', r.food > 0 ? inr(r.food) : '—', inr(r.keep), r.billed > 0 ? `${Math.round((r.keep / r.billed) * 100)}%` : '—']),
+      total: rows.length ? `${inr(rows.reduce((n, r) => n + r.keep, 0))} kept from ${inr(rows.reduce((n, r) => n + r.billed, 0))} billed` : undefined,
+      note: notes.join(' ') || 'Before rent, staff, packaging and tax. Billed is what the customer was charged.',
+    }
+  }
+
   if (id === 'items_by_channel') {
     // Which item went out through which channel (counter, Zomato, Swiggy...) this month: the restaurant owner's "what sells where".
     const month = new Date().toISOString().slice(0, 7)
@@ -1564,6 +1606,7 @@ export function pickInsightByKeywords(q: string): InsightId | null {
   if (/payroll|salar(y|ies)|pay(ing)? (my )?(staff|employees|team|people)|who('s| is| are) on leave|leave (balance|requests?)|expense claims?|attendance/.test(t)) return 'payroll'
   if (/recurring|subscriptions? (due|bill)|(monthly|regular|repeat) (bills?|clients?|invoices?)|bill (the )?(monthly|recurring)|what('s| is) due to bill|retainers?/.test(t)) return 'recurring_due'
   if (/how many .{0,40}(can|could) i (make|build|produce)|what (can|could) i (make|build|produce)|can make from (my )?stock|how much can i (make|produce)/.test(t)) return 'can_make'
+  if (/(profit|margin|earn|make|keep|left).{0,40}(zomato|swiggy|channel|delivery app|online)|(zomato|swiggy|delivery app|channel).{0,40}(profit|margin|worth|keep|earn)|true profit|actually (make|earn|keep)/.test(t)) return 'channel_profit'
   if (/(items?|dishes|food|menu|products?|what|which).{0,40}(zomato|swiggy|delivery app|by channel|each channel|which channel)|(zomato|swiggy).{0,40}(items?|dishes|food|menu|sold|selling|best)/.test(t)) return 'items_by_channel'
   if (/zomato|swiggy|delivery app|online orders?|sales channels?|by channel|which channel|where (do|are) (my )?(orders|sales) come/.test(t)) return 'sales_by_channel'
   if (/(materials?|components?|raw (material|stock)|parts?).*(need|short|requir|enough|buy)|can i (make|build|produce)|enough (materials?|stock|parts?) (to|for)|what (do i|should i) (buy|order).*(production|jobs?)|material (requirement|shortage|plan)|\bmrp\b/.test(t)) return 'production_materials'

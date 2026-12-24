@@ -88,3 +88,18 @@ test('items by channel: which dish sold on which app this month', () => {
   assert.equal(pickInsightByKeywords('which items sell most on zomato vs swiggy'), 'items_by_channel')
   assert.equal(pickInsightByKeywords('how much did zomato bring this month'), 'sales_by_channel')
 })
+
+test('profit by channel: app charges and cost of items come off what you keep', () => {
+  const month = new Date().toISOString().slice(0, 7)
+  const inventory = [row('i1', { 'Item Name': 'Paneer Tikka', 'Cost Price': 80, 'Unit Price': 250 })]
+  const invoices = [
+    row('a', { 'Issue Date': month + '-02', Total: 500, 'Line Items': 'Paneer Tikka x2 @250', 'Sales Channel': 'Zomato', 'Platform Fee': 125 }),
+    row('b', { 'Issue Date': month + '-03', Total: 250, 'Line Items': 'Paneer Tikka x1 @250' }),
+  ]
+  const card = computeInsight('channel_profit', { Invoices: invoices, Inventory: inventory })
+  const z = card.rows.find(r => r[0] === 'Zomato')
+  assert.equal(z[4].replace(/[^0-9]/g, ''), '215') // 500 - 125 - 160
+  assert.equal(z[5], '43%')
+  assert.equal(pickInsightByKeywords('what is my real profit on zomato'), 'channel_profit')
+  assert.equal(pickInsightByKeywords('which items sell most on zomato vs swiggy'), 'items_by_channel')
+})
