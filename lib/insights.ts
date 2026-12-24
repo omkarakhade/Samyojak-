@@ -47,6 +47,7 @@ export type InsightId =
   | 'product_cost'
   | 'can_make'
   | 'sales_by_channel'
+  | 'items_by_channel'
   | 'balance_sheet'
   | 'trial_balance'
   | 'cash_position'
@@ -90,6 +91,7 @@ export const INSIGHT_IDS: InsightId[] = [
   'product_cost',
   'can_make',
   'sales_by_channel',
+  'items_by_channel',
   'balance_sheet',
   'trial_balance',
   'cash_position',
@@ -138,6 +140,7 @@ export const INSIGHT_MODULES: Record<InsightId, string[]> = {
   product_cost: ['Bills of Materials', 'Inventory'],
   can_make: ['Bills of Materials', 'Inventory'],
   sales_by_channel: ['Invoices'],
+  items_by_channel: ['Invoices'],
   balance_sheet: ACCOUNTING_MODULES,
   trial_balance: ACCOUNTING_MODULES,
   cash_position: ACCOUNTING_MODULES,
@@ -997,6 +1000,38 @@ export function computeInsight(id: InsightId, data: ByModule): InsightCard {
     }
   }
 
+  if (id === 'items_by_channel') {
+    // Which item went out through which channel (counter, Zomato, Swiggy...) this month: the restaurant owner's "what sells where".
+    const month = new Date().toISOString().slice(0, 7)
+    const groups = new Map<string, { item: string; ch: string; qty: number; billed: number }>()
+    let orders = 0
+    for (const r of invoices) {
+      const d = r.data
+      if (String(d['Issue Date'] ?? '').slice(0, 7) !== month) continue
+      const lines = parseLineItems(d['Line Items'])
+      if (lines.length === 0) continue
+      orders++
+      const ch = String(d['Sales Channel'] ?? '').trim() || 'Direct'
+      for (const l of lines) {
+        const key = ch + '|' + itemKey(l.name)
+        const g = groups.get(key) || { item: l.name, ch, qty: 0, billed: 0 }
+        g.qty += l.qty
+        g.billed += l.qty * l.price
+        groups.set(key, g)
+      }
+    }
+    const rows = Array.from(groups.values()).sort((a, b) => b.billed - a.billed || b.qty - a.qty)
+    return {
+      id,
+      title: 'Items sold by channel this month',
+      kind: 'table',
+      columns: ['Item', 'Channel', 'Quantity', 'Billed'],
+      rows: rows.slice(0, 40).map(r => [r.item, r.ch, String(Math.round(r.qty * 1000) / 1000), inr(r.billed)]),
+      total: rows.length ? `${orders} order${orders === 1 ? '' : 's'}, ${rows.length} item and channel combination${rows.length === 1 ? '' : 's'}` : undefined,
+      note: rows.length === 0 ? 'No itemised invoices this month yet. Bills made on the Counter screen carry the items and the channel (Counter, Zomato, Swiggy).' : rows.length > 40 ? 'Showing the top 40 by money billed.' : undefined,
+    }
+  }
+
   if (id === 'sales_by_channel') {
     // Where orders come from: the counter, Zomato, Swiggy, phone, website. This month, with what the platforms kept.
     const month = new Date().toISOString().slice(0, 7)
@@ -1529,6 +1564,7 @@ export function pickInsightByKeywords(q: string): InsightId | null {
   if (/payroll|salar(y|ies)|pay(ing)? (my )?(staff|employees|team|people)|who('s| is| are) on leave|leave (balance|requests?)|expense claims?|attendance/.test(t)) return 'payroll'
   if (/recurring|subscriptions? (due|bill)|(monthly|regular|repeat) (bills?|clients?|invoices?)|bill (the )?(monthly|recurring)|what('s| is) due to bill|retainers?/.test(t)) return 'recurring_due'
   if (/how many .{0,40}(can|could) i (make|build|produce)|what (can|could) i (make|build|produce)|can make from (my )?stock|how much can i (make|produce)/.test(t)) return 'can_make'
+  if (/(items?|dishes|food|menu|products?|what|which).{0,40}(zomato|swiggy|delivery app|by channel|each channel|which channel)|(zomato|swiggy).{0,40}(items?|dishes|food|menu|sold|selling|best)/.test(t)) return 'items_by_channel'
   if (/zomato|swiggy|delivery app|online orders?|sales channels?|by channel|which channel|where (do|are) (my )?(orders|sales) come/.test(t)) return 'sales_by_channel'
   if (/(materials?|components?|raw (material|stock)|parts?).*(need|short|requir|enough|buy)|can i (make|build|produce)|enough (materials?|stock|parts?) (to|for)|what (do i|should i) (buy|order).*(production|jobs?)|material (requirement|shortage|plan)|\bmrp\b/.test(t)) return 'production_materials'
   if (/(cost|price) (to|of) (make|making|produc|build|manufactur)|how much does it cost to make|production cost|\bbom\b.*cost|product cost|margin on (my )?products?|cost per unit/.test(t)) return 'product_cost'

@@ -71,3 +71,20 @@ test('platform fee is an expense and only the rest reaches cash', () => {
 test('zomato and swiggy are recognised as platform payments', () => {
   assert.equal(normalizeMethod('Zomato payout'), 'Platform')
 })
+
+test('items by channel: which dish sold on which app this month', () => {
+  const month = new Date().toISOString().slice(0, 7)
+  const invoices = [
+    row('a', { 'Issue Date': month + '-02', 'Line Items': 'Paneer Tikka x2 @250; Naan x4 @40', 'Sales Channel': 'Zomato' }),
+    row('b', { 'Issue Date': month + '-03', 'Line Items': 'Paneer Tikka x1 @250', 'Sales Channel': 'Swiggy' }),
+    row('c', { 'Issue Date': month + '-03', 'Line Items': 'Paneer Tikka x1 @250' }),
+    row('d', { 'Issue Date': '2020-01-01', 'Line Items': 'Old x1 @1', 'Sales Channel': 'Zomato' }),
+  ]
+  const card = computeInsight('items_by_channel', { Invoices: invoices })
+  assert.equal(card.rows.length, 4)
+  const z = card.rows.find(r => r[0] === 'Paneer Tikka' && r[1] === 'Zomato')
+  assert.equal(z[2], '2')
+  assert.ok(card.rows.some(r => r[1] === 'Swiggy') && card.rows.some(r => r[1] === 'Direct'))
+  assert.equal(pickInsightByKeywords('which items sell most on zomato vs swiggy'), 'items_by_channel')
+  assert.equal(pickInsightByKeywords('how much did zomato bring this month'), 'sales_by_channel')
+})
