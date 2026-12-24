@@ -4,10 +4,28 @@ import Link from 'next/link'
 import {
   Users, FileText, Package, UserCheck, FolderOpen,
   BarChart3, Brain, Globe, Zap, Shield, ArrowRight,
-  Check, FileCheck, RefreshCw, UserPlus, TrendingUp
+  Check, FileCheck, RefreshCw, UserPlus, TrendingUp, ShoppingCart
 } from 'lucide-react'
 
 const MODULES = [
+  {
+    icon: ShoppingCart,
+    title: 'Billing Counter for Shops',
+    color: '#F472B6',
+    bg: '#FCE7F3',
+    badge: '🆕 New',
+    desc: 'Bill customers at the counter from your phone or laptop. Included in ERP Basic.',
+    features: [
+      'Tap product tiles, with photo, price and stock left',
+      'Split one bill across cash, UPI, card and bank transfer',
+      'Sell by weight or volume: kg, litre, grams',
+      'Part payment leaves a balance on the invoice',
+      'Discount, tax and custom items on the bill',
+      '80 mm receipt to print, or send on WhatsApp',
+      'End-of-day report by payment method',
+      'Stock drops with every sale',
+    ],
+  },
   {
     icon: BarChart3,
     title: 'Books and Accounting',

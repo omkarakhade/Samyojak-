@@ -4,6 +4,7 @@ import { trackEvent } from '@/lib/track'
 import Link from 'next/link'
 import { ArrowRight, Check, ChevronDown, ChevronUp } from 'lucide-react'
 import { detectRegion, planPrices, type Region } from '@/lib/products'
+import PlanGuide from '@/components/PlanGuide'
 
 const REGION_LABELS: Record<string, string> = {
   india: '🇮🇳 India pricing detected',
@@ -184,6 +185,7 @@ export default function Pricing() {
 
       {/* PLANS */}
       <section className="px-6 pb-24">
+        <PlanGuide />
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {PLANS.map(plan => (

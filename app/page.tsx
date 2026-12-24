@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import HeroDemo from '@/components/HeroDemo'
+import PlanGuide from '@/components/PlanGuide'
 import { trackEvent } from '@/lib/track'
 import { detectRegion, planPrices, type Region } from '@/lib/products'
 import {
@@ -11,10 +12,11 @@ import {
   Building2, Stethoscope, ShoppingBag, Factory,
   GraduationCap, Truck, Code, UtensilsCrossed, Menu, X,
   Scissors, HomeIcon, Briefcase, Car, Dumbbell, Camera,
-  Wallet, ShieldCheck, MessageCircle, Upload,
+  Wallet, ShieldCheck, MessageCircle, Upload, ShoppingCart,
 } from 'lucide-react'
 
 const FEATURES = [
+  { icon: ShoppingCart, title: 'A billing counter for your shop', desc: 'Tap items, split the bill across cash, UPI and card, sell by weight, and print or WhatsApp the receipt. Stock drops with every sale.', color: '#F472B6', bg: '#FCE7F3' },
   { icon: Brain, title: 'A chat that does the work', desc: 'Ask who has not paid, add a lead, record a sale. You see a preview and approve every change.', color: '#8B5CF6', bg: '#EDE9FE' },
   { icon: Upload, title: 'Bring any spreadsheet', desc: 'Excel, CSV or PDF imported with your own column names. Preview first, nothing saves until you say so.', color: '#F472B6', bg: '#FCE7F3' },
   { icon: FileText, title: 'Tax that fits your country', desc: 'The tax follows your invoice currency: GST, VAT or sales tax. You can change the rate any time.', color: '#FBBF24', bg: '#FEF3C7' },
@@ -259,8 +261,8 @@ export default function Home() {
               <p
                 className={`text-lg md:text-xl mb-8 max-w-xl mx-auto lg:mx-0 transition-all duration-700 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
                 style={{ color: '#64748B', lineHeight: 1.6, transitionDelay: '300ms' }}>
-                Manage customers, sales, invoices, stock, HR and projects in one place. Bring your own
-                spreadsheet, ask the assistant in plain words, and approve every change before it happens.
+                Run your office, shop counter or workshop from one place: customers, sales, invoices, stock, HR and projects.
+                Bring your own spreadsheet, ask the assistant in plain words, and approve every change before it happens.
               </p>
 
               <div
@@ -321,7 +323,7 @@ export default function Home() {
       <div className="overflow-hidden py-4" style={{ background: '#1E293B' }}>
         <div className="flex gap-8 marquee-track whitespace-nowrap">
           {[...Array(3)].map((_, i) =>
-            ['Adjusts to you', 'Approve every change', 'Undo anything', 'Import Excel, CSV or PDF', 'CRM and lead scoring', 'Invoicing and tax', 'Books and balance sheet', 'Stock and warehouses', 'Manufacturing', 'Payroll and attendance', 'Inventory + QR'].map(f => (
+            ['Adjusts to you', 'Shop billing counter', 'Split payments: cash, UPI, card', 'Approve every change', 'Undo anything', 'Import Excel, CSV or PDF', 'CRM and lead scoring', 'Invoicing and tax', 'Books and balance sheet', 'Stock and warehouses', 'Manufacturing', 'Payroll and attendance', 'Inventory + QR'].map(f => (
               <span key={`${i}-${f}`} className="text-white/70 text-sm font-medium px-4">⚡ {f}</span>
             ))
           )}
@@ -561,6 +563,7 @@ export default function Home() {
 
       {/* PRICING */}
       <section id="pricing" className="px-6 py-24" style={{ background: '#F8FAFC' }}>
+        <PlanGuide />
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-10">
             <h2 className="text-4xl font-black mb-4" style={{ fontFamily: 'Outfit', color: '#1E293B' }}>Simple pricing. Big value.</h2>
