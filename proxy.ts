@@ -4,7 +4,7 @@ import { createSupabaseMiddlewareClient } from '@/lib/supabaseMiddleware'
 
 const PROTECTED_ROUTES = ['/dashboard', '/crm', '/invoices', '/counter', '/inventory', '/hr', '/projects', '/reports']
 
-export async function middleware(req: NextRequest) {
+export async function proxy(req: NextRequest) {
   const { supabase, response } = createSupabaseMiddlewareClient(req)
 
   const { data: { session } } = await supabase.auth.getSession()

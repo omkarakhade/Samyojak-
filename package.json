@@ -17,9 +17,9 @@
     "canvas-confetti": "^1.9.0",
     "dodopayments": "^1.0.0",
     "lucide-react": "^0.300.0",
-    "next": "15.5.31",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
+    "next": "16.5.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
     "read-excel-file": "^5.8.0",
     "recharts": "^2.15.4",
     "unpdf": ">=0.12.1 <2"
@@ -27,8 +27,8 @@
   "devDependencies": {
     "@types/canvas-confetti": "^1.6.0",
     "@types/node": "^20.0.0",
-    "@types/react": "^18.2.0",
-    "@types/react-dom": "^18.2.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
     "autoprefixer": "^10.4.16",
     "postcss": "^8.4.32",
     "tailwindcss": "^3.4.0",
