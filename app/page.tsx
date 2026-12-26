@@ -177,8 +177,8 @@ export default function Home() {
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 pt-5">
 
         {/* NAV */}
-        <nav className="sticky top-3 z-50 mb-10 sm:mb-12 rounded-[22px] px-4 sm:px-6 py-3"
-          style={{ background: 'rgba(252,250,244,0.86)', backdropFilter: 'blur(16px)', border: '1px solid #E6DECD', boxShadow: '0 12px 40px rgba(60,40,140,.08)' }}>
+        <nav className="sticky top-3 z-[100] mb-6 sm:mb-12 rounded-[22px] px-4 sm:px-6 py-3"
+          style={{ background: 'rgba(252,250,244,0.86)', backdropFilter: 'blur(16px)', border: '1px solid #E6DECD', boxShadow: '0 12px 40px rgba(60,40,140,.08)', isolation: 'isolate' }}>
           <div className="flex items-center justify-between">
             <Link href="/" className="flex items-center gap-2.5">
               <span className="w-[30px] h-[30px] rounded-[9px] grid place-items-center serif italic text-[19px]" style={{ background: '#14120F', color: '#F4EFE4' }}>S</span>
@@ -196,11 +196,11 @@ export default function Home() {
             </div>
           </div>
           {mobileMenu && (
-            <div className="md:hidden mt-3 pt-3 flex flex-col gap-1" style={{ borderTop: '1px solid #E6DECD' }}>
-              {navLinks.map(l => <Link key={l.label} href={l.href} onClick={() => setMobileMenu(false)} className="px-3 py-3 rounded-xl text-sm font-medium">{l.label}</Link>)}
+            <div className="md:hidden absolute left-0 right-0 top-full mt-2 p-3 flex flex-col gap-1 rounded-[22px] max-h-[75vh] overflow-y-auto" style={{ background: '#FCFAF4', border: '1px solid #E6DECD', boxShadow: '0 24px 60px rgba(40,30,90,.22)' }}>
+              {navLinks.map(l => <Link key={l.label} href={l.href} onClick={() => setMobileMenu(false)} className="px-3 py-3.5 rounded-xl text-[15px] font-medium" style={{ color: '#14120F' }}>{l.label}</Link>)}
               <div className="flex gap-2 mt-2">
-                <Link href="/login" onClick={() => setMobileMenu(false)} className="pill p-out flex-1">Sign in</Link>
-                <Link href="/signup" onClick={() => setMobileMenu(false)} className="pill p-ink flex-1">Start free trial</Link>
+                <Link href="/login" onClick={() => setMobileMenu(false)} className="pill p-out flex-1 justify-center">Sign in</Link>
+                <Link href="/signup" onClick={() => setMobileMenu(false)} className="pill p-ink flex-1 justify-center">Start free</Link>
               </div>
             </div>
           )}
@@ -213,11 +213,11 @@ export default function Home() {
               <b className="rounded-full px-2 py-0.5 text-[11px] font-semibold" style={{ background: '#14120F', color: '#fff' }}>ERP</b>
               invoices · stock · customers · books · team, in one chat
             </span>
-            <h1 className="serif mt-5 mb-6" style={{ fontSize: 'clamp(3.6rem, 9.4vw, 7.6rem)', lineHeight: 0.9 }}>
-              The ERP you just <i>talk</i> to.
+            <h1 className="serif mt-5 mb-6" style={{ fontSize: 'clamp(3rem, 8.6vw, 6.8rem)', lineHeight: 0.92 }}>
+              The ERP that <i>adjusts</i> to you.
             </h1>
             <p className="text-[17px] sm:text-[18px] leading-[1.55] max-w-[560px]" style={{ color: '#413e35' }}>
-              Looking for an ERP? Get one that <b style={{ color: '#14120F' }}>listens</b>, learns how your business works and <b style={{ color: '#14120F' }}>adapts to you</b>, instead of making you adapt to it. Bring your own spreadsheet. Say what you need. Approve every change.
+              Looking for an ERP? Get one you just <b style={{ color: '#14120F' }}>talk to</b>. It learns how your business works and <b style={{ color: '#14120F' }}>adjusts to you</b>, instead of making you adjust to it. Bring your own spreadsheet. Approve every change.
             </p>
             <div className="flex flex-wrap gap-3 mt-7">
               <Link href="/signup" onClick={() => trackEvent('hero_cta_click')} className="pill p-ind" style={{ padding: '15px 24px', fontSize: 14.5 }}>
@@ -228,7 +228,7 @@ export default function Home() {
             <p className="text-[12.5px] mt-3" style={{ color: '#7A7466' }}>
               14-day free trial on every plan · No per-user fees · Cancel anytime · Weekly plans from {planPrices(region, 'weekly')['CRM Starter']}
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-8">
+            <div className="hidden sm:grid grid-cols-3 gap-3 mt-8">
               {[
                 ['1', 'Talk to it', '“Invoice Sharma 2 laptops at 50k.” Plain words.'],
                 ['2', 'It adapts to you', 'Upload your Excel. Your own column names stay yours.'],
@@ -281,7 +281,7 @@ export default function Home() {
         </section>
 
         {/* SEE IT ADAPT */}
-        <section id="adapts" className="pt-16 sm:pt-20">
+        <section id="adapts" className="pt-10 sm:pt-20">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-6">
             <div>
               <div className="lab">See it adapt</div>
@@ -291,8 +291,8 @@ export default function Home() {
               Three businesses, three different spreadsheets. The assistant reads each one in its own words, answers from it, and asks before it changes anything. Sample data shown.
             </p>
           </div>
-          {ADAPT_ROWS.map(r => (
-            <div key={r.name} className="mb-6">
+          {ADAPT_ROWS.map((r, ri) => (
+            <div key={r.name} className={`mb-6 ${ri > 0 ? 'hidden md:block' : ''}`}>
               <div className="flex items-center gap-2.5 mb-2.5">
                 <span className="pill p-ink" style={{ padding: '6px 16px', fontSize: 12.5 }}>{r.name}</span>
                 <span className="lab">{r.note}</span>
@@ -331,7 +331,7 @@ export default function Home() {
         </section>
 
         {/* BENTO */}
-        <section className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-4">
+        <section className="hidden md:grid grid-cols-3 gap-5 mt-4">
           <div className="bcard ind p-7">
             <div className="lab" style={{ color: '#C9C2FF' }}>You stay in control</div>
             <h3 className="serif text-[40px] leading-none my-3">Every change asks <i style={{ color: '#8BEA6B' }}>first.</i></h3>
@@ -363,7 +363,7 @@ export default function Home() {
         </section>
 
         {/* REAL SCREEN */}
-        <section className="pt-16">
+        <section className="hidden md:block pt-16">
           <div className="bcard p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-[.8fr_1.2fr] gap-8 items-center">
             <div>
               <div className="lab">The real app</div>
@@ -378,14 +378,14 @@ export default function Home() {
         </section>
 
         {/* FEATURES */}
-        <section id="features" className="pt-16 sm:pt-20">
+        <section id="features" className="pt-10 sm:pt-20">
           <div className="mb-8">
             <div className="lab">Everything inside</div>
             <h2 className="serif mt-3" style={{ fontSize: 'clamp(2.6rem, 6vw, 4.4rem)', lineHeight: 0.95 }}>One workspace, <i>run from a chat.</i></h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {FEATURES.map(f => (
-              <div key={f.title} className="bcard p-5 transition-transform hover:-translate-y-1" style={{ borderRadius: 22 }}>
+            {FEATURES.map((f, fi) => (
+              <div key={f.title} className={`bcard p-5 transition-transform hover:-translate-y-1 ${fi >= 8 ? 'hidden sm:block' : ''}`} style={{ borderRadius: 22 }}>
                 <div className="w-10 h-10 rounded-xl grid place-items-center mb-3" style={{ background: '#fff', border: '1px solid #E6DECD' }}>
                   <f.icon size={20} style={{ color: '#4A38F2' }} />
                 </div>
@@ -397,7 +397,7 @@ export default function Home() {
         </section>
 
         {/* TRUST */}
-        <section className="pt-16 sm:pt-20">
+        <section className="pt-10 sm:pt-20">
           <div className="bcard ink p-7 sm:p-10">
             <div className="lab" style={{ color: '#8C877A' }}>Trust</div>
             <h2 className="serif mt-3 mb-8" style={{ fontSize: 'clamp(2.4rem, 5vw, 3.8rem)', lineHeight: 0.95 }}>You stay in control <i style={{ color: '#8BEA6B' }}>of your data.</i></h2>
@@ -409,8 +409,8 @@ export default function Home() {
                 ['Your own data', 'Your records are not shared with third parties. You can export them when needed.'],
                 ['Safe payments', 'Payments are processed by Dodo Payments.'],
                 ['Real support', 'Write to hello@samyojak-erp.com or use the Support page.'],
-              ].map(([t, d]) => (
-                <div key={t} className="rounded-2xl p-5 flex gap-3" style={{ border: '1px solid #2E2D29' }}>
+              ].map(([t, d], ti) => (
+                <div key={t} className={`rounded-2xl p-5 gap-3 ${ti >= 3 ? 'hidden md:flex' : 'flex'}`} style={{ border: '1px solid #2E2D29' }}>
                   <ShieldCheck size={20} className="flex-shrink-0 mt-0.5" style={{ color: '#8BEA6B' }} />
                   <div><p className="font-semibold text-[14px] mb-1">{t}</p><p className="text-[13px] leading-relaxed" style={{ color: '#B9B4A6' }}>{d}</p></div>
                 </div>
@@ -420,7 +420,7 @@ export default function Home() {
         </section>
 
         {/* PRICING */}
-        <section id="pricing" className="pt-16 sm:pt-20">
+        <section id="pricing" className="pt-10 sm:pt-20">
           <div className="bcard p-5 sm:p-10">
             <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5">
               <div>
@@ -468,7 +468,7 @@ export default function Home() {
         </section>
 
         {/* COMPARISON */}
-        <section className="pt-8 sm:pt-12">
+        <section className="hidden md:block pt-8 sm:pt-12">
           <div className="text-center mb-8">
             <h2 className="serif" style={{ fontSize: 'clamp(2.4rem, 5vw, 3.8rem)', lineHeight: 0.95 }}>Why businesses choose <i>Samyojak</i></h2>
             <p className="text-[14px] mt-3" style={{ color: '#7A7466' }}>See how we compare to legacy ERP platforms</p>
@@ -506,7 +506,7 @@ export default function Home() {
         </section>
 
         {/* FAQ */}
-        <section className="pt-16 sm:pt-20 max-w-3xl mx-auto">
+        <section className="pt-10 sm:pt-20 max-w-3xl mx-auto">
           <h2 className="serif text-center mb-8" style={{ fontSize: 'clamp(2.4rem, 5vw, 3.8rem)', lineHeight: 0.95 }}>Frequently asked <i>questions</i></h2>
           <div className="space-y-3">
             {FAQS.map((faq, i) => (
@@ -522,7 +522,7 @@ export default function Home() {
         </section>
 
         {/* CTA */}
-        <section className="mt-16 sm:mt-20 rounded-[34px] p-8 sm:p-14 text-white grid grid-cols-1 md:grid-cols-[1.4fr_1fr] gap-8 items-end"
+        <section className="mt-10 sm:mt-20 rounded-[34px] p-8 sm:p-14 text-white grid grid-cols-1 md:grid-cols-[1.4fr_1fr] gap-8 items-end"
           style={{ background: 'linear-gradient(165deg,#5645F5,#3A28D8)' }}>
           <div>
             <div className="lab" style={{ color: '#C9C2FF' }}>Start today</div>
