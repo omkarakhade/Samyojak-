@@ -4,6 +4,8 @@ import { track as vaTrack } from '@vercel/analytics'
 export type FunnelEvent =
   | 'hero_cta_click'
   | 'how_it_works_click'
+  | 'nav_cta_click'
+  | 'footer_cta_click'
   | 'pricing_view'
   | 'signup_started'
   | 'signup_completed'
