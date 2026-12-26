@@ -1,0 +1,87 @@
+/* Animated product preview used on the homepage. Pure CSS timeline (16s loop), sample data only. */
+.hd { --T: 16s; position: relative; }
+.hd-win { background: #FCFAF4; color: #14120F; border-radius: 20px; padding: 14px; box-shadow: 0 30px 60px rgba(10, 0, 80, .35); position: relative; overflow: hidden; }
+.hd-tabs { display: flex; gap: 6px; margin-bottom: 12px; font-size: 12px; font-weight: 600; }
+.hd-tab { padding: 7px 14px; border-radius: 99px; border: 1px solid #E6DECD; color: #5b574c; background: #fff; }
+.hd-t1 { animation: hdT1 var(--T) infinite; }
+.hd-t2 { animation: hdT2 var(--T) infinite; }
+@keyframes hdT1 { 0%,60%{background:#14120F;color:#fff;border-color:#14120F} 64%,94%{background:#fff;color:#5b574c;border-color:#E6DECD} 98%,100%{background:#14120F;color:#fff;border-color:#14120F} }
+@keyframes hdT2 { 0%,60%{background:#fff;color:#5b574c;border-color:#E6DECD} 64%,94%{background:#14120F;color:#fff;border-color:#14120F} 98%,100%{background:#fff;color:#5b574c;border-color:#E6DECD} }
+.hd-stage { position: relative; height: 330px; }
+.hd-view { position: absolute; inset: 0; }
+.hd-vc { animation: hdVc var(--T) infinite; }
+.hd-vd { animation: hdVd var(--T) infinite; opacity: 0; }
+@keyframes hdVc { 0%,60%{opacity:1;transform:none} 64%,94%{opacity:0;transform:translateY(-8px)} 98%,100%{opacity:1;transform:none} }
+@keyframes hdVd { 0%,60%{opacity:0;transform:translateY(10px)} 64%,94%{opacity:1;transform:none} 98%,100%{opacity:0;transform:translateY(10px)} }
+.hd-kr { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+.hd-k { background: #fff; border: 1px solid #E6DECD; border-radius: 12px; padding: 8px 10px; font-size: 10.5px; color: #7A7466; position: relative; overflow: hidden; }
+.hd-k b { display: block; font-size: 16px; color: #14120F; margin-top: 2px; height: 21px; position: relative; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.hd-k b span { position: absolute; left: 0; top: 0; white-space: nowrap; }
+.hd-n1 { animation: hdN1 var(--T) infinite; }
+.hd-n2 { animation: hdN2 var(--T) infinite; opacity: 0; }
+@keyframes hdN1 { 0%,39%{opacity:1} 41%,100%{opacity:0} }
+@keyframes hdN2 { 0%,39%{opacity:0;transform:translateY(8px)} 41%,96%{opacity:1;transform:none;color:#4A38F2} 98%,100%{opacity:0} }
+.hd-flash { position: absolute; inset: 0; background: rgba(74,56,242,.16); opacity: 0; animation: hdFlash var(--T) infinite; }
+@keyframes hdFlash { 0%,39%{opacity:0} 41%{opacity:1} 48%,100%{opacity:0} }
+.hd-me { position: absolute; right: 0; top: 72px; background: #14120F; color: #fff; border-radius: 14px 14px 4px 14px; padding: 8px 13px; font-size: 12.5px; opacity: 0; animation: hdMe var(--T) infinite; }
+@keyframes hdMe { 0%,10%{opacity:0;transform:translateY(12px)} 14%,96%{opacity:1;transform:none} 98%,100%{opacity:0} }
+.hd-card { position: absolute; left: 0; right: 0; top: 112px; border: 1.5px solid #4A38F2; background: #fff; border-radius: 16px; padding: 12px 14px; font-size: 12px; box-shadow: 0 18px 40px rgba(74,56,242,.18); opacity: 0; animation: hdCard var(--T) infinite; }
+@keyframes hdCard { 0%,18%{opacity:0;transform:translateY(22px) scale(.97)} 23%,96%{opacity:1;transform:none} 98%,100%{opacity:0} }
+.hd-h { font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; margin-bottom: 7px; height: 12px; position: relative; }
+.hd-h span { position: absolute; left: 0; top: 0; white-space: nowrap; }
+.hd-h1 { color: #4A38F2; animation: hdH1 var(--T) infinite; }
+.hd-h2 { color: #117A5B; animation: hdH2 var(--T) infinite; opacity: 0; }
+@keyframes hdH1 { 0%,40%{opacity:1} 42%,100%{opacity:0} }
+@keyframes hdH2 { 0%,41%{opacity:0} 44%,96%{opacity:1} 98%,100%{opacity:0} }
+.hd-r { display: flex; justify-content: space-between; padding: 2px 0; font-variant-numeric: tabular-nums; }
+.hd-btns { display: flex; gap: 7px; margin-top: 10px; position: relative; height: 32px; }
+.hd-btns > span { padding: 8px 14px; border-radius: 99px; font-weight: 600; font-size: 11.5px; }
+.hd-confirm { background: #4A38F2; color: #fff; animation: hdConf var(--T) infinite; }
+@keyframes hdConf { 0%,38%{transform:none;background:#4A38F2} 39.5%{transform:scale(.93)} 41%{transform:none;background:#117A5B} 96%{background:#117A5B} 98%,100%{background:#4A38F2} }
+.hd-ghost { border: 1px solid #E6DECD; animation: hdHide var(--T) infinite; }
+@keyframes hdHide { 0%,41%{opacity:1} 43%,100%{opacity:0} }
+.hd-undo { position: absolute; right: 0; top: 0; background: #E3F3EC; color: #117A5B; opacity: 0; animation: hdUndo var(--T) infinite; }
+@keyframes hdUndo { 0%,43%{opacity:0;transform:translateX(10px)} 46%,96%{opacity:1;transform:none} 98%,100%{opacity:0} }
+.hd-chip { position: absolute; right: 0; bottom: 4px; max-width: 250px; background: #14120F; color: #F3EEE2; border-radius: 14px; padding: 9px 13px; font-size: 11.5px; box-shadow: 0 18px 36px rgba(14,13,20,.3); opacity: 0; animation: hdChip var(--T) infinite; }
+.hd-chip b { color: #8BEA6B; }
+@keyframes hdChip { 0%,50%{opacity:0;transform:translateY(14px)} 54%,60%{opacity:1;transform:none} 63%,100%{opacity:0} }
+.hd-type { position: absolute; left: 0; right: 0; bottom: 0; height: 40px; border: 1px solid #E6DECD; background: #fff; border-radius: 14px; padding: 11px 14px; font-size: 12.5px; color: #9a97a3; overflow: hidden; white-space: nowrap; }
+.hd-type .t { display: inline-block; overflow: hidden; vertical-align: bottom; width: 0; color: #14120F; animation: hdType var(--T) steps(31) infinite; }
+.hd-type .ph { position: absolute; left: 14px; top: 11px; animation: hdPh var(--T) infinite; }
+@keyframes hdType { 0%,2%{width:0} 9%{width:31ch} 10%,100%{width:0} }
+@keyframes hdPh { 0%{opacity:1} 2%,10%{opacity:0} 11%,100%{opacity:1} }
+.hd-dt { font-family: var(--serif); font-size: 26px; letter-spacing: -.03em; margin: 2px 0 10px; }
+.hd-bars { display: flex; align-items: flex-end; gap: 10px; height: 170px; background: #fff; border: 1px solid #E6DECD; border-radius: 16px; padding: 14px 14px 10px; }
+.hd-bars i { flex: 1; border-radius: 7px 7px 0 0; background: #D9D3FF; transform-origin: bottom; display: block; animation: hdGrow var(--T) infinite; transform: scaleY(0); }
+.hd-bars i.a { background: #4A38F2; box-shadow: 0 0 24px rgba(74,56,242,.4); }
+@keyframes hdGrow { 0%,63%{transform:scaleY(0)} 73%,94%{transform:scaleY(1)} 98%,100%{transform:scaleY(0)} }
+.hd-leg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+.hd-leg div { background: #fff; border: 1px solid #E6DECD; border-radius: 12px; padding: 8px 10px; font-size: 10.5px; color: #7A7466; }
+.hd-leg b { display: block; font-size: 15px; color: #14120F; margin-top: 2px; }
+.hd-cur { position: absolute; left: 0; top: 0; width: 22px; height: 22px; z-index: 20; pointer-events: none; opacity: 0; animation: hdCur var(--T) infinite; filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
+@keyframes hdCur {
+  0% { transform: translate(300px, 260px); opacity: 0 }
+  20% { transform: translate(300px, 260px); opacity: 0 }
+  24% { transform: translate(260px, 230px); opacity: 1 }
+  38% { transform: translate(var(--cx1, 60px), var(--cy1, 250px)) }
+  41% { transform: translate(var(--cx1, 60px), var(--cy1, 250px)) }
+  52% { transform: translate(200px, 160px) }
+  58% { transform: translate(var(--cx2, 120px), var(--cy2, 20px)) }
+  62% { transform: translate(var(--cx2, 120px), var(--cy2, 20px)) }
+  70% { transform: translate(240px, 160px); opacity: 1 }
+  78% { opacity: 0 }
+  100% { transform: translate(300px, 260px); opacity: 0 }
+}
+.hd-sheet { background: #fff; color: #14120F; border-radius: 14px; box-shadow: 0 24px 50px rgba(0,0,0,.3); overflow: hidden; font-size: 11px; transform: rotate(-2deg); }
+.hd-sheet .sh { background: #1F7A45; color: #fff; padding: 6px 10px; font-size: 10.5px; font-weight: 600; display: flex; justify-content: space-between; }
+.hd-sheet .sr { display: grid; grid-template-columns: 1.2fr 1fr 1fr; padding: 5px 10px; border-bottom: 1px solid #eee; }
+.hd-sheet .sr.c { background: #F1F8F3; font-weight: 600; color: #1F7A45; }
+.hd-map { background: #14120F; color: #fff; border-radius: 14px; padding: 11px 13px; font-size: 11.5px; line-height: 1.55; box-shadow: 0 20px 40px rgba(0,0,0,.35); }
+.hd-map em { color: #8BEA6B; font-style: normal; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) {
+  .hd * { animation: none !important; }
+  .hd-vd, .hd-cur, .hd-n2, .hd-h2, .hd-undo, .hd-chip { opacity: 0 !important; }
+  .hd-me, .hd-card { opacity: 1 !important; }
+  .hd-vc { opacity: 1 !important; }
+  .hd-card { top: 112px; }
+}

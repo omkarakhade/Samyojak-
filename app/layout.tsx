@@ -1,9 +1,13 @@
 import type { Metadata } from 'next'
 import './globals.css'
+import { Inter, Instrument_Serif } from 'next/font/google'
 import CookieBanner from '@/components/CookieBanner'
 import SessionManager from '@/components/SessionManager'
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
+
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
+const serif = Instrument_Serif({ subsets: ['latin'], weight: '400', style: ['normal', 'italic'], variable: '--font-serif', display: 'swap' })
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.samyojak-erp.com'),
@@ -142,18 +146,18 @@ const structuredData = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${inter.variable} ${serif.variable}`}>
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       </head>
-      <body>
+      <body style={{ fontFamily: 'var(--font-inter), Inter, system-ui, sans-serif' }}>
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-6 focus:py-3 focus:rounded-xl focus:font-bold focus:text-white"
-          style={{ background: '#8B5CF6' }}
+          style={{ background: '#4A38F2' }}
         >
           Skip to main content
         </a>

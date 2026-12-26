@@ -8,7 +8,7 @@ import { trackEvent } from '@/lib/track'
 import { detectRegion, planPrices, type Region } from '@/lib/products'
 import {
   ArrowRight, Check, Brain, Users, FileText, Package, UserCheck,
-  FolderOpen, BarChart3, Globe, Zap, ChevronDown, ChevronUp,
+  FolderOpen, BarChart3, Globe, ChevronDown, ChevronUp,
   Building2, Stethoscope, ShoppingBag, Factory,
   GraduationCap, Truck, Code, UtensilsCrossed, Menu, X,
   Scissors, HomeIcon, Briefcase, Car, Dumbbell, Camera,
@@ -130,17 +130,34 @@ const PLAN_DEFINITIONS: PlanDefinition[] = [
   },
 ]
 
+const ADAPT_ROWS = [
+  {
+    name: 'Shop', note: 'Uses your own column names',
+    cols: ['Item', 'Qty Left', 'Rate'], rows: [['Notebook', '40', '₹60'], ['Rice 1kg', '12', '₹90'], ['Tea 250g', '8', '₹95']],
+    ask: 'What is running low?', answer: ['Rice 1kg · 12 left', 'Tea 250g · 8 left'], follow: 'Draft a purchase order? You approve first.',
+    menu: ['Counter', 'Inventory', 'Invoices'],
+  },
+  {
+    name: 'Clinic', note: 'Same assistant, different words',
+    cols: ['Patient', 'Visit On', 'Fee Due'], rows: [['A. Kulkarni', '12 Dec', '₹800'], ['S. Mehta', '14 Dec', '₹0'], ['R. Iyer', '15 Dec', '₹1,200']],
+    ask: 'Who still owes a fee?', answer: ['A. Kulkarni · ₹800', 'R. Iyer · ₹1,200', 'Total: ₹2,000'], follow: 'Send reminders? You approve first.',
+    menu: ['Customers', 'Invoices', 'Reports'],
+  },
+  {
+    name: 'Agency', note: 'Same assistant, different words',
+    cols: ['Client', 'Project', 'Amt Pending'], rows: [['Nova Foods', 'Website', '₹40,000'], ['Kite Labs', 'App UI', '₹0'], ['Orbit Co', 'Brand kit', '₹15,000']],
+    ask: 'What is pending this month?', answer: ['Nova Foods · ₹40,000', 'Orbit Co · ₹15,000', 'Total: ₹55,000'], follow: 'Raise invoices? You approve first.',
+    menu: ['Projects', 'Invoices', 'Customers'],
+  },
+]
+
 export default function Home() {
   const [billing, setBilling] = useState<BillingCycle>('weekly')
   const [region, setRegion] = useState<Region>('global')
   const [openFaq, setOpenFaq] = useState<number | null>(null)
-  const [mounted, setMounted] = useState(false)
   const [mobileMenu, setMobileMenu] = useState(false)
 
-  useEffect(() => {
-    setRegion(detectRegion())
-    setMounted(true)
-  }, [])
+  useEffect(() => { setRegion(detectRegion()) }, [])
 
   const pp = planPrices(region, billing)
   const currentPrices = { starter: pp['CRM Starter'], basic: pp['ERP Basic'], business: pp['Business'], complete: pp['Complete'] }
@@ -150,542 +167,322 @@ export default function Home() {
   const navLinks = [
     { href: '/features', label: 'Features' },
     { href: '/industries', label: 'Industries' },
-    { href: '/pricing', label: 'Pricing' },
+    { href: '#pricing', label: 'Pricing' },
     { href: '/about', label: 'About' },
     { href: '/contact', label: 'Contact' },
   ]
 
   return (
-    <div style={{ background: '#FFFDF5', fontFamily: 'Plus Jakarta Sans' }}>
+    <div className="mesh" style={{ fontFamily: 'var(--font-inter), Inter, sans-serif' }}>
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 pt-5">
 
-      {/* NAV */}
-      <nav className="sticky top-0 z-50 px-6 py-4"
-        style={{ background: 'rgba(255,253,245,0.97)', backdropFilter: 'blur(12px)', borderBottom: '2px solid #E2E8F0' }}>
-        <div className="max-w-6xl mx-auto flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2">
-            <div className="w-10 h-10 rounded-xl flex items-center justify-center text-white font-black text-lg"
-              style={{ background: '#8B5CF6', border: '2px solid #1E293B', boxShadow: '3px 3px 0px #1E293B' }}>
-              S
+        {/* NAV */}
+        <nav className="sticky top-3 z-50 mb-10 sm:mb-12 rounded-[22px] px-4 sm:px-6 py-3"
+          style={{ background: 'rgba(252,250,244,0.86)', backdropFilter: 'blur(16px)', border: '1px solid #E6DECD', boxShadow: '0 12px 40px rgba(60,40,140,.08)' }}>
+          <div className="flex items-center justify-between">
+            <Link href="/" className="flex items-center gap-2.5">
+              <span className="w-[30px] h-[30px] rounded-[9px] grid place-items-center serif italic text-[19px]" style={{ background: '#14120F', color: '#F4EFE4' }}>S</span>
+              <span className="serif text-[24px]" style={{ color: '#14120F' }}>Samyojak</span>
+            </Link>
+            <div className="hidden md:flex items-center gap-8 text-[13.5px]" style={{ color: '#3b382f' }}>
+              {navLinks.map(l => <Link key={l.label} href={l.href} className="hover:opacity-60 transition-opacity">{l.label}</Link>)}
             </div>
-            <span className="font-black text-xl" style={{ fontFamily: 'Outfit', color: '#1E293B' }}>Samyojak</span>
-          </Link>
-
-          <div className="hidden md:flex items-center gap-6">
-            {navLinks.map(l => (
-              <Link key={l.href} href={l.href}
-                className="text-sm font-medium hover:text-violet-600 transition-colors"
-                style={{ color: '#64748B' }}>
-                {l.label}
-              </Link>
-            ))}
-          </div>
-
-          <div className="flex items-center gap-3">
-            <Link href="/login" className="outline-btn px-4 py-2 text-sm hidden md:block">Sign In</Link>
-            <Link href="/signup" className="candy-btn px-4 py-2 text-sm hidden md:block">Start Trial</Link>
-            <button
-              onClick={() => setMobileMenu(!mobileMenu)}
-              className="md:hidden p-2 rounded-xl hover:bg-gray-100 transition-colors"
-              style={{ border: '2px solid #E2E8F0' }}>
-              {mobileMenu ? <X size={20} style={{ color: '#1E293B' }} /> : <Menu size={20} style={{ color: '#1E293B' }} />}
-            </button>
-          </div>
-        </div>
-
-        {mobileMenu && (
-          <div className="md:hidden mt-3 pb-4 border-t border-gray-100">
-            <div className="flex flex-col gap-1 pt-4 px-2">
-              {navLinks.map(l => (
-                <Link key={l.href} href={l.href}
-                  onClick={() => setMobileMenu(false)}
-                  className="px-4 py-3 rounded-xl text-sm font-medium hover:bg-violet-50 transition-colors"
-                  style={{ color: '#1E293B' }}>
-                  {l.label}
-                </Link>
-              ))}
-              <div className="flex gap-2 mt-3 pt-3 border-t border-gray-100">
-                <Link href="/login" onClick={() => setMobileMenu(false)}
-                  className="flex-1 text-center py-3 rounded-xl text-sm font-bold border-2"
-                  style={{ border: '2px solid #1E293B', color: '#1E293B' }}>
-                  Sign In
-                </Link>
-                <Link href="/signup" onClick={() => setMobileMenu(false)}
-                  className="candy-btn flex-1 text-center py-3 text-sm">
-                  Start Trial
-                </Link>
-              </div>
+            <div className="flex items-center gap-2">
+              <Link href="/login" className="pill p-out hidden md:inline-flex">Sign in</Link>
+              <Link href="/signup" className="pill p-ink hidden sm:inline-flex" onClick={() => trackEvent('nav_cta_click')}>Start free trial <ArrowRight size={15} /></Link>
+              <button onClick={() => setMobileMenu(!mobileMenu)} aria-label="Menu" className="md:hidden p-2 rounded-xl" style={{ border: '1px solid #E6DECD', background: '#FCFAF4' }}>
+                {mobileMenu ? <X size={20} /> : <Menu size={20} />}
+              </button>
             </div>
           </div>
-        )}
-      </nav>
-
-      {/* HERO */}
-      <section className="relative px-6 py-20 md:py-24 overflow-hidden"
-        style={{ background: '#FFFDF5' }}>
-
-        <div className="absolute inset-0 pointer-events-none" style={{
-          backgroundImage: 'radial-gradient(circle, #8B5CF620 1px, transparent 1px)',
-          backgroundSize: '32px 32px',
-        }} />
-        <div className="absolute top-10 right-10 w-72 h-72 rounded-full pointer-events-none"
-          style={{ background: 'radial-gradient(circle, #EDE9FE 0%, transparent 70%)', filter: 'blur(60px)' }} />
-        <div className="absolute bottom-10 left-10 w-64 h-64 rounded-full pointer-events-none"
-          style={{ background: 'radial-gradient(circle, #FCE7F3 0%, transparent 70%)', filter: 'blur(60px)' }} />
-
-        <div className="max-w-6xl mx-auto relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-
-            <div className="text-center lg:text-left">
-              <div
-                className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full mb-6 text-sm font-semibold transition-all duration-700 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
-                style={{ background: 'white', border: '2px solid #8B5CF6', color: '#8B5CF6', boxShadow: '3px 3px 0px #8B5CF6', transitionDelay: '100ms' }}>
-                <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
-                AI assistant · Any spreadsheet · Any country
-              </div>
-
-              <h1
-                className={`font-black leading-tight mb-6 transition-all duration-700 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
-                style={{ fontFamily: 'Outfit', fontSize: 'clamp(2.4rem, 5.5vw, 4rem)', color: '#1E293B', transitionDelay: '200ms' }}>
-                Your entire business.
-                <br />
-                <span style={{
-                  background: 'linear-gradient(135deg, #8B5CF6 0%, #F472B6 50%, #FBBF24 100%)',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                  backgroundClip: 'text',
-                }}>
-                  One workspace that adjusts to you.
-                </span>
-              </h1>
-
-              <p
-                className={`text-lg md:text-xl mb-8 max-w-xl mx-auto lg:mx-0 transition-all duration-700 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
-                style={{ color: '#64748B', lineHeight: 1.6, transitionDelay: '300ms' }}>
-                Run your office, shop counter or workshop from one place: customers, sales, invoices, stock, HR and projects.
-                Bring your own spreadsheet, ask the assistant in plain words, and approve every change before it happens.
-              </p>
-
-              <div
-                className={`flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-10 transition-all duration-700 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
-                style={{ transitionDelay: '400ms' }}>
-                <Link href="/signup" onClick={() => trackEvent('hero_cta_click')}
-                  className="inline-flex items-center justify-center gap-3 px-9 py-5 rounded-full font-black text-lg transition-all hover:scale-105"
-                  style={{
-                    background: 'linear-gradient(135deg, #8B5CF6, #7C3AED)',
-                    color: 'white',
-                    boxShadow: '0 8px 32px rgba(139,92,246,0.35), 4px 4px 0px #1E293B',
-                    fontFamily: 'Outfit',
-                  }}>
-                  Start Free Trial <ArrowRight size={22} />
-                </Link>
-                <a href="#how-it-works" onClick={() => trackEvent('how_it_works_click')}
-                  className="inline-flex items-center justify-center gap-2 px-8 py-5 rounded-full font-black text-lg transition-all hover:bg-white"
-                  style={{ border: '2px solid #1E293B', color: '#1E293B', fontFamily: 'Outfit' }}>
-                  See How It Works
-                </a>
-              </div>
-
-              <p className="text-sm mb-6 text-center lg:text-left" style={{ color: '#64748B' }}>
-                No setup project. Upload your spreadsheet, check the preview and get started.
-              </p>
-
-              <div
-                className={`flex flex-wrap gap-3 justify-center lg:justify-start transition-all duration-700 ${mounted ? 'opacity-100' : 'opacity-0'}`}
-                style={{ transitionDelay: '500ms' }}>
-                {[
-                  { label: `Weekly plans from ${planPrices(region, 'weekly')['CRM Starter']}`, color: '#8B5CF6', bg: '#EDE9FE' },
-                  { label: '14-day free trial on every plan', color: '#34D399', bg: '#D1FAE5' },
-                  { label: 'Cancel anytime', color: '#F472B6', bg: '#FCE7F3' },
-                ].map(t => (
-                  <span key={t.label}
-                    className="px-4 py-1.5 rounded-full text-xs font-semibold"
-                    style={{ background: t.bg, color: t.color, border: `1.5px solid ${t.color}30` }}>
-                    ✦ {t.label}
-                  </span>
-                ))}
+          {mobileMenu && (
+            <div className="md:hidden mt-3 pt-3 flex flex-col gap-1" style={{ borderTop: '1px solid #E6DECD' }}>
+              {navLinks.map(l => <Link key={l.label} href={l.href} onClick={() => setMobileMenu(false)} className="px-3 py-3 rounded-xl text-sm font-medium">{l.label}</Link>)}
+              <div className="flex gap-2 mt-2">
+                <Link href="/login" onClick={() => setMobileMenu(false)} className="pill p-out flex-1">Sign in</Link>
+                <Link href="/signup" onClick={() => setMobileMenu(false)} className="pill p-ink flex-1">Start free trial</Link>
               </div>
             </div>
-
-            <div
-              className={`relative transition-all duration-1000 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
-              style={{ transitionDelay: '600ms' }}>
-
-              <HeroDemo />
-
-              <div className="absolute -bottom-4 left-8 right-8 h-8 rounded-full pointer-events-none"
-                style={{ background: 'rgba(139,92,246,0.1)', filter: 'blur(16px)' }} />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* MARQUEE */}
-      <div className="overflow-hidden py-4" style={{ background: '#1E293B' }}>
-        <div className="flex gap-8 marquee-track whitespace-nowrap">
-          {[...Array(3)].map((_, i) =>
-            ['Adjusts to you', 'Shop billing counter', 'Split payments: cash, UPI, card', 'Approve every change', 'Undo anything', 'Import Excel, CSV or PDF', 'CRM and lead scoring', 'Invoicing and tax', 'Books and balance sheet', 'Stock and warehouses', 'Manufacturing', 'Payroll and attendance', 'Inventory + QR'].map(f => (
-              <span key={`${i}-${f}`} className="text-white/70 text-sm font-medium px-4">⚡ {f}</span>
-            ))
           )}
-        </div>
-      </div>
+        </nav>
 
-      {/* PROBLEM */}
-      <section className="px-6 py-20" style={{ background: '#FFFDF5' }}>
-        <div className="max-w-5xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-black text-center mb-4" style={{ fontFamily: 'Outfit', color: '#1E293B' }}>
-            Your business shouldn&apos;t be scattered across different tools.
-          </h2>
-          <p className="text-center mb-10 max-w-2xl mx-auto" style={{ color: '#64748B' }}>
-            Most small businesses run on a mix of sheets, apps and memory. Samyojak puts it in one place.
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
-            {[
-              'Customer details live in spreadsheets',
-              'Invoices are made somewhere else',
-              'Stock is counted by hand',
-              'Projects sit in another app',
-              'Reports are put together manually',
-              'Hours go into repeat admin work',
-            ].map(p => (
-              <div key={p} className="flex items-start gap-3 p-4 rounded-2xl bg-white"
-                style={{ border: '2px solid #E2E8F0' }}>
-                <span className="text-red-400 font-black flex-shrink-0">✗</span>
-                <span className="text-sm font-medium" style={{ color: '#475569' }}>{p}</span>
-              </div>
-            ))}
-          </div>
-          <div className="p-6 rounded-2xl text-center"
-            style={{ background: '#EDE9FE', border: '2px solid #8B5CF6', boxShadow: '6px 6px 0px #8B5CF6' }}>
-            <p className="font-black text-lg" style={{ fontFamily: 'Outfit', color: '#1E293B' }}>
-              Samyojak keeps customers, sales, invoices, stock, people and projects together, so one change shows up everywhere.
+        {/* HERO */}
+        <section className="grid grid-cols-1 lg:grid-cols-[1.02fr_.98fr] gap-6 mb-6">
+          <div>
+            <span className="inline-flex items-center gap-2.5 rounded-full px-3.5 py-2 text-[12px] font-medium" style={{ background: 'rgba(255,255,255,.75)', border: '1px solid #E6DECD' }}>
+              <b className="rounded-full px-2 py-0.5 text-[11px] font-semibold" style={{ background: '#14120F', color: '#fff' }}>ERP</b>
+              invoices · stock · customers · books · team, in one chat
+            </span>
+            <h1 className="serif mt-5 mb-6" style={{ fontSize: 'clamp(3.6rem, 9.4vw, 7.6rem)', lineHeight: 0.9 }}>
+              The ERP you just <i>talk</i> to.
+            </h1>
+            <p className="text-[17px] sm:text-[18px] leading-[1.55] max-w-[560px]" style={{ color: '#413e35' }}>
+              Looking for an ERP? Get one that <b style={{ color: '#14120F' }}>listens</b>, learns how your business works and <b style={{ color: '#14120F' }}>adapts to you</b>, instead of making you adapt to it. Bring your own spreadsheet. Say what you need. Approve every change.
             </p>
-          </div>
-        </div>
-      </section>
-
-      {/* HOW IT WORKS */}
-      <section id="how-it-works" className="px-6 py-20" style={{ background: '#F8FAFC' }}>
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-black text-center mb-10" style={{ fontFamily: 'Outfit', color: '#1E293B' }}>
-            How Samyojak works
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
-            {[
-              { n: '1', t: 'Bring your data', d: 'Upload an Excel, CSV or PDF file. Your own column names stay as they are, and you see a preview first.' },
-              { n: '2', t: 'Work from one place', d: 'Customers, invoices, stock, HR and projects share one workspace on the plan you choose.' },
-              { n: '3', t: 'Ask and approve', d: 'Ask in plain words. For anything that adds or changes records, you see a preview and approve it.' },
-            ].map(s => (
-              <div key={s.n} className="p-6 rounded-2xl bg-white"
-                style={{ border: '2px solid #1E293B', boxShadow: '5px 5px 0px #E2E8F0' }}>
-                <div className="w-10 h-10 rounded-full flex items-center justify-center font-black text-white mb-4"
-                  style={{ background: '#8B5CF6', border: '2px solid #1E293B' }}>{s.n}</div>
-                <h3 className="font-black text-lg mb-2" style={{ fontFamily: 'Outfit', color: '#1E293B' }}>{s.t}</h3>
-                <p className="text-sm" style={{ color: '#64748B' }}>{s.d}</p>
-              </div>
-            ))}
-          </div>
-
-          <h3 className="text-2xl font-black text-center mb-2" style={{ fontFamily: 'Outfit', color: '#1E293B' }}>
-            What a conversation looks like
-          </h3>
-          <p className="text-center text-sm mb-8" style={{ color: '#94A3B8' }}>
-            Example conversations with sample figures. Your own answers come from your own records.
-          </p>
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {[
-              {
-                tag: 'Ask your business',
-                you: 'Show me all unpaid invoices.',
-                reply: ['Rao Traders: ₹24,000, due 12 Dec', 'Meera Stores: ₹8,500, 5 days overdue', 'Total unpaid: ₹32,500'],
-                note: 'Read-only: nothing is changed.',
-              },
-              {
-                tag: 'Record a sale',
-                you: 'Raj bought a laptop for ₹12,000.',
-                reply: ['Proposed: invoice for Raj, ₹12,000', 'Stock: laptop −1', 'Waiting for your approval'],
-                note: 'Nothing is saved until you approve. You can undo it later.',
-              },
-              {
-                tag: 'Understand the numbers',
-                you: 'How much did we earn this month?',
-                reply: ['Invoices raised: ₹3,42,000', 'Received: ₹2,86,000', 'Still to collect: ₹56,000'],
-                note: 'Calculated from your records, not guessed.',
-              },
-            ].map(c => (
-              <div key={c.tag} className="p-5 rounded-2xl bg-white" style={{ border: '2px solid #E2E8F0' }}>
-                <p className="text-xs font-black uppercase tracking-wide mb-3" style={{ color: '#8B5CF6' }}>{c.tag}</p>
-                <div className="ml-auto max-w-[85%] px-4 py-2 rounded-2xl text-sm font-medium mb-3"
-                  style={{ background: '#8B5CF6', color: 'white' }}>{c.you}</div>
-                <div className="px-4 py-3 rounded-2xl text-sm space-y-1" style={{ background: '#F1F5F9', color: '#1E293B' }}>
-                  {c.reply.map(r => <p key={r}>{r}</p>)}
-                </div>
-                <p className="text-xs mt-3" style={{ color: '#64748B' }}>{c.note}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* REAL SCREEN */}
-      <section className="px-6 py-16" style={{ background: '#FFFDF5' }}>
-        <div className="max-w-3xl mx-auto text-center">
-          <h2 className="text-3xl md:text-4xl font-black mb-3" style={{ fontFamily: 'Outfit', color: '#1E293B' }}>
-            This is the real app, not a mock-up.
-          </h2>
-          <p className="text-base mb-6" style={{ color: '#64748B' }}>
-            Revenue, invoices, leads and team in one Reports screen. Figures shown are sample data from a test account.
-          </p>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/demo/reports-sample.jpg" width={806} height={524} loading="lazy"
-            alt="Samyojak Reports and Analytics screen showing total leads, revenue collected, invoice summary and team figures"
-            className="w-full h-auto rounded-2xl" style={{ border: '2px solid #1E293B', boxShadow: '6px 6px 0px #8B5CF6' }} />
-        </div>
-      </section>
-
-      {/* DATA IMPORT */}
-      <section className="px-6 py-20" style={{ background: '#FFFDF5' }}>
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl md:text-4xl font-black mb-4" style={{ fontFamily: 'Outfit', color: '#1E293B' }}>
-            Already have business data? Bring it with you.
-          </h2>
-          <p className="mb-8" style={{ color: '#64748B' }}>
-            Upload the file you already use. You check a preview before anything is saved.
-          </p>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {['Excel, CSV or PDF files', 'Your column names stay yours', 'Preview before saving', 'Export your data when needed'].map(t => (
-              <div key={t} className="p-4 rounded-2xl bg-white text-sm font-bold"
-                style={{ border: '2px solid #E2E8F0', color: '#1E293B' }}>{t}</div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ADAPTIVE ERP VISION */}
-      <section className="px-6 py-24" style={{ background: '#0F172A' }}>
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6 text-sm font-semibold"
-              style={{ background: 'rgba(139,92,246,0.2)', border: '1.5px solid rgba(139,92,246,0.5)', color: '#C4B5FD' }}>
-              <Zap size={14} /> Universal Adaptive ERP
+            <div className="flex flex-wrap gap-3 mt-7">
+              <Link href="/signup" onClick={() => trackEvent('hero_cta_click')} className="pill p-ind" style={{ padding: '15px 24px', fontSize: 14.5 }}>
+                Start free trial <ArrowRight size={17} />
+              </Link>
+              <a href="#adapts" onClick={() => trackEvent('how_it_works_click')} className="pill p-out" style={{ padding: '15px 24px', fontSize: 14.5 }}>See it adapt</a>
             </div>
-            <h2 className="text-4xl md:text-5xl font-black mb-6 text-white" style={{ fontFamily: 'Outfit' }}>
-              One ERP for{' '}
-              <span style={{ color: '#8B5CF6' }}>14+ types of businesses</span>
-            </h2>
-            <p className="text-lg max-w-2xl mx-auto" style={{ color: '#94A3B8' }}>
-              Traditional ERP forces you to adapt to their structure. Samyojak flips this entirely — your data adapts, not you.
+            <p className="text-[12.5px] mt-3" style={{ color: '#7A7466' }}>
+              14-day free trial on every plan · No per-user fees · Cancel anytime · Weekly plans from {planPrices(region, 'weekly')['CRM Starter']}
             </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
-            <div className="p-8 rounded-2xl" style={{ background: '#1E293B', border: '2px solid #334155' }}>
-              <div className="text-3xl mb-4">😩</div>
-              <h3 className="text-xl font-black text-white mb-4" style={{ fontFamily: 'Outfit' }}>Legacy ERP Software</h3>
-              <ul className="space-y-3">
-                {['Forces you to rename all your columns', 'Weeks or months of setup and configuration', 'Expensive consultants to migrate data', 'Your team has to unlearn everything', 'Rigid structure that does not fit your workflow'].map(p => (
-                  <li key={p} className="flex items-start gap-3 text-sm" style={{ color: '#94A3B8' }}>
-                    <span className="text-red-400 flex-shrink-0 mt-0.5">✗</span>{p}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="p-8 rounded-2xl"
-              style={{ background: 'rgba(139,92,246,0.15)', border: '2px solid #8B5CF6', boxShadow: '8px 8px 0px rgba(139,92,246,0.3)' }}>
-              <div className="text-3xl mb-4">🚀</div>
-              <h3 className="text-xl font-black text-white mb-4" style={{ fontFamily: 'Outfit' }}>Samyojak Adaptive ERP</h3>
-              <ul className="space-y-3">
-                {['Import any CSV — columns stay exactly as yours', 'Set up from a spreadsheet, not a long project', 'The assistant works with your own column names', 'Bring your data in with one upload', 'Ask in plain words, like a chat'].map(p => (
-                  <li key={p} className="flex items-start gap-3 text-sm" style={{ color: '#C4B5FD' }}>
-                    <span className="text-green-400 flex-shrink-0 mt-0.5">✓</span>{p}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          <h3 className="text-2xl font-black text-white text-center mb-8" style={{ fontFamily: 'Outfit' }}>
-            Works for every type of business
-          </h3>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
-            {BUSINESS_TYPES.map(biz => (
-              <div key={biz.name} className="p-5 rounded-2xl text-center hover:scale-105 transition-transform"
-                style={{ background: '#1E293B', border: `2px solid ${biz.color}40` }}>
-                <div className="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-3"
-                  style={{ background: biz.color + '20', border: `1.5px solid ${biz.color}` }}>
-                  <biz.icon size={22} style={{ color: biz.color }} />
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-8">
+              {[
+                ['1', 'Talk to it', '“Invoice Sharma 2 laptops at 50k.” Plain words.'],
+                ['2', 'It adapts to you', 'Upload your Excel. Your own column names stay yours.'],
+                ['3', 'You approve', 'Preview first. Nothing saves until you say so. Undo anytime.'],
+              ].map(([n, t, d]) => (
+                <div key={n} className="rounded-[18px] p-4" style={{ background: 'rgba(255,255,255,.7)', border: '1px solid #E6DECD' }}>
+                  <div className="serif text-[30px] leading-none" style={{ color: '#4A38F2' }}>{n}</div>
+                  <div className="text-[13px] font-semibold mt-1">{t}</div>
+                  <div className="text-[12px] leading-snug mt-1" style={{ color: '#7A7466' }}>{d}</div>
                 </div>
-                <p className="font-black text-white text-sm mb-1" style={{ fontFamily: 'Outfit' }}>{biz.name}</p>
-                <p className="text-xs" style={{ color: '#64748B' }}>{biz.desc}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="p-8 rounded-2xl text-center"
-            style={{ background: 'rgba(139,92,246,0.1)', border: '2px solid rgba(139,92,246,0.3)' }}>
-            <Brain size={40} className="mx-auto mb-4" style={{ color: '#8B5CF6' }} />
-            <h3 className="text-2xl font-black text-white mb-4" style={{ fontFamily: 'Outfit' }}>Our Vision</h3>
-            <p className="text-lg max-w-3xl mx-auto leading-relaxed" style={{ color: '#C4B5FD' }}>
-              We are building a business system you talk to. It reads the data you already have, answers in plain words, does the repetitive admin, and always asks before it changes anything. Setup should take minutes, not months.
-            </p>
-            <p className="mt-4 text-sm font-bold" style={{ color: '#8B5CF6' }}>
-              The ERP that adapts to you. Not the other way around.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* FEATURES */}
-      <section id="features" className="px-6 py-24">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-black mb-4" style={{ fontFamily: 'Outfit', color: '#1E293B' }}>
-              Everything your business needs
-            </h2>
-            <p className="text-lg" style={{ color: '#64748B' }}>Everything in one workspace, run from a chat</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {FEATURES.map(f => (
-              <div key={f.title}
-                className="p-6 rounded-2xl hover:shadow-lg transition-all hover:-translate-y-1"
-                style={{ background: 'white', border: '2px solid #E2E8F0', boxShadow: '4px 4px 0px #E2E8F0' }}>
-                <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-4"
-                  style={{ background: f.bg, border: `2px solid ${f.color}` }}>
-                  <f.icon size={24} style={{ color: f.color }} />
-                </div>
-                <h3 className="font-black text-base mb-2" style={{ fontFamily: 'Outfit', color: '#1E293B' }}>{f.title}</h3>
-                <p className="text-sm" style={{ color: '#64748B' }}>{f.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* PRICING */}
-      <section id="pricing" className="px-6 py-24" style={{ background: '#F8FAFC' }}>
-        <PlanGuide />
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-10">
-            <h2 className="text-4xl font-black mb-4" style={{ fontFamily: 'Outfit', color: '#1E293B' }}>Simple pricing. Big value.</h2>
-            <p className="text-lg mb-6" style={{ color: '#64748B' }}>No annual lock-in. No per-user fees. Cancel anytime.</p>
-
-            <div className="inline-flex p-1 rounded-full" style={{ background: '#E2E8F0' }}>
-              {(['weekly', 'monthly', 'yearly'] as BillingCycle[]).map(b => (
-                <button
-                  key={b}
-                  type="button"
-                  onClick={() => setBilling(b)}
-                  className="px-5 py-2 rounded-full text-sm font-bold capitalize transition-all cursor-pointer"
-                  style={{
-                    background: billing === b ? '#1E293B' : 'transparent',
-                    color: billing === b ? 'white' : '#64748B',
-                  }}
-                >
-                  {b}{b === 'yearly' && <span style={{ color: '#FBBF24' }}> -20%</span>}
-                </button>
               ))}
             </div>
-
-            <div className="mt-3">
-              <span className="text-xs font-semibold px-3 py-1 rounded-full"
-                style={{ background: '#EDE9FE', color: '#8B5CF6' }}>
-                {REGION_NOTES[region]} — detected automatically 🌍
-              </span>
-            </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {PLAN_DEFINITIONS.map(plan => (
-              <div key={plan.key} className="relative p-6 rounded-2xl"
-                style={{
-                  background: plan.popular ? '#8B5CF6' : 'white',
-                  border: '2px solid #1E293B',
-                  boxShadow: plan.popular ? '8px 8px 0px #FBBF24' : '6px 6px 0px #E2E8F0',
-                  transform: plan.popular ? 'scale(1.03)' : 'scale(1)',
-                }}>
-                {plan.popular && (
-                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-xs font-black whitespace-nowrap"
-                    style={{ background: '#FBBF24', border: '2px solid #1E293B', color: '#1E293B' }}>
-                    ⭐ MOST POPULAR
+          <div className="relative rounded-[32px] p-5 sm:p-6 overflow-hidden text-white"
+            style={{ background: 'radial-gradient(420px 300px at 88% 6%, #8B6BFF 0, transparent 70%), linear-gradient(165deg,#5645F5,#3A28D8)' }}>
+            <div className="orb absolute right-6 top-5 w-14 h-14 hidden sm:block" aria-hidden />
+            <div className="lab" style={{ color: '#C9C2FF' }}><span className="inline-block w-[7px] h-[7px] rounded-full mr-2" style={{ background: '#8BEA6B' }} />Live example · sample data</div>
+            <div className="serif mt-2 mb-4" style={{ fontSize: 'clamp(2.4rem, 5vw, 3.4rem)', lineHeight: 0.95 }}>
+              Say it.<br /><i style={{ color: '#8BEA6B' }}>Approve it.</i> Done.
+            </div>
+            <HeroDemo />
+          </div>
+        </section>
+
+        {/* OLD VS NEW */}
+        <section className="grid grid-cols-1 md:grid-cols-[1fr_1.15fr] gap-5 mb-4">
+          <div className="bcard p-7">
+            <div className="lab">The usual ERP</div>
+            <h3 className="serif text-[40px] leading-none my-3">You adapt <i style={{ color: '#C0452E' }}>to it.</i></h3>
+            <ul>
+              {['Rename every column to its format', 'Weeks of setup and consultants', 'Staff must unlearn how they work', 'Menus, forms, training manuals'].map(t => (
+                <li key={t} className="flex gap-2.5 py-2.5 text-[14.5px] line-through" style={{ color: '#6b665a', borderBottom: '1px dashed #E6DECD', textDecorationColor: '#d8cfbb' }}>
+                  <span style={{ color: '#C0452E', fontWeight: 700 }}>✕</span>{t}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="bcard ink p-7">
+            <div className="lab" style={{ color: '#8C877A' }}>Samyojak</div>
+            <h3 className="serif text-[40px] leading-none my-3">It adapts <i style={{ color: '#8BEA6B' }}>to you.</i></h3>
+            <ul>
+              {['Upload your own spreadsheet as it is', 'Ask in plain words, like a chat', 'Approve every change before it happens', 'Undo anything from the activity log'].map(t => (
+                <li key={t} className="flex gap-2.5 py-2.5 text-[14.5px]" style={{ color: '#E8E3D6', borderBottom: '1px dashed #33312b' }}>
+                  <span style={{ color: '#8BEA6B', fontWeight: 700 }}>✓</span>{t}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* SEE IT ADAPT */}
+        <section id="adapts" className="pt-16 sm:pt-20">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-6">
+            <div>
+              <div className="lab">See it adapt</div>
+              <h2 className="serif mt-3" style={{ fontSize: 'clamp(3rem, 7vw, 5rem)', lineHeight: 0.92 }}>Same ERP.<br /><i>Your</i> business.</h2>
+            </div>
+            <p className="max-w-[380px] text-[15px] leading-relaxed" style={{ color: '#5b574c' }}>
+              Three businesses, three different spreadsheets. The assistant reads each one in its own words, answers from it, and asks before it changes anything. Sample data shown.
+            </p>
+          </div>
+          {ADAPT_ROWS.map(r => (
+            <div key={r.name} className="mb-6">
+              <div className="flex items-center gap-2.5 mb-2.5">
+                <span className="pill p-ink" style={{ padding: '6px 16px', fontSize: 12.5 }}>{r.name}</span>
+                <span className="lab">{r.note}</span>
+              </div>
+              <div className="grid grid-cols-1 lg:grid-cols-[1fr_44px_1.1fr_44px_1fr] gap-3 lg:gap-0 items-stretch">
+                <div className="bcard p-5" style={{ borderRadius: 26 }}>
+                  <span className="lab block mb-2.5">Your spreadsheet</span>
+                  <div className="text-[12.5px] rounded-[14px] overflow-hidden bg-white" style={{ border: '1px solid #E6DECD' }}>
+                    <div className="grid grid-cols-3 px-3 py-2 font-semibold text-[11px]" style={{ background: '#EAF5EE', color: '#1F7A45' }}>{r.cols.map(c => <span key={c}>{c}</span>)}</div>
+                    {r.rows.map(row => (
+                      <div key={row[0]} className="grid grid-cols-3 px-3 py-2" style={{ borderTop: '1px solid #E6DECD' }}>{row.map(c => <span key={c}>{c}</span>)}</div>
+                    ))}
                   </div>
-                )}
-                <div className="text-3xl mb-3">{plan.emoji}</div>
-                <h3 className="font-black text-lg mb-2"
-                  style={{ fontFamily: 'Outfit', color: plan.popular ? 'white' : '#1E293B' }}>
-                  {plan.name}
-                </h3>
-
-                <div className="mb-3">
-                  <span className="text-4xl font-black"
-                    style={{ fontFamily: 'Outfit', color: plan.popular ? 'white' : '#1E293B' }}>
-                    {currentPrices[plan.key]}
-                  </span>
-                  <span className="text-sm ml-1" style={{ color: plan.popular ? 'rgba(255,255,255,0.7)' : '#94A3B8' }}>
-                    /{currentPeriod}
-                  </span>
                 </div>
-
-                <div className="inline-block px-3 py-1 rounded-full text-xs font-bold mb-4"
-                  style={{
-                    background: currentBonus.hasTrial
-                      ? (plan.popular ? 'rgba(255,255,255,0.2)' : '#D1FAE5')
-                      : (plan.popular ? 'rgba(255,255,255,0.2)' : '#EDE9FE'),
-                    color: currentBonus.hasTrial
-                      ? (plan.popular ? 'white' : '#065F46')
-                      : (plan.popular ? 'white' : '#5B21B6'),
-                  }}>
-                  {currentBonus.hasTrial ? '✨ ' : '🎁 '}{currentBonus.label}
+                <div className="hidden lg:grid place-items-center text-[26px]" style={{ color: '#4A38F2' }}>→</div>
+                <div className="rounded-[26px] p-5 bg-white" style={{ border: '1px solid #E6DECD' }}>
+                  <span className="lab block mb-2.5">Ask it</span>
+                  <div className="ml-auto w-max max-w-full rounded-[16px] rounded-br-[4px] px-3.5 py-2.5 text-[13.5px] mb-2.5" style={{ background: '#14120F', color: '#fff' }}>{r.ask}</div>
+                  <div className="rounded-[16px] rounded-bl-[4px] px-4 py-3 text-[13.5px] leading-[1.65]" style={{ background: '#FCFAF4', border: '1px solid #E6DECD' }}>
+                    {r.answer.map(a => <div key={a}><b>{a}</b></div>)}
+                    <div style={{ color: '#7A7466' }}>{r.follow}</div>
+                  </div>
                 </div>
+                <div className="hidden lg:grid place-items-center text-[26px]" style={{ color: '#4A38F2' }}>→</div>
+                <div className="rounded-[26px] p-5" style={{ background: '#14120F' }}>
+                  <span className="lab block mb-2.5" style={{ color: '#8C877A' }}>It shapes itself</span>
+                  <div className="flex flex-col gap-2">
+                    {r.menu.map((m, i) => (
+                      <span key={m} className="rounded-xl px-3.5 py-2.5 text-[13px]" style={i === 0 ? { background: '#fff', color: '#14120F', fontWeight: 600 } : { background: '#23211d', border: '1px solid #33312b', color: '#E8E3D6' }}>{m}</span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </section>
 
-                <ul className="space-y-2 mb-6">
-                  {plan.features.map(f => (
-                    <li key={f} className="flex items-start gap-2 text-xs"
-                      style={{ color: plan.popular ? 'rgba(255,255,255,0.9)' : '#475569' }}>
-                      <Check size={14} className="flex-shrink-0 mt-0.5" style={{ color: plan.popular ? 'white' : '#34D399' }} />
-                      {f}
-                    </li>
-                  ))}
-                  {plan.locked.map(f => (
-                    <li key={f} className="flex items-start gap-2 text-xs opacity-40"
-                      style={{ color: plan.popular ? 'white' : '#94A3B8' }}>
-                      <span className="flex-shrink-0">🔒</span>{f}
-                    </li>
-                  ))}
-                </ul>
-                <Link href="/signup"
-                  className="block w-full py-3 rounded-full text-sm font-bold text-center hover:opacity-90 transition-opacity"
-                  style={{
-                    background: plan.popular ? 'white' : '#1E293B',
-                    color: plan.popular ? '#8B5CF6' : 'white',
-                    border: '2px solid #1E293B',
-                  }}>
-                  Start Trial
-                </Link>
+        {/* BENTO */}
+        <section className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-4">
+          <div className="bcard ind p-7">
+            <div className="lab" style={{ color: '#C9C2FF' }}>You stay in control</div>
+            <h3 className="serif text-[40px] leading-none my-3">Every change asks <i style={{ color: '#8BEA6B' }}>first.</i></h3>
+            <div className="rounded-2xl p-3.5 text-[13px] leading-[1.8] mt-4" style={{ background: 'rgba(255,255,255,.12)', border: '1px solid rgba(255,255,255,.28)' }}>
+              <div className="lab mb-1" style={{ color: '#C9C2FF' }}>Waiting for your OK</div>
+              Add lead: Rao Traders · ₹24,000
+              <div className="flex gap-2 mt-2.5">
+                <span className="pill p-lime" style={{ padding: '7px 14px', fontSize: 12 }}>Confirm</span>
+                <span className="pill" style={{ padding: '7px 14px', fontSize: 12, border: '1px solid rgba(255,255,255,.4)' }}>Cancel</span>
+              </div>
+            </div>
+            <p className="text-[13px] mt-4 leading-relaxed" style={{ color: '#DAD5FF' }}>Every confirmed change goes into an activity log, and you can undo it from the chat.</p>
+          </div>
+          <div className="bcard p-7">
+            <div className="lab">Shop billing counter</div>
+            <h3 className="serif text-[40px] leading-none my-3">Tap, split, <i>print.</i></h3>
+            <div className="flex flex-wrap gap-2 mt-3">
+              {['Cash ₹200', 'UPI ₹150', 'Print', 'WhatsApp'].map(c => <span key={c} className="rounded-full px-3 py-1.5 text-[12px]" style={{ background: '#fff', border: '1px solid #E6DECD' }}>{c}</span>)}
+            </div>
+            <p className="text-[13.5px] leading-relaxed mt-4" style={{ color: '#5b574c' }}>Tap items, split the bill across cash, UPI and card, sell by weight, and print or WhatsApp the receipt. Stock drops with every sale.</p>
+          </div>
+          <div className="bcard ink p-7">
+            <div className="lab" style={{ color: '#8C877A' }}>Works for</div>
+            <h3 className="serif text-[40px] leading-none my-3">14+ kinds of <i style={{ color: '#8BEA6B' }}>business.</i></h3>
+            <div className="flex flex-wrap gap-2 mt-3">
+              {BUSINESS_TYPES.map(b => <span key={b.name} className="rounded-full px-3 py-1.5 text-[12px]" style={{ border: '1px solid #3a3832', color: '#E8E3D6' }}>{b.name.split(' & ')[0]}</span>)}
+            </div>
+          </div>
+        </section>
+
+        {/* REAL SCREEN */}
+        <section className="pt-16">
+          <div className="bcard p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-[.8fr_1.2fr] gap-8 items-center">
+            <div>
+              <div className="lab">The real app</div>
+              <h2 className="serif mt-3 mb-3" style={{ fontSize: 'clamp(2.4rem, 5vw, 3.6rem)', lineHeight: 0.95 }}>This is the real app, <i>not a mock-up.</i></h2>
+              <p className="text-[14.5px] leading-relaxed" style={{ color: '#5b574c' }}>Revenue, invoices, leads and team in one Reports screen. Figures shown are sample data from a test account.</p>
+            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/demo/reports-sample.jpg" width={806} height={524} loading="lazy"
+              alt="Samyojak Reports and Analytics screen showing total leads, revenue collected, invoice summary and team figures"
+              className="w-full h-auto rounded-2xl" style={{ border: '1px solid #E6DECD', boxShadow: '0 30px 60px rgba(50,30,120,.14)' }} />
+          </div>
+        </section>
+
+        {/* FEATURES */}
+        <section id="features" className="pt-16 sm:pt-20">
+          <div className="mb-8">
+            <div className="lab">Everything inside</div>
+            <h2 className="serif mt-3" style={{ fontSize: 'clamp(2.6rem, 6vw, 4.4rem)', lineHeight: 0.95 }}>One workspace, <i>run from a chat.</i></h2>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {FEATURES.map(f => (
+              <div key={f.title} className="bcard p-5 transition-transform hover:-translate-y-1" style={{ borderRadius: 22 }}>
+                <div className="w-10 h-10 rounded-xl grid place-items-center mb-3" style={{ background: '#fff', border: '1px solid #E6DECD' }}>
+                  <f.icon size={20} style={{ color: '#4A38F2' }} />
+                </div>
+                <h3 className="font-semibold text-[15px] mb-1.5">{f.title}</h3>
+                <p className="text-[13px] leading-relaxed" style={{ color: '#6b665a' }}>{f.desc}</p>
               </div>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* COMPARISON */}
-      <section className="px-6 py-24">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl font-black mb-4" style={{ fontFamily: 'Outfit', color: '#1E293B' }}>
-              Why businesses choose Samyojak
-            </h2>
-            <p style={{ color: '#64748B' }}>See how we compare to legacy ERP platforms</p>
+        {/* TRUST */}
+        <section className="pt-16 sm:pt-20">
+          <div className="bcard ink p-7 sm:p-10">
+            <div className="lab" style={{ color: '#8C877A' }}>Trust</div>
+            <h2 className="serif mt-3 mb-8" style={{ fontSize: 'clamp(2.4rem, 5vw, 3.8rem)', lineHeight: 0.95 }}>You stay in control <i style={{ color: '#8BEA6B' }}>of your data.</i></h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {[
+                ['You approve every change', 'The assistant shows a preview and waits. Nothing is added or changed until you confirm.'],
+                ['Activity log and undo', 'Every confirmed change is recorded, and you can undo it from the chat.'],
+                ['Secure sign-in', 'Sign-in is handled by Supabase, and data is encrypted in transit.'],
+                ['Your own data', 'Your records are not shared with third parties. You can export them when needed.'],
+                ['Safe payments', 'Payments are processed by Dodo Payments.'],
+                ['Real support', 'Write to hello@samyojak-erp.com or use the Support page.'],
+              ].map(([t, d]) => (
+                <div key={t} className="rounded-2xl p-5 flex gap-3" style={{ border: '1px solid #2E2D29' }}>
+                  <ShieldCheck size={20} className="flex-shrink-0 mt-0.5" style={{ color: '#8BEA6B' }} />
+                  <div><p className="font-semibold text-[14px] mb-1">{t}</p><p className="text-[13px] leading-relaxed" style={{ color: '#B9B4A6' }}>{d}</p></div>
+                </div>
+              ))}
+            </div>
           </div>
-          <div className="rounded-2xl overflow-hidden" style={{ border: '2px solid #1E293B' }}>
-            <table className="w-full">
+        </section>
+
+        {/* PRICING */}
+        <section id="pricing" className="pt-16 sm:pt-20">
+          <div className="bcard p-5 sm:p-10">
+            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5">
+              <div>
+                <div className="lab">Pricing · {REGION_NOTES[region].toLowerCase()}, detected automatically</div>
+                <h2 className="serif mt-3" style={{ fontSize: 'clamp(2.6rem, 6vw, 4.2rem)', lineHeight: 0.95 }}>Simple pricing, <i>no per-user</i> fees.</h2>
+                <p className="text-[14px] mt-3" style={{ color: '#5b574c' }}>No annual lock-in. Cancel anytime.</p>
+              </div>
+              <div className="inline-flex p-1 rounded-full self-start md:self-auto" style={{ background: '#EFE8D8' }}>
+                {(['weekly', 'monthly', 'yearly'] as BillingCycle[]).map(b => (
+                  <button key={b} type="button" onClick={() => setBilling(b)}
+                    className="px-4 sm:px-5 py-2 rounded-full text-[13px] font-semibold capitalize transition-all"
+                    style={{ background: billing === b ? '#14120F' : 'transparent', color: billing === b ? '#fff' : '#5b574c' }}>
+                    {b}{b === 'yearly' && <span style={{ color: billing === b ? '#8BEA6B' : '#4A38F2' }}> -20%</span>}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
+              {PLAN_DEFINITIONS.map(plan => (
+                <div key={plan.key} className="rounded-[22px] p-5 flex flex-col"
+                  style={{ background: plan.popular ? '#14120F' : '#fff', color: plan.popular ? '#fff' : '#14120F', border: `1px solid ${plan.popular ? '#14120F' : '#E6DECD'}` }}>
+                  <h3 className="text-[15px] font-semibold mb-2.5 flex items-center gap-2">
+                    {plan.name}
+                    {plan.popular && <span className="rounded-full px-2 py-0.5 text-[10.5px] font-semibold" style={{ background: '#8BEA6B', color: '#14120F' }}>Most chosen</span>}
+                  </h3>
+                  <div className="serif leading-none" style={{ fontSize: 48 }}>
+                    {currentPrices[plan.key]}<span className="text-[13px] ml-1" style={{ fontFamily: 'var(--font-inter), Inter', letterSpacing: 0, color: plan.popular ? '#B9B4A6' : '#7A7466' }}>/{currentPeriod}</span>
+                  </div>
+                  <div className="text-[12px] font-medium mt-2" style={{ color: plan.popular ? '#8BEA6B' : '#1F7A45' }}>{currentBonus.label}</div>
+                  <ul className="my-5 space-y-2 text-[12.5px] flex-1" style={{ color: plan.popular ? '#cfcabb' : '#5b574c' }}>
+                    {plan.features.map(f => (
+                      <li key={f} className="flex items-start gap-2"><Check size={14} className="flex-shrink-0 mt-0.5" style={{ color: plan.popular ? '#8BEA6B' : '#4A38F2' }} />{f}</li>
+                    ))}
+                    {plan.locked.map(f => (
+                      <li key={f} className="flex items-start gap-2 opacity-40"><span className="flex-shrink-0">🔒</span>{f}</li>
+                    ))}
+                  </ul>
+                  <Link href="/signup" className={`pill ${plan.popular ? 'p-ind' : 'p-out'}`} style={{ width: '100%' }}>Start Trial</Link>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="pt-12"><PlanGuide /></div>
+        </section>
+
+        {/* COMPARISON */}
+        <section className="pt-8 sm:pt-12">
+          <div className="text-center mb-8">
+            <h2 className="serif" style={{ fontSize: 'clamp(2.4rem, 5vw, 3.8rem)', lineHeight: 0.95 }}>Why businesses choose <i>Samyojak</i></h2>
+            <p className="text-[14px] mt-3" style={{ color: '#7A7466' }}>See how we compare to legacy ERP platforms</p>
+          </div>
+          <div className="bcard overflow-x-auto" style={{ borderRadius: 24 }}>
+            <table className="w-full min-w-[560px]">
               <thead>
-                <tr style={{ background: '#1E293B' }}>
-                  <th className="p-4 text-left text-sm font-bold text-white">Feature</th>
-                  <th className="p-4 text-center text-sm font-bold" style={{ color: '#8B5CF6' }}>Samyojak</th>
-                  <th className="p-4 text-center text-sm font-bold text-white/60">Typical traditional ERP</th>
+                <tr style={{ background: '#14120F', color: '#fff' }}>
+                  <th className="p-4 text-left text-[13px] font-semibold">Feature</th>
+                  <th className="p-4 text-center text-[13px] font-semibold" style={{ color: '#8BEA6B' }}>Samyojak</th>
+                  <th className="p-4 text-center text-[13px] font-semibold" style={{ color: '#B9B4A6' }}>Typical traditional ERP</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100">
+              <tbody>
                 {[
                   ['Getting started', 'Upload a spreadsheet and ask', 'Often a setup project'],
                   ['Import your own file', '✅ Excel, CSV, PDF', 'Often a fixed template'],
@@ -697,157 +494,75 @@ export default function Home() {
                   ['Tax for many countries', '✅ One tax system', 'Often set up per country'],
                   ['Starting price', `${planPrices(region, 'weekly')['CRM Starter']}/week`, 'Often per user, per month'],
                 ].map(([feature, us, a]) => (
-                  <tr key={feature} className="hover:bg-gray-50">
-                    <td className="p-4 text-sm font-medium text-gray-700">{feature}</td>
-                    <td className="p-4 text-center text-sm font-bold" style={{ color: '#8B5CF6' }}>{us}</td>
-                    <td className="p-4 text-center text-sm text-gray-500">{a}</td>
+                  <tr key={feature} style={{ borderTop: '1px solid #E6DECD' }}>
+                    <td className="p-4 text-[13.5px] font-medium">{feature}</td>
+                    <td className="p-4 text-center text-[13.5px] font-semibold" style={{ color: '#4A38F2' }}>{us}</td>
+                    <td className="p-4 text-center text-[13.5px]" style={{ color: '#7A7466' }}>{a}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* TRUST */}
-      <section className="px-6 py-20" style={{ background: '#FFFDF5' }}>
-        <div className="max-w-5xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-black text-center mb-10" style={{ fontFamily: 'Outfit', color: '#1E293B' }}>
-            You stay in control of your data
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {[
-              ['You approve every change', 'The assistant shows a preview and waits. Nothing is added or changed until you confirm.'],
-              ['Activity log and undo', 'Every confirmed change is recorded, and you can undo it from the chat.'],
-              ['Secure sign-in', 'Sign-in is handled by Supabase, and data is encrypted in transit.'],
-              ['Your own data', 'Your records are not shared with third parties. You can export them when needed.'],
-              ['Safe payments', 'Payments are processed by Dodo Payments.'],
-              ['Real support', 'Write to hello@samyojak-erp.com or use the Support page.'],
-            ].map(([t, d]) => (
-              <div key={t} className="p-5 rounded-2xl bg-white flex gap-3"
-                style={{ border: '2px solid #E2E8F0' }}>
-                <ShieldCheck size={22} className="flex-shrink-0 mt-0.5" style={{ color: '#8B5CF6' }} />
-                <div>
-                  <p className="font-black text-sm mb-1" style={{ fontFamily: 'Outfit', color: '#1E293B' }}>{t}</p>
-                  <p className="text-sm" style={{ color: '#64748B' }}>{d}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* INFRASTRUCTURE */}
-      <section className="px-6 py-16" style={{ background: '#F8FAFC' }}>
-        <div className="max-w-4xl mx-auto text-center">
-          <p className="text-sm font-bold uppercase tracking-wide mb-8" style={{ color: '#94A3B8' }}>
-            Built on trusted cloud services
-          </p>
-          <div className="flex flex-wrap justify-center gap-10 items-center">
-            {['▲ Vercel · Hosting', '⚡ Supabase · Auth', '🤖 Groq AI · Intelligence', '📊 Cloud · Data', '💳 Dodo · Payments'].map(item => (
-              <div key={item} className="text-center">
-                <p className="font-black text-gray-900 text-sm" style={{ fontFamily: 'Outfit' }}>
-                  {item.split(' · ')[0]}
-                </p>
-                <p className="text-xs text-gray-400">{item.split(' · ')[1]}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="px-6 py-24">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-4xl font-black text-center mb-12" style={{ fontFamily: 'Outfit', color: '#1E293B' }}>
-            Frequently asked questions
-          </h2>
+        {/* FAQ */}
+        <section className="pt-16 sm:pt-20 max-w-3xl mx-auto">
+          <h2 className="serif text-center mb-8" style={{ fontSize: 'clamp(2.4rem, 5vw, 3.8rem)', lineHeight: 0.95 }}>Frequently asked <i>questions</i></h2>
           <div className="space-y-3">
             {FAQS.map((faq, i) => (
-              <div key={i} className="rounded-2xl overflow-hidden"
-                style={{ border: '2px solid #E2E8F0', background: 'white' }}>
-                <button className="w-full flex items-center justify-between p-5 text-left"
-                  onClick={() => setOpenFaq(openFaq === i ? null : i)}>
-                  <span className="font-bold text-sm pr-4" style={{ color: '#1E293B', fontFamily: 'Outfit' }}>
-                    {faq.q}
-                  </span>
-                  {openFaq === i
-                    ? <ChevronUp size={18} className="text-gray-400 flex-shrink-0" />
-                    : <ChevronDown size={18} className="text-gray-400 flex-shrink-0" />}
+              <div key={i} className="rounded-2xl overflow-hidden" style={{ background: '#fff', border: '1px solid #E6DECD' }}>
+                <button className="w-full flex items-center justify-between p-5 text-left" onClick={() => setOpenFaq(openFaq === i ? null : i)} aria-expanded={openFaq === i}>
+                  <span className="font-semibold text-[14.5px] pr-4">{faq.q}</span>
+                  {openFaq === i ? <ChevronUp size={18} className="flex-shrink-0" style={{ color: '#7A7466' }} /> : <ChevronDown size={18} className="flex-shrink-0" style={{ color: '#7A7466' }} />}
                 </button>
-                {openFaq === i && (
-                  <div className="px-5 pb-5 border-t border-gray-100">
-                    <p className="pt-4 text-sm" style={{ color: '#64748B' }}>{faq.a}</p>
-                  </div>
-                )}
+                {openFaq === i && <div className="px-5 pb-5"><p className="text-[14px] leading-relaxed" style={{ color: '#5b574c' }}>{faq.a}</p></div>}
               </div>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* CTA */}
-      <section className="px-6 py-24 text-center" style={{ background: '#1E293B' }}>
-        <div className="max-w-3xl mx-auto">
-          <div className="text-6xl mb-6 float">🚀</div>
-          <h2 className="text-4xl md:text-5xl font-black text-white mb-6" style={{ fontFamily: 'Outfit' }}>
-            Your business deserves
-            <br />
-            <span style={{ color: '#8B5CF6' }}>a better way to operate.</span>
-          </h2>
-          <p className="text-lg mb-8" style={{ color: '#94A3B8' }}>
-            Bring your business together with Samyojak. 14-day free trial, cancel anytime.
-          </p>
-          <Link href="/signup" className="candy-btn px-12 py-5 text-xl inline-flex items-center gap-2">
-            Start Free Trial <ArrowRight size={22} />
-          </Link>
-        </div>
-      </section>
+        {/* CTA */}
+        <section className="mt-16 sm:mt-20 rounded-[34px] p-8 sm:p-14 text-white grid grid-cols-1 md:grid-cols-[1.4fr_1fr] gap-8 items-end"
+          style={{ background: 'linear-gradient(165deg,#5645F5,#3A28D8)' }}>
+          <div>
+            <div className="lab" style={{ color: '#C9C2FF' }}>Start today</div>
+            <h2 className="serif mt-3" style={{ fontSize: 'clamp(3rem, 7vw, 5.2rem)', lineHeight: 0.92 }}>Stop adapting<br />to <i style={{ color: '#8BEA6B' }}>software.</i></h2>
+          </div>
+          <div>
+            <p className="text-[16px] leading-relaxed mb-5" style={{ color: '#DAD5FF' }}>Bring your spreadsheet, ask in plain words, approve each change. 14-day free trial, cancel anytime.</p>
+            <Link href="/signup" onClick={() => trackEvent('footer_cta_click')} className="pill p-lime" style={{ padding: '16px 26px', fontSize: 15 }}>Start free trial <ArrowRight size={18} /></Link>
+          </div>
+        </section>
 
-      {/* FOOTER */}
-      <footer className="px-6 py-12" style={{ background: '#0A1628', borderTop: '2px solid #1E293B' }}>
-        <div className="max-w-6xl mx-auto">
+        {/* FOOTER */}
+        <footer className="pt-12 pb-10">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
-            <div>
-              <div className="flex items-center gap-2 mb-4">
-                <div className="w-8 h-8 rounded-lg flex items-center justify-center text-white font-black text-sm"
-                  style={{ background: '#8B5CF6' }}>S</div>
-                <span className="font-black text-white" style={{ fontFamily: 'Outfit' }}>Samyojak</span>
+            <div className="col-span-2 md:col-span-1">
+              <div className="flex items-center gap-2.5 mb-3">
+                <span className="w-[26px] h-[26px] rounded-lg grid place-items-center serif italic text-[16px]" style={{ background: '#14120F', color: '#F4EFE4' }}>S</span>
+                <span className="serif text-[20px]">Samyojak</span>
               </div>
-              <p className="text-xs mb-3" style={{ color: '#64748B' }}>
-                The universal ERP that adapts to your business. Not the other way around.
-              </p>
-              <p className="text-xs font-medium" style={{ color: '#475569' }}>🌍 Made for the world</p>
+              <p className="text-[12.5px] leading-relaxed" style={{ color: '#7A7466' }}>The ERP that adapts to your business, not the other way around.</p>
             </div>
-            <div>
-              <p className="font-bold text-white text-sm mb-3" style={{ fontFamily: 'Outfit' }}>Product</p>
-              <Link href="/features" className="block text-xs mb-2 hover:text-white transition-colors" style={{ color: '#64748B' }}>Features</Link>
-              <Link href="/pricing" className="block text-xs mb-2 hover:text-white transition-colors" style={{ color: '#64748B' }}>Pricing</Link>
-              <Link href="/industries" className="block text-xs mb-2 hover:text-white transition-colors" style={{ color: '#64748B' }}>Industries</Link>
-              <Link href="/solutions" className="block text-xs mb-2 hover:text-white transition-colors" style={{ color: '#64748B' }}>Solutions</Link>
-              <Link href="/referral" className="block text-xs mb-2 hover:text-white transition-colors" style={{ color: '#64748B' }}>Referral Program</Link>
-            </div>
-            <div>
-              <p className="font-bold text-white text-sm mb-3" style={{ fontFamily: 'Outfit' }}>Company</p>
-              <Link href="/about" className="block text-xs mb-2 hover:text-white transition-colors" style={{ color: '#64748B' }}>About Us</Link>
-              <Link href="/contact" className="block text-xs mb-2 hover:text-white transition-colors" style={{ color: '#64748B' }}>Contact</Link>
-              <Link href="/support" className="block text-xs mb-2 hover:text-white transition-colors" style={{ color: '#64748B' }}>Support</Link>
-            </div>
-            <div>
-              <p className="font-bold text-white text-sm mb-3" style={{ fontFamily: 'Outfit' }}>Legal</p>
-              <Link href="/privacy" className="block text-xs mb-2 hover:text-white transition-colors" style={{ color: '#64748B' }}>Privacy Policy</Link>
-              <Link href="/terms" className="block text-xs mb-2 hover:text-white transition-colors" style={{ color: '#64748B' }}>Terms of Service</Link>
-            </div>
+            {[
+              ['Product', [['/features', 'Features'], ['/pricing', 'Pricing'], ['/industries', 'Industries'], ['/solutions', 'Solutions'], ['/referral', 'Referral Program']]],
+              ['Company', [['/about', 'About Us'], ['/contact', 'Contact'], ['/support', 'Support']]],
+              ['Legal', [['/privacy', 'Privacy Policy'], ['/terms', 'Terms of Service']]],
+            ].map(([h, links]) => (
+              <div key={h as string}>
+                <p className="lab mb-3">{h as string}</p>
+                {(links as string[][]).map(([href, label]) => (
+                  <Link key={href} href={href} className="block text-[13px] mb-2 hover:opacity-60" style={{ color: '#3b382f' }}>{label}</Link>
+                ))}
+              </div>
+            ))}
           </div>
-          <div className="flex items-center justify-between border-t pt-8 flex-wrap gap-4" style={{ borderColor: '#1E293B' }}>
-            <p className="text-xs" style={{ color: '#334155' }}>© 2026 Samyojak. All rights reserved.</p>
-            <div className="flex items-center gap-2">
-              <span className="text-xs" style={{ color: '#334155' }}>Powered by</span>
-              <span className="text-xs font-black text-white">▲ Vercel</span>
-            </div>
+          <div className="flex items-center justify-between flex-wrap gap-3 pt-6 text-[12px]" style={{ borderTop: '1px solid #E6DECD', color: '#7A7466' }}>
+            <span>© 2026 Samyojak. All rights reserved.</span>
+            <span>Powered by Vercel</span>
           </div>
-        </div>
-      </footer>
+        </footer>
+      </div>
     </div>
   )
-   }
+}

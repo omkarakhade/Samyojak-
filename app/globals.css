@@ -11,11 +11,46 @@ html {
   scroll-behavior: smooth;
 }
 
+/* ===== Samyojak design system: paper, ink, indigo, lime, gold ===== */
+:root {
+  --paper: #F4EFE4; --card: #FCFAF4; --line: #E6DECD; --ink: #14120F;
+  --mut: #7A7466; --ind: #4A38F2; --indl: #D9D3FF; --lime: #8BEA6B; --gold: #E3A23A;
+  --serif: var(--font-serif), 'Instrument Serif', Georgia, serif;
+}
+body { background: var(--paper); color: var(--ink); -webkit-font-smoothing: antialiased; }
+.serif { font-family: var(--serif); font-weight: 400; letter-spacing: -0.03em; }
+.serif i, .serif em { font-style: italic; color: var(--ind); }
+.lab { font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--mut); font-weight: 500; }
+.pill { border-radius: 999px; padding: 11px 18px; font-size: 13.5px; font-weight: 600; display: inline-flex; gap: 8px; align-items: center; justify-content: center; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; text-decoration: none; }
+.pill:hover { transform: translateY(-1px); }
+.p-ind { background: var(--ind); color: #fff; box-shadow: 0 10px 24px rgba(74,56,242,.28); }
+.p-ink { background: var(--ink); color: #fff; }
+.p-out { background: var(--card); border: 1px solid var(--line); color: var(--ink); }
+.p-lime { background: var(--lime); color: var(--ink); }
+.mesh {
+  background:
+    radial-gradient(800px 560px at 6% 0, #DCD6FF 0, transparent 62%),
+    radial-gradient(760px 520px at 100% 3%, #FFE3B8 0, transparent 60%),
+    radial-gradient(900px 600px at 85% 38%, #E3F3D6 0, transparent 62%),
+    radial-gradient(700px 520px at 0 62%, #FFE0D0 0, transparent 60%),
+    radial-gradient(800px 520px at 100% 78%, #DCD6FF 0, transparent 60%), var(--paper);
+}
+.orb { border-radius: 50%; position: relative;
+  background: radial-gradient(circle at 30% 28%, #fff 0, #E8E2FF 14%, transparent 34%), conic-gradient(from 210deg, #4A38F2, #9B7BFF, #FFB36B, #8BEA6B, #4A38F2);
+  box-shadow: 0 0 40px rgba(74,56,242,.45), inset 0 0 18px rgba(255,255,255,.5); animation: orbspin 18s linear infinite; }
+@keyframes orbspin { to { filter: hue-rotate(360deg); } }
+.glass { background: rgba(252,250,244,.74); backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,.8); box-shadow: 0 40px 90px rgba(50,30,120,.14); }
+.bcard { background: var(--card); border: 1px solid var(--line); border-radius: 28px; }
+.bcard.ink { background: var(--ink); color: #F3EEE2; border-color: var(--ink); }
+.bcard.ind { background: linear-gradient(165deg, #5645F5, #3A28D8); color: #fff; border-color: #4A38F2; }
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
 .candy-btn {
-  background: #8B5CF6;
+  background: #4A38F2;
   color: white;
-  border: 2px solid #1E293B;
-  box-shadow: 4px 4px 0px #1E293B;
+  border: 0;
+  box-shadow: 0 10px 24px rgba(74,56,242,.28);
   border-radius: 9999px;
   font-weight: 800;
   font-family: 'Outfit', sans-serif;
@@ -25,19 +60,13 @@ html {
   transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
   text-decoration: none;
 }
-.candy-btn:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0px #1E293B;
-}
-.candy-btn:active {
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0px #1E293B;
-}
+.candy-btn:hover { transform: translateY(-1px); box-shadow: 0 14px 28px rgba(74,56,242,.35); }
+.candy-btn:active { transform: translateY(1px); }
 
 .secondary-btn {
-  background: transparent;
-  color: #1E293B;
-  border: 2px solid #1E293B;
+  background: #FCFAF4;
+  color: #14120F;
+  border: 1px solid #E6DECD;
   border-radius: 9999px;
   font-weight: 800;
   font-family: 'Outfit', sans-serif;
@@ -46,9 +75,7 @@ html {
   transition: background 0.2s ease;
   text-decoration: none;
 }
-.secondary-btn:hover {
-  background: #FBBF24;
-}
+.secondary-btn:hover { background: #fff; }
 
 /* "Sticker" card wiggle — bouncy tilt + lift on hover, per design system */
 .card-wiggle {
