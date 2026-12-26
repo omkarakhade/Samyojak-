@@ -9,10 +9,10 @@ import React from 'react'
 type PlanKey = 'CRM Starter' | 'ERP Basic' | 'Business' | 'Complete ERP'
 
 const PLAN_COLOR: Record<PlanKey, string> = {
-  'CRM Starter': '#8B5CF6',
-  'ERP Basic': '#F472B6',
-  'Business': '#34D399',
-  'Complete ERP': '#FBBF24',
+  'CRM Starter': '#4A38F2',
+  'ERP Basic': '#E3A23A',
+  'Business': '#8BEA6B',
+  'Complete ERP': '#14120F',
 }
 
 const ROWS: { emoji: string; who: string; examples: string; plan: PlanKey; why: string }[] = [
@@ -57,10 +57,10 @@ export default function PlanGuide() {
   return (
     <div className="max-w-6xl mx-auto mb-14">
       <div className="text-center mb-8">
-        <h2 className="text-3xl font-black mb-3" style={{ fontFamily: 'Outfit', color: '#1E293B' }}>
+        <h2 className="serif text-3xl md:text-4xl mb-3" style={{ color: '#14120F' }}>
           Which plan is right for my business?
         </h2>
-        <p className="text-sm max-w-2xl mx-auto" style={{ color: '#64748B' }}>
+        <p className="text-sm max-w-2xl mx-auto" style={{ color: '#6b6658' }}>
           Find your kind of business below. If you are between two plans, start with the smaller one. You can upgrade any time and keep all your data.
         </p>
       </div>
@@ -68,18 +68,18 @@ export default function PlanGuide() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {ROWS.map(r => (
           <div key={r.who} className="p-5 rounded-2xl flex flex-col gap-2"
-            style={{ background: 'white', border: '2px solid #E2E8F0', boxShadow: '4px 4px 0px #F1F5F9' }}>
+            style={{ background: '#FCFAF4', border: '1px solid #E6DECD' }}>
             <div className="flex items-start gap-3">
               <span className="text-2xl leading-none">{r.emoji}</span>
               <div className="flex-1">
-                <p className="font-black text-sm" style={{ fontFamily: 'Outfit', color: '#1E293B' }}>{r.who}</p>
-                <p className="text-xs mt-0.5" style={{ color: '#94A3B8' }}>{r.examples}</p>
+                <p className="font-semibold text-sm" style={{ color: '#14120F' }}>{r.who}</p>
+                <p className="text-xs mt-0.5" style={{ color: '#9a9484' }}>{r.examples}</p>
               </div>
             </div>
             <div className="flex items-center gap-2 flex-wrap">
               <span className="text-xs font-bold" style={{ color: '#64748B' }}>Choose</span>
               <span className="px-3 py-1 rounded-full text-xs font-black"
-                style={{ background: PLAN_COLOR[r.plan] + '26', color: '#1E293B', border: `2px solid ${PLAN_COLOR[r.plan]}` }}>
+                style={{ background: PLAN_COLOR[r.plan] + '26', color: '#14120F', border: `1px solid ${PLAN_COLOR[r.plan]}` }}>
                 {r.plan}
               </span>
             </div>

@@ -102,11 +102,11 @@ const NAV_SECTIONS: NavSection[] = [
 ]
 
 const PLAN_COLORS: Record<string, string> = {
-  'No Plan': '#94A3B8',
-  'CRM Starter': '#8B5CF6',
-  'ERP Basic': '#F472B6',
-  'Business': '#34D399',
-  'Complete': '#FBBF24',
+  'No Plan': '#7A7466',
+  'CRM Starter': '#4A38F2',
+  'ERP Basic': '#B26A00',
+  'Business': '#1F7A45',
+  'Complete': '#9A6A12',
 }
 
 export default function Layout({ children }: { children: React.ReactNode }) {
@@ -148,22 +148,17 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       {/* Logo */}
       <div className="flex items-center gap-3 px-4 py-5 border-b dark:border-white/10 border-gray-100">
         <div
-          className="w-9 h-9 rounded-xl flex items-center justify-center text-white font-black text-base flex-shrink-0"
-          style={{
-            background: '#8B5CF6',
-            border: '2px solid rgba(139,92,246,0.3)',
-            boxShadow: '2px 2px 0px rgba(0,0,0,0.3)',
-          }}>
+          className="w-9 h-9 rounded-[11px] flex items-center justify-center serif italic text-[22px] flex-shrink-0"
+          style={{ background: '#14120F', color: '#F4EFE4' }}>
           S
         </div>
         {!collapsed && (
           <div>
             <span
-              className="font-black text-base text-gray-900 dark:text-white"
-              style={{ fontFamily: 'Outfit' }}>
+              className="serif text-[22px] leading-none text-gray-900 dark:text-white">
               Samyojak
             </span>
-            <div className="flex items-center gap-1 mt-0.5">
+            <div className="flex items-center gap-1 mt-1">
               <span
                 className="text-xs font-bold px-1.5 py-0.5 rounded-full"
                 style={{
@@ -194,8 +189,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <div key={section.label}>
               {!collapsed && (
                 <p
-                  className="text-xs font-bold uppercase tracking-widest mb-2 px-2"
-                  style={{ color: '#94A3B8' }}>
+                  className="lab mb-2 px-2">
                   {section.label}
                 </p>
               )}
@@ -209,22 +203,21 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                       onClick={() => setMobileOpen(false)}
                       className="flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all group relative"
                       style={{
-                        background: active ? '#8B5CF6' : 'transparent',
-                        color: active ? 'white' : '#64748B',
+                        background: active ? '#14120F' : 'transparent',
+                        color: active ? 'white' : '#3d3a31',
                       }}
                       title={collapsed ? item.label : ''}>
                       <item.icon
                         size={18}
                         className="flex-shrink-0 transition-colors"
-                        style={{ color: active ? 'white' : '#94A3B8' }}
+                        style={{ color: active ? '#8BEA6B' : '#9a9484' }}
                       />
                       {!collapsed && (
                         <>
                           <span
                             className="text-sm font-semibold flex-1"
                             style={{
-                              color: active ? 'white' : '#374151',
-                              fontFamily: 'Plus Jakarta Sans',
+                              color: active ? 'white' : '#3d3a31',
                             }}>
                             {item.label}
                           </span>
@@ -232,8 +225,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                             <span
                               className="text-xs font-black px-1.5 py-0.5 rounded-full flex-shrink-0"
                               style={{
-                                background: '#D1FAE5',
-                                color: '#065F46',
+                                background: '#8BEA6B',
+                                color: '#14120F',
                                 fontSize: '10px',
                               }}>
                               {item.badge}
@@ -283,7 +276,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   )
 
   return (
-    <div className="flex h-screen bg-gray-50 dark:bg-[#0A1628] overflow-hidden">
+    <div className="flex h-screen mesh overflow-hidden">
 
       {/* Mobile overlay */}
       {mobileOpen && (
@@ -298,20 +291,20 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         className={`fixed inset-y-0 left-0 z-40 w-64 md:hidden transition-transform duration-300 ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
-        style={{ background: 'white' }}>
+        style={{ background: '#FCFAF4' }}>
         <SidebarContent />
       </div>
 
       {/* Desktop sidebar */}
       <div
         className="hidden md:flex flex-col border-r border-gray-100 dark:border-white/10 transition-all duration-300 flex-shrink-0 relative"
-        style={{ width: collapsed ? '64px' : '220px', background: 'white' }}>
+        style={{ width: collapsed ? '64px' : '232px', background: 'rgba(252,250,244,.82)', backdropFilter: 'blur(16px)', borderColor: '#E6DECD' }}>
         <SidebarContent />
         {/* Collapse toggle */}
         <button
           onClick={() => setCollapsed(!collapsed)}
           className="absolute -right-3 top-20 w-6 h-6 rounded-full flex items-center justify-center border-2 z-10"
-          style={{ background: 'white', borderColor: '#E2E8F0' }}>
+          style={{ background: '#FCFAF4', borderColor: '#E6DECD' }}>
           {collapsed
             ? <ChevronRight size={12} className="text-gray-400" />
             : <ChevronLeft size={12} className="text-gray-400" />}
@@ -321,7 +314,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       {/* Main content */}
       <div className="flex-1 flex flex-col overflow-hidden">
         {/* Mobile top bar */}
-        <div className="md:hidden flex items-center gap-3 px-4 py-3 border-b border-gray-100 dark:border-white/10 bg-white dark:bg-[#1a2740] flex-shrink-0">
+        <div className="md:hidden flex items-center gap-3 px-4 py-3 flex-shrink-0" style={{ background: 'rgba(252,250,244,.9)', borderBottom: '1px solid #E6DECD' }}>
           <button
             onClick={() => setMobileOpen(true)}
             className="p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-white/10 transition-colors">
@@ -329,13 +322,12 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </button>
           <div className="flex items-center gap-2">
             <div
-              className="w-7 h-7 rounded-lg flex items-center justify-center text-white font-black text-sm"
-              style={{ background: '#8B5CF6' }}>
+              className="w-7 h-7 rounded-lg flex items-center justify-center serif italic text-[18px]"
+              style={{ background: '#14120F', color: '#F4EFE4' }}>
               S
             </div>
             <span
-              className="font-black text-base text-gray-900 dark:text-white"
-              style={{ fontFamily: 'Outfit' }}>
+              className="serif text-[20px] text-gray-900 dark:text-white">
               Samyojak
             </span>
           </div>
