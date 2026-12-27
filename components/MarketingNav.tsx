@@ -19,7 +19,7 @@ export default function MarketingNav({ active = null }: MarketingNavProps) {
       <div className="max-w-6xl mx-auto flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2">
           <div className="w-10 h-10 rounded-xl flex items-center justify-center text-white font-black text-lg"
-            style={{ background: '#8B5CF6', border: '2px solid #1E293B', boxShadow: '3px 3px 0px #1E293B' }}>
+            style={{ background: '#4A38F2', border: '2px solid #1E293B', boxShadow: '3px 3px 0px #1E293B' }}>
             S
           </div>
           <span className="font-black text-xl" style={{ fontFamily: 'Outfit', color: '#1E293B' }}>Samyojak</span>
@@ -28,14 +28,14 @@ export default function MarketingNav({ active = null }: MarketingNavProps) {
           {links.map(l => (
             <Link key={l.href} href={l.href}
               className="text-sm font-medium transition-colors"
-              style={{ color: active === l.key ? '#8B5CF6' : '#64748B' }}>
+              style={{ color: active === l.key ? '#4A38F2' : '#64748B' }}>
               {l.label}
             </Link>
           ))}
         </div>
         <Link href="/signup"
           className="px-5 py-2 rounded-full text-sm font-black text-white transition-all hover:opacity-90"
-          style={{ background: '#8B5CF6', border: '2px solid #1E293B', boxShadow: '3px 3px 0px #1E293B' }}>
+          style={{ background: '#4A38F2', border: '2px solid #1E293B', boxShadow: '3px 3px 0px #1E293B' }}>
           Start Trial
         </Link>
       </div>

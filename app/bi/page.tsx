@@ -8,7 +8,7 @@ import {
   XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer
 } from 'recharts'
 
-const COLORS = ['#8B5CF6', '#34D399', '#F472B6', '#FBBF24', '#60A5FA', '#F97316']
+const COLORS = ['#4A38F2', '#34D399', '#F472B6', '#FBBF24', '#60A5FA', '#F97316']
 
 export default function BIDashboard() {
   const [userId, setUserId] = useState('')
@@ -137,7 +137,7 @@ export default function BIDashboard() {
         {/* KPI Cards */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
-            { label: 'Total Leads', value: data.crm.length, color: '#8B5CF6', bg: '#EDE9FE' },
+            { label: 'Total Leads', value: data.crm.length, color: '#4A38F2', bg: '#ECEAFE' },
             { label: 'Revenue Collected', value: `₹${totalRevenue.toLocaleString()}`, color: '#34D399', bg: '#D1FAE5' },
             { label: 'Products', value: data.inventory.length, color: '#FBBF24', bg: '#FEF3C7' },
             { label: 'Monthly Payroll', value: `₹${totalPayroll.toLocaleString()}`, color: '#F472B6', bg: '#FCE7F3' },
@@ -192,7 +192,7 @@ export default function BIDashboard() {
                     <XAxis dataKey="name" tick={{ fontSize: 11 }} />
                     <YAxis tick={{ fontSize: 11 }} />
                     <Tooltip />
-                    <Bar dataKey="value" fill="#8B5CF6" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="value" fill="#4A38F2" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               )}

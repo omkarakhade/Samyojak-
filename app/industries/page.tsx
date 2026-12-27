@@ -21,15 +21,15 @@ export const metadata: Metadata = {
 }
 
 const industries = [
-  { title: 'Manufacturing', desc: 'Inventory, suppliers, projects, and invoicing for production businesses.', href: '/industries/manufacturing', icon: Factory, color: '#8B5CF6', bg: '#EDE9FE' },
+  { title: 'Manufacturing', desc: 'Inventory, suppliers, projects, and invoicing for production businesses.', href: '/industries/manufacturing', icon: Factory, color: '#4A38F2', bg: '#ECEAFE' },
   { title: 'Retail', desc: 'Point-of-sale inventory, customer tracking, and invoicing for retail operations.', href: '/industries/retail', icon: ShoppingBag, color: '#F472B6', bg: '#FCE7F3' },
   { title: 'Healthcare', desc: 'Patient-adjacent business management — billing, staff, and operations tracking.', href: '/industries/healthcare', icon: Stethoscope, color: '#34D399', bg: '#D1FAE5' },
   { title: 'Education', desc: 'Administrative and business management for schools and training institutes.', href: '/industries/education', icon: GraduationCap, color: '#FBBF24', bg: '#FEF3C7' },
-  { title: 'Services', desc: 'Clients, projects, quotations, and invoicing for service-based businesses.', href: '/industries/services', icon: Briefcase, color: '#8B5CF6', bg: '#EDE9FE' },
+  { title: 'Services', desc: 'Clients, projects, quotations, and invoicing for service-based businesses.', href: '/industries/services', icon: Briefcase, color: '#4A38F2', bg: '#ECEAFE' },
   { title: 'Construction', desc: 'Projects, materials, clients, and invoicing for construction businesses.', href: '/industries/construction', icon: HardHat, color: '#F472B6', bg: '#FCE7F3' },
   { title: 'Real Estate', desc: 'Leads, client relationships, projects, and invoicing for real estate businesses.', href: '/industries/real-estate', icon: Home, color: '#34D399', bg: '#D1FAE5' },
   { title: 'Logistics', desc: 'Customers, inventory, projects, and invoicing for logistics operations.', href: '/industries/logistics', icon: Truck, color: '#FBBF24', bg: '#FEF3C7' },
-  { title: 'Hospitality', desc: 'Staff, inventory, guest relationships, and invoicing for hospitality businesses.', href: '/industries/hospitality', icon: Hotel, color: '#8B5CF6', bg: '#EDE9FE' },
+  { title: 'Hospitality', desc: 'Staff, inventory, guest relationships, and invoicing for hospitality businesses.', href: '/industries/hospitality', icon: Hotel, color: '#4A38F2', bg: '#ECEAFE' },
   { title: 'Agencies', desc: 'Clients, projects, quotations, and recurring invoicing for agencies.', href: '/industries/agencies', icon: Users, color: '#F472B6', bg: '#FCE7F3' },
   { title: 'Finance', desc: 'Clients, invoicing, and reporting for finance and accounting businesses.', href: '/industries/finance', icon: Landmark, color: '#34D399', bg: '#D1FAE5' },
 ]

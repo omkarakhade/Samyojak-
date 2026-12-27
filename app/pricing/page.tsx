@@ -38,7 +38,7 @@ export default function Pricing() {
       name: 'CRM Starter',
       emoji: '🚀',
       price: prices.crm,
-      color: '#8B5CF6',
+      color: '#4A38F2',
       popular: false,
       desc: 'Perfect for solo founders and small sales teams',
       features: [
@@ -112,9 +112,9 @@ export default function Pricing() {
   // Monthly / Yearly: now shows 14-day free trial, matching the homepage promise
   const bonusLabel = '✨ 14-day free trial'
 
-  const bonusBg = '#EDE9FE'
+  const bonusBg = '#ECEAFE'
   const bonusColorLight = '#5B21B6'
-  const bonusBgLight = '#EDE9FE'
+  const bonusBgLight = '#ECEAFE'
 
   const ctaLabel = billing === 'weekly' ? 'Start Trial' : 'Start 14-Day Trial'
 
@@ -127,14 +127,14 @@ export default function Pricing() {
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
             <div className="w-10 h-10 rounded-xl flex items-center justify-center text-white font-black text-lg"
-              style={{ background: '#8B5CF6', border: '2px solid #1E293B', boxShadow: '3px 3px 0px #1E293B' }}>
+              style={{ background: '#4A38F2', border: '2px solid #1E293B', boxShadow: '3px 3px 0px #1E293B' }}>
               S
             </div>
             <span className="font-black text-xl" style={{ fontFamily: 'Outfit', color: '#1E293B' }}>Samyojak</span>
           </Link>
           <div className="hidden md:flex items-center gap-6">
             <Link href="/features" className="text-sm font-medium hover:text-violet-600 transition-colors" style={{ color: '#64748B' }}>Features</Link>
-            <Link href="/pricing" className="text-sm font-medium" style={{ color: '#8B5CF6' }}>Pricing</Link>
+            <Link href="/pricing" className="text-sm font-medium" style={{ color: '#4A38F2' }}>Pricing</Link>
             <Link href="/about" className="text-sm font-medium hover:text-violet-600 transition-colors" style={{ color: '#64748B' }}>About</Link>
             <Link href="/contact" className="text-sm font-medium hover:text-violet-600 transition-colors" style={{ color: '#64748B' }}>Contact</Link>
           </div>
@@ -148,7 +148,7 @@ export default function Pricing() {
           <h1 className="text-5xl font-black mb-4" style={{ fontFamily: 'Outfit', color: '#1E293B' }}>
             Simple pricing.
             <br />
-            <span style={{ color: '#8B5CF6' }}>No surprises.</span>
+            <span style={{ color: '#4A38F2' }}>No surprises.</span>
           </h1>
           <p className="text-lg mb-8" style={{ color: '#64748B' }}>
             No per-user fees. No annual lock-in. Cancel anytime. Every plan starts with a 14-day free trial. Weekly plans are for tight budgets —
@@ -156,7 +156,7 @@ export default function Pricing() {
           </p>
 
           <div className="inline-block px-4 py-2 rounded-full text-sm font-semibold mb-6"
-            style={{ background: '#EDE9FE', color: '#8B5CF6' }}>
+            style={{ background: '#ECEAFE', color: '#4A38F2' }}>
             {REGION_LABELS[region]} — auto-detected from your timezone
           </div>
 
@@ -177,7 +177,7 @@ export default function Pricing() {
 
           {/* NEW — dynamic offer banner beneath billing toggle, matches homepage pattern */}
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full mt-4 text-xs font-black"
-            style={{ background: billing === 'weekly' ? '#D1FAE5' : '#EDE9FE', border: '2px solid #1E293B' }}>
+            style={{ background: billing === 'weekly' ? '#D1FAE5' : '#ECEAFE', border: '2px solid #1E293B' }}>
             {billing === 'weekly' ? '✨ 14-Day Free Trial — Weekly plans for tight budgets' : '✨ 14-Day Free Trial — No Card Required'}
           </div>
         </div>
@@ -192,7 +192,7 @@ export default function Pricing() {
               <div key={plan.name}
                 className="relative rounded-2xl p-6 flex flex-col"
                 style={{
-                  background: plan.popular ? '#8B5CF6' : 'white',
+                  background: plan.popular ? '#4A38F2' : 'white',
                   border: '2px solid #1E293B',
                   boxShadow: plan.popular ? '8px 8px 0px #FBBF24' : '6px 6px 0px #E2E8F0',
                   transform: plan.popular ? 'scale(1.03)' : 'scale(1)',
@@ -260,7 +260,7 @@ export default function Pricing() {
                   className="block w-full py-3 rounded-full text-sm font-bold text-center mt-auto hover:opacity-90 transition-opacity"
                   style={{
                     background: plan.popular ? 'white' : '#1E293B',
-                    color: plan.popular ? '#8B5CF6' : 'white',
+                    color: plan.popular ? '#4A38F2' : 'white',
                     border: '2px solid #1E293B',
                   }}>
                   {ctaLabel}

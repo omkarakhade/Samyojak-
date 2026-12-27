@@ -67,8 +67,8 @@ export default function HowDoesErpWorkPage() {
 
       <section className="px-6 pb-16">
         <div className="max-w-3xl mx-auto flex flex-wrap gap-3">
-          <Link href="/learn/what-is-erp" className="text-sm font-bold hover:underline" style={{ color: '#8B5CF6' }}>What is ERP? →</Link>
-          <Link href="/features/business-intelligence" className="text-sm font-bold hover:underline" style={{ color: '#8B5CF6' }}>See BI dashboard features →</Link>
+          <Link href="/learn/what-is-erp" className="text-sm font-bold hover:underline" style={{ color: '#4A38F2' }}>What is ERP? →</Link>
+          <Link href="/features/business-intelligence" className="text-sm font-bold hover:underline" style={{ color: '#4A38F2' }}>See BI dashboard features →</Link>
         </div>
       </section>
 

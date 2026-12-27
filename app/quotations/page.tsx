@@ -67,12 +67,12 @@ export default function Quotations() {
         <style>
           body { font-family: Arial, sans-serif; padding: 40px; color: #1E293B; }
           .header { display: flex; justify-content: space-between; margin-bottom: 40px; }
-          .logo { font-size: 24px; font-weight: 900; color: #8B5CF6; }
-          .title { font-size: 32px; font-weight: 900; color: #8B5CF6; }
+          .logo { font-size: 24px; font-weight: 900; color: #4A38F2; }
+          .title { font-size: 32px; font-weight: 900; color: #4A38F2; }
           table { width: 100%; border-collapse: collapse; margin: 20px 0; }
-          th { background: #8B5CF6; color: white; padding: 10px; text-align: left; }
+          th { background: #4A38F2; color: white; padding: 10px; text-align: left; }
           td { padding: 10px; border-bottom: 1px solid #E2E8F0; }
-          .total-row { font-weight: bold; background: #EDE9FE; }
+          .total-row { font-weight: bold; background: #ECEAFE; }
           .footer { margin-top: 40px; color: #64748B; font-size: 12px; }
         </style>
       </head>

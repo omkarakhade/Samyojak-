@@ -40,8 +40,8 @@ function PaymentSuccessContent() {
           <p className="mb-2" style={{ color: '#64748B', fontFamily: 'Plus Jakarta Sans' }}>
             Welcome to Samyojak!
           </p>
-          <div className="px-4 py-2 rounded-xl mb-3" style={{ background: '#EDE9FE', border: '2px solid #8B5CF6' }}>
-            <p className="font-black text-lg" style={{ color: '#8B5CF6', fontFamily: 'Outfit' }}>
+          <div className="px-4 py-2 rounded-xl mb-3" style={{ background: '#ECEAFE', border: '2px solid #4A38F2' }}>
+            <p className="font-black text-lg" style={{ color: '#4A38F2', fontFamily: 'Outfit' }}>
               ✅ {plan} Plan Activated
             </p>
           </div>

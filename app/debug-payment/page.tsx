@@ -52,7 +52,7 @@ export default function DebugPayment() {
             onClick={testEnvVars}
             disabled={loading}
             className="w-full p-4 rounded-xl text-white font-bold"
-            style={{ background: '#8B5CF6' }}
+            style={{ background: '#4A38F2' }}
           >
             1. Check Environment Variables
           </button>

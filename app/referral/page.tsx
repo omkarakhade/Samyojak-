@@ -54,7 +54,7 @@ export default function Referral() {
         {/* How It Works */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {[
-            { icon: Share2, title: 'Share Your Link', desc: 'Share your unique referral link with anyone', color: '#8B5CF6', bg: '#EDE9FE', step: '1' },
+            { icon: Share2, title: 'Share Your Link', desc: 'Share your unique referral link with anyone', color: '#4A38F2', bg: '#ECEAFE', step: '1' },
             { icon: Users, title: 'They Sign Up', desc: 'Your referral signs up and subscribes to any plan', color: '#F472B6', bg: '#FCE7F3', step: '2' },
             { icon: DollarSign, title: 'You Earn 30%', desc: 'Get 30% commission on their first payment', color: '#34D399', bg: '#D1FAE5', step: '3' },
           ].map(item => (
@@ -78,7 +78,7 @@ export default function Referral() {
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {[
-              { plan: 'Any Weekly Plan', commission: '30%', example: 'Earn $1.50-$6.60 per referral', color: '#8B5CF6' },
+              { plan: 'Any Weekly Plan', commission: '30%', example: 'Earn $1.50-$6.60 per referral', color: '#4A38F2' },
               { plan: 'Any Monthly Plan', commission: '30%', example: 'Earn $4.50-$23.70 per referral', color: '#F472B6' },
               { plan: 'Any Yearly Plan', commission: '30%', example: 'Earn $43-$227 per referral', color: '#34D399' },
             ].map(item => (
@@ -100,13 +100,13 @@ export default function Referral() {
             🔗 Your Referral Link
           </h2>
           <div className="flex items-center gap-3 p-4 rounded-xl mb-4" style={{ background: '#F8FAFC', border: '2px solid #E2E8F0' }}>
-            <code className="flex-1 text-sm truncate" style={{ color: '#8B5CF6', fontFamily: 'monospace' }}>
+            <code className="flex-1 text-sm truncate" style={{ color: '#4A38F2', fontFamily: 'monospace' }}>
               {referralLink}
             </code>
             <button
               onClick={copyLink}
               className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition-all"
-              style={{ background: copied ? '#34D399' : '#8B5CF6', color: 'white', border: '2px solid #1E293B', boxShadow: '3px 3px 0px #1E293B' }}
+              style={{ background: copied ? '#34D399' : '#4A38F2', color: 'white', border: '2px solid #1E293B', boxShadow: '3px 3px 0px #1E293B' }}
             >
               {copied ? <Check size={16} /> : <Copy size={16} />}
               {copied ? 'Copied!' : 'Copy'}
@@ -115,7 +115,7 @@ export default function Referral() {
 
           <div className="flex items-center gap-2 mb-3">
             <span className="text-sm font-semibold" style={{ color: '#64748B' }}>Your code:</span>
-            <span className="px-3 py-1 rounded-full text-sm font-black" style={{ background: '#EDE9FE', color: '#8B5CF6', border: '2px solid #8B5CF6' }}>
+            <span className="px-3 py-1 rounded-full text-sm font-black" style={{ background: '#ECEAFE', color: '#4A38F2', border: '2px solid #4A38F2' }}>
               {referralCode}
             </span>
           </div>
@@ -148,7 +148,7 @@ export default function Referral() {
         {/* Stats */}
         <div className="grid grid-cols-3 gap-4">
           {[
-            { label: 'Total Referrals', value: stats.referrals, icon: Users, color: '#8B5CF6' },
+            { label: 'Total Referrals', value: stats.referrals, icon: Users, color: '#4A38F2' },
             { label: 'Total Earned', value: `$${stats.earned}`, icon: DollarSign, color: '#34D399' },
             { label: 'Pending Payout', value: `$${stats.pending}`, icon: Gift, color: '#FBBF24' },
           ].map(s => (

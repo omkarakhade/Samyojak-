@@ -29,8 +29,8 @@ const MODULES = [
   {
     icon: BarChart3,
     title: 'Books and Accounting',
-    color: '#8B5CF6',
-    bg: '#EDE9FE',
+    color: '#4A38F2',
+    bg: '#ECEAFE',
     badge: '🆕 New',
     desc: 'Your books are written as you work. Ask for the numbers an accountant would ask for.',
     features: [
@@ -95,8 +95,8 @@ const MODULES = [
   {
     icon: RefreshCw,
     title: 'Orders, Purchasing and Repeat Billing',
-    color: '#8B5CF6',
-    bg: '#EDE9FE',
+    color: '#4A38F2',
+    bg: '#ECEAFE',
     badge: '🆕 New',
     desc: 'The whole path from a quote to money in the bank.',
     features: [
@@ -126,8 +126,8 @@ const MODULES = [
   {
     icon: Users,
     title: 'CRM with AI Lead Scoring',
-    color: '#8B5CF6',
-    bg: '#EDE9FE',
+    color: '#4A38F2',
+    bg: '#ECEAFE',
     badge: null,
     desc: 'Manage your entire sales pipeline with AI-powered lead scoring, follow-up reminders, and status tracking.',
     features: [
@@ -228,8 +228,8 @@ const MODULES = [
   {
     icon: UserPlus,
     title: 'Recruiting Tracker',
-    color: '#8B5CF6',
-    bg: '#EDE9FE',
+    color: '#4A38F2',
+    bg: '#ECEAFE',
     badge: '🆕 New',
     desc: 'Track job candidates through every stage of your hiring pipeline from Applied to Hired.',
     features: [
@@ -261,8 +261,8 @@ const MODULES = [
   {
     icon: BarChart3,
     title: 'BI Dashboard + Charts',
-    color: '#8B5CF6',
-    bg: '#EDE9FE',
+    color: '#4A38F2',
+    bg: '#ECEAFE',
     badge: '🆕 New',
     desc: 'Live business intelligence charts across all modules. Revenue trends, pipeline health, payroll overview.',
     features: [
@@ -336,13 +336,13 @@ export default function FeaturesClient() {
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
             <div className="w-10 h-10 rounded-xl flex items-center justify-center text-white font-black text-lg"
-              style={{ background: '#8B5CF6', border: '2px solid #1E293B', boxShadow: '3px 3px 0px #1E293B' }}>
+              style={{ background: '#4A38F2', border: '2px solid #1E293B', boxShadow: '3px 3px 0px #1E293B' }}>
               S
             </div>
             <span className="font-black text-xl" style={{ fontFamily: 'Outfit', color: '#1E293B' }}>Samyojak</span>
           </Link>
           <div className="hidden md:flex items-center gap-6">
-            <Link href="/features" className="text-sm font-medium" style={{ color: '#8B5CF6' }}>Features</Link>
+            <Link href="/features" className="text-sm font-medium" style={{ color: '#4A38F2' }}>Features</Link>
             {[['Pricing', '/pricing'], ['About', '/about'], ['Contact', '/contact']].map(([l, h]) => (
               <Link key={h} href={h}
                 className="text-sm font-medium hover:text-violet-600 transition-colors"
@@ -351,7 +351,7 @@ export default function FeaturesClient() {
           </div>
           <Link href="/signup"
             className="px-5 py-2 rounded-full text-sm font-black text-white transition-all hover:opacity-90"
-            style={{ background: '#8B5CF6', border: '2px solid #1E293B', boxShadow: '3px 3px 0px #1E293B' }}>
+            style={{ background: '#4A38F2', border: '2px solid #1E293B', boxShadow: '3px 3px 0px #1E293B' }}>
             Start Trial
           </Link>
         </div>
@@ -361,13 +361,13 @@ export default function FeaturesClient() {
       <section className="px-6 py-20 text-center">
         <div className="max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6 text-sm font-semibold"
-            style={{ background: '#EDE9FE', border: '2px solid #8B5CF6', color: '#8B5CF6' }}>
+            style={{ background: '#ECEAFE', border: '2px solid #4A38F2', color: '#4A38F2' }}>
             <Zap size={14} /> Always growing: books, stock, manufacturing and payroll are new
           </div>
           <h1 className="text-5xl font-black mb-6" style={{ fontFamily: 'Outfit', color: '#1E293B' }}>
             Everything your business
             <br />
-            <span style={{ color: '#8B5CF6' }}>needs to grow</span>
+            <span style={{ color: '#4A38F2' }}>needs to grow</span>
           </h1>
           <p className="text-lg" style={{ color: '#64748B' }}>
             CRM, invoicing, books, stock across warehouses, manufacturing, payroll, projects and reports, all in one workspace that adjusts to how you already work.
@@ -380,10 +380,10 @@ export default function FeaturesClient() {
         <div className="max-w-6xl mx-auto">
           <div className="p-6 rounded-2xl mb-10"
             style={{ background: '#0F172A', border: '2px solid #334155' }}>
-            <p className="text-sm font-black mb-4" style={{ color: '#8B5CF6' }}>🆕 JUST ADDED</p>
+            <p className="text-sm font-black mb-4" style={{ color: '#4A38F2' }}>🆕 JUST ADDED</p>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {[
-                { icon: BarChart3, title: 'Books and balance sheet', desc: 'Made automatically as you work', color: '#8B5CF6' },
+                { icon: BarChart3, title: 'Books and balance sheet', desc: 'Made automatically as you work', color: '#4A38F2' },
                 { icon: TrendingUp, title: 'Manufacturing', desc: 'Parts used, finished goods added', color: '#34D399' },
                 { icon: Package, title: 'Warehouses', desc: 'Stock in more than one place', color: '#F472B6' },
                 { icon: UserCheck, title: 'Payroll and attendance', desc: 'Leave, claims and a payroll run', color: '#FBBF24' },
@@ -460,7 +460,7 @@ export default function FeaturesClient() {
       {/* SECURITY */}
       <section className="px-6 py-16" style={{ background: '#F8FAFC' }}>
         <div className="max-w-4xl mx-auto text-center">
-          <Shield size={40} className="mx-auto mb-4" style={{ color: '#8B5CF6' }} />
+          <Shield size={40} className="mx-auto mb-4" style={{ color: '#4A38F2' }} />
           <h2 className="text-3xl font-black mb-8" style={{ fontFamily: 'Outfit', color: '#1E293B' }}>
             Enterprise-grade security
           </h2>
@@ -493,7 +493,7 @@ export default function FeaturesClient() {
         </p>
         <Link href="/signup"
           className="px-10 py-5 text-xl rounded-full font-black text-white inline-flex items-center gap-2 hover:opacity-90 transition-opacity"
-          style={{ background: '#8B5CF6', border: '2px solid white', boxShadow: '4px 4px 0px rgba(255,255,255,0.3)' }}>
+          style={{ background: '#4A38F2', border: '2px solid white', boxShadow: '4px 4px 0px rgba(255,255,255,0.3)' }}>
           Start Trial <ArrowRight size={20} />
         </Link>
       </section>

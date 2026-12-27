@@ -186,8 +186,8 @@ export default function AdminPanel() {
               onClick={() => setActiveTab(tab.id as Tab)}
               className="px-4 py-2.5 text-sm font-bold border-b-2 transition-colors whitespace-nowrap"
               style={{
-                borderColor: activeTab === tab.id ? '#8B5CF6' : 'transparent',
-                color: activeTab === tab.id ? '#8B5CF6' : '#64748B',
+                borderColor: activeTab === tab.id ? '#4A38F2' : 'transparent',
+                color: activeTab === tab.id ? '#4A38F2' : '#64748B',
               }}>
               {tab.label}
             </button>
@@ -199,7 +199,7 @@ export default function AdminPanel() {
           <div className="space-y-5">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {[
-                { label: 'Total Users', value: stats.totalUsers || users.length || '—', color: '#8B5CF6', bg: '#EDE9FE', icon: Users },
+                { label: 'Total Users', value: stats.totalUsers || users.length || '—', color: '#4A38F2', bg: '#ECEAFE', icon: Users },
                 { label: 'Admin Email', value: 'Active', color: '#34D399', bg: '#D1FAE5', icon: UserCheck },
                 { label: 'Demo Links', value: generatedLinks.length, color: '#FBBF24', bg: '#FEF3C7', icon: Key },
                 { label: 'System Status', value: '✅ Live', color: '#34D399', bg: '#D1FAE5', icon: Globe },
@@ -227,7 +227,7 @@ export default function AdminPanel() {
                 </h3>
                 <div className="space-y-2">
                   {[
-                    { label: 'Generate Demo Link', action: () => setActiveTab('demo-links'), color: '#8B5CF6', emoji: '🔗' },
+                    { label: 'Generate Demo Link', action: () => setActiveTab('demo-links'), color: '#4A38F2', emoji: '🔗' },
                     { label: 'View All Users', action: () => setActiveTab('users'), color: '#34D399', emoji: '👥' },
                     { label: 'View System Status', action: () => setActiveTab('system'), color: '#F472B6', emoji: '⚙️' },
                   ].map(a => (
@@ -374,8 +374,8 @@ export default function AdminPanel() {
                         <td className="p-4">
                           <span className="px-2 py-1 rounded-full text-xs font-bold"
                             style={{
-                              background: u.user_metadata?.plan ? '#EDE9FE' : '#F1F5F9',
-                              color: u.user_metadata?.plan ? '#8B5CF6' : '#64748B',
+                              background: u.user_metadata?.plan ? '#ECEAFE' : '#F1F5F9',
+                              color: u.user_metadata?.plan ? '#4A38F2' : '#64748B',
                             }}>
                             {u.user_metadata?.plan || 'No Plan'}{u.subscription_status ? ' · ' + (u.subscription_status === 'active' ? 'Paid' : u.subscription_status) : ''}
                           </span>
@@ -419,9 +419,9 @@ export default function AdminPanel() {
         {activeTab === 'demo-links' && (
           <div className="space-y-5">
             <div className="bg-white dark:bg-[#1a2740] rounded-2xl p-6"
-              style={{ border: '2px solid #8B5CF6', boxShadow: '6px 6px 0px #8B5CF6' }}>
+              style={{ border: '2px solid #4A38F2', boxShadow: '6px 6px 0px #4A38F2' }}>
               <div className="flex items-center gap-2 mb-5">
-                <Key size={20} style={{ color: '#8B5CF6' }} />
+                <Key size={20} style={{ color: '#4A38F2' }} />
                 <h3 className="font-black text-lg dark:text-white" style={{ fontFamily: 'Outfit' }}>
                   Demo Link Generator
                 </h3>
@@ -438,9 +438,9 @@ export default function AdminPanel() {
                     onClick={() => { setDemoToken(token); setCustomToken('') }}
                     className="px-3 py-1.5 rounded-full text-xs font-bold transition-all hover:opacity-80"
                     style={{
-                      background: demoToken === token && !customToken ? '#8B5CF6' : '#EDE9FE',
-                      color: demoToken === token && !customToken ? 'white' : '#8B5CF6',
-                      border: `2px solid ${demoToken === token && !customToken ? '#8B5CF6' : '#C4B5FD'}`,
+                      background: demoToken === token && !customToken ? '#4A38F2' : '#ECEAFE',
+                      color: demoToken === token && !customToken ? 'white' : '#4A38F2',
+                      border: `2px solid ${demoToken === token && !customToken ? '#4A38F2' : '#C9C2FF'}`,
                     }}>
                     {token}
                   </button>
@@ -494,7 +494,7 @@ export default function AdminPanel() {
                 <button
                   onClick={() => copyLink(demoToken || 'samyojak2025')}
                   className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-black text-white hover:opacity-90 transition-all"
-                  style={{ background: copied ? '#34D399' : '#8B5CF6' }}>
+                  style={{ background: copied ? '#34D399' : '#4A38F2' }}>
                   {copied ? <Check size={16} /> : <Copy size={16} />}
                   {copied ? 'Copied!' : 'Copy Link'}
                 </button>
@@ -552,7 +552,7 @@ export default function AdminPanel() {
             )}
 
             {/* How it works */}
-            <div className="p-4 rounded-2xl" style={{ background: '#EDE9FE', border: '1.5px solid #8B5CF6' }}>
+            <div className="p-4 rounded-2xl" style={{ background: '#ECEAFE', border: '1.5px solid #4A38F2' }}>
               <h4 className="font-black text-sm mb-2" style={{ fontFamily: 'Outfit', color: '#1E293B' }}>
                 How demo links work
               </h4>
@@ -566,7 +566,7 @@ export default function AdminPanel() {
                   'Each token = one shareable link = one audience segment',
                 ].map(s => (
                   <p key={s} className="text-xs flex items-start gap-1.5" style={{ color: '#64748B' }}>
-                    <span style={{ color: '#8B5CF6' }}>→</span> {s}
+                    <span style={{ color: '#4A38F2' }}>→</span> {s}
                   </p>
                 ))}
               </div>

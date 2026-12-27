@@ -553,7 +553,7 @@ export default function Counter() {
                   <div className="flex justify-between"><span>Subtotal</span><span>{subtotal.toLocaleString()}</span></div>
                   {disc > 0 && <div className="flex justify-between"><span>Discount</span><span>-{disc.toLocaleString()}</span></div>}
                   {tax > 0 && <div className="flex justify-between"><span>Tax ({rate}%)</span><span>{tax.toLocaleString()}</span></div>}
-                  <div className="flex justify-between font-black text-lg"><span>Total</span><span style={{ color: '#8B5CF6' }}>{total.toLocaleString()}</span></div>
+                  <div className="flex justify-between font-black text-lg"><span>Total</span><span style={{ color: '#4A38F2' }}>{total.toLocaleString()}</span></div>
                 </div>
                 <label className="block"><span className="block text-xs text-gray-500 mb-1">Order from</span>
                   <select value={channel} onChange={e => setChannel(e.target.value)} className={inputCls}>

@@ -18,11 +18,11 @@ export const metadata: Metadata = {
 }
 
 const resources = [
-  { title: 'Invoice Template', desc: 'What to include on a professional, tax-compliant invoice.', href: '/resources/invoice-template', icon: FileText, color: '#8B5CF6', bg: '#EDE9FE' },
+  { title: 'Invoice Template', desc: 'What to include on a professional, tax-compliant invoice.', href: '/resources/invoice-template', icon: FileText, color: '#4A38F2', bg: '#ECEAFE' },
   { title: 'CRM Template', desc: 'A starting structure for tracking leads and customer relationships.', href: '/resources/crm-template', icon: Users, color: '#F472B6', bg: '#FCE7F3' },
   { title: 'Inventory Template', desc: 'A starting structure for tracking stock and reorder levels.', href: '/resources/inventory-template', icon: Package, color: '#34D399', bg: '#D1FAE5' },
   { title: 'Lead Tracker', desc: 'A simple framework for tracking and prioritizing leads.', href: '/resources/lead-tracker', icon: TrendingUp, color: '#FBBF24', bg: '#FEF3C7' },
-  { title: 'Project Management Template', desc: 'A starting structure for tracking projects and deadlines.', href: '/resources/project-management-template', icon: FolderKanban, color: '#8B5CF6', bg: '#EDE9FE' },
+  { title: 'Project Management Template', desc: 'A starting structure for tracking projects and deadlines.', href: '/resources/project-management-template', icon: FolderKanban, color: '#4A38F2', bg: '#ECEAFE' },
   { title: 'ERP Checklist', desc: 'A checklist for evaluating ERP software before you commit.', href: '/resources/erp-checklist', icon: CheckSquare, color: '#F472B6', bg: '#FCE7F3' },
   { title: 'Business Management Checklist', desc: 'A checklist for auditing your current business operations.', href: '/resources/business-management-checklist', icon: ClipboardList, color: '#34D399', bg: '#D1FAE5' },
 ]

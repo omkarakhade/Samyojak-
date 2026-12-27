@@ -19,12 +19,12 @@ const VALID_TOKENS = [
 ]
 
 const DEMO_STATS = [
-  { label: 'Leads', value: '248', sub: '12 converted', icon: Users, color: '#8B5CF6', bg: '#EDE9FE' },
+  { label: 'Leads', value: '248', sub: '12 converted', icon: Users, color: '#4A38F2', bg: '#ECEAFE' },
   { label: 'Quotations', value: '34', sub: '₹8.2L quoted', icon: FileCheck, color: '#34D399', bg: '#D1FAE5' },
   { label: 'Invoices', value: '189', sub: '₹4.6L paid', icon: FileText, color: '#F472B6', bg: '#FCE7F3' },
   { label: 'Products', value: '91', sub: '6 low stock', icon: Package, color: '#FBBF24', bg: '#FEF3C7' },
   { label: 'Employees', value: '14', sub: '₹2.1L/month', icon: UserCheck, color: '#34D399', bg: '#D1FAE5' },
-  { label: 'Candidates', value: '23', sub: '4 in interview', icon: UserPlus, color: '#8B5CF6', bg: '#EDE9FE' },
+  { label: 'Candidates', value: '23', sub: '4 in interview', icon: UserPlus, color: '#4A38F2', bg: '#ECEAFE' },
   { label: 'Projects', value: '17', sub: '3 overdue', icon: FolderOpen, color: '#F472B6', bg: '#FCE7F3' },
   { label: 'BI Charts', value: '↗', sub: 'live analytics', icon: BarChart3, color: '#FBBF24', bg: '#FEF3C7' },
 ]
@@ -111,12 +111,12 @@ function DemoContent() {
         <div className="flex gap-3 justify-center flex-wrap">
           <Link href="/"
             className="px-6 py-3 rounded-xl text-sm font-bold hover:opacity-80 transition-opacity"
-            style={{ background: '#EDE9FE', color: '#8B5CF6' }}>
+            style={{ background: '#ECEAFE', color: '#4A38F2' }}>
             Visit Website
           </Link>
           <Link href="/signup"
             className="px-6 py-3 rounded-full text-sm font-black text-white hover:opacity-90 transition-opacity"
-            style={{ background: '#8B5CF6', border: '2px solid #1E293B', boxShadow: '3px 3px 0px #1E293B' }}>
+            style={{ background: '#4A38F2', border: '2px solid #1E293B', boxShadow: '3px 3px 0px #1E293B' }}>
             Start Free Trial
           </Link>
         </div>
@@ -129,7 +129,7 @@ function DemoContent() {
 
       {/* Demo banner */}
       <div className="sticky top-0 z-50 px-4 py-2.5 flex items-center justify-between"
-        style={{ background: '#8B5CF6' }}>
+        style={{ background: '#4A38F2' }}>
         <div className="flex items-center gap-2">
           <span className="text-white text-xs font-black">👀 DEMO MODE</span>
           <span className="text-white/70 text-xs hidden md:inline">
@@ -138,7 +138,7 @@ function DemoContent() {
         </div>
         <Link href="/signup"
           className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-black transition-all hover:opacity-90"
-          style={{ background: 'white', color: '#8B5CF6' }}>
+          style={{ background: 'white', color: '#4A38F2' }}>
           Start Trial <ArrowRight size={12} />
         </Link>
       </div>
@@ -148,7 +148,7 @@ function DemoContent() {
         <div className="max-w-4xl mx-auto">
           <div className="flex items-center gap-3 mb-4">
             <div className="w-10 h-10 rounded-xl flex items-center justify-center text-white font-black"
-              style={{ background: '#8B5CF6', border: '2px solid rgba(139,92,246,0.5)' }}>
+              style={{ background: '#4A38F2', border: '2px solid rgba(74,56,242,0.5)' }}>
               S
             </div>
             <span className="font-black text-xl text-white" style={{ fontFamily: 'Outfit' }}>Samyojak</span>
@@ -190,11 +190,11 @@ function DemoContent() {
 
         {/* AI Demo */}
         <div className="rounded-2xl overflow-hidden"
-          style={{ background: '#0F172A', border: '2px solid #334155', boxShadow: '6px 6px 0px #8B5CF6' }}>
+          style={{ background: '#0F172A', border: '2px solid #334155', boxShadow: '6px 6px 0px #4A38F2' }}>
           <div className="p-5">
             <div className="flex items-center gap-3 mb-4">
               <div className="w-10 h-10 rounded-xl flex items-center justify-center"
-                style={{ background: '#8B5CF6' }}>
+                style={{ background: '#4A38F2' }}>
                 <Brain size={20} className="text-white" />
               </div>
               <div>
@@ -207,7 +207,7 @@ function DemoContent() {
 
             {(aiMessage || aiLoading) && (
               <div className="mb-4 p-3 rounded-xl text-sm leading-relaxed"
-                style={{ background: 'rgba(139,92,246,0.15)', color: '#E9D5FF', border: '1px solid rgba(139,92,246,0.3)' }}>
+                style={{ background: 'rgba(74,56,242,0.15)', color: '#E9D5FF', border: '1px solid rgba(74,56,242,0.3)' }}>
                 {aiLoading ? (
                   <div className="flex items-center gap-2">
                     {[0, 150, 300].map(d => (
@@ -236,7 +236,7 @@ function DemoContent() {
                 onClick={askDemoAI}
                 disabled={!aiInput.trim() || aiLoading}
                 className="px-4 py-2 rounded-xl text-white font-bold text-sm disabled:opacity-40 transition-opacity"
-                style={{ background: '#8B5CF6' }}>
+                style={{ background: '#4A38F2' }}>
                 <Send size={16} />
               </button>
             </div>
@@ -247,9 +247,9 @@ function DemoContent() {
                   onClick={() => { setAiInput(q); setTimeout(() => askDemoAI(), 50) }}
                   className="px-2 py-1 rounded-full text-xs font-medium hover:opacity-80 transition-opacity"
                   style={{
-                    background: 'rgba(139,92,246,0.2)',
-                    color: '#C4B5FD',
-                    border: '1px solid rgba(139,92,246,0.3)',
+                    background: 'rgba(74,56,242,0.2)',
+                    color: '#C9C2FF',
+                    border: '1px solid rgba(74,56,242,0.3)',
                   }}>
                   {q}
                 </button>
@@ -304,7 +304,7 @@ function DemoContent() {
 
         {/* CTA */}
         <div className="text-center py-8 px-6 rounded-2xl"
-          style={{ background: '#8B5CF6', border: '2px solid #1E293B', boxShadow: '6px 6px 0px #1E293B' }}>
+          style={{ background: '#4A38F2', border: '2px solid #1E293B', boxShadow: '6px 6px 0px #1E293B' }}>
           <h2 className="text-2xl font-black text-white mb-2" style={{ fontFamily: 'Outfit' }}>
             Ready to start with your own data?
           </h2>
@@ -316,7 +316,7 @@ function DemoContent() {
               className="px-8 py-3 rounded-full text-sm font-black inline-flex items-center gap-2 hover:opacity-90 transition-opacity"
               style={{
                 background: 'white',
-                color: '#8B5CF6',
+                color: '#4A38F2',
                 border: '2px solid #1E293B',
                 boxShadow: '3px 3px 0px #1E293B',
               }}>
@@ -334,7 +334,7 @@ function DemoContent() {
 
       <style jsx global>{`
         .candy-btn {
-          background: #8B5CF6;
+          background: #4A38F2;
           color: white;
           border: 2px solid #1E293B;
           box-shadow: 4px 4px 0px #1E293B;

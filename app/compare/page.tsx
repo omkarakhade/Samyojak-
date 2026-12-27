@@ -22,8 +22,8 @@ const comparisons = [
     title: 'Samyojak vs Odoo',
     desc: 'How Samyojak\'s adaptive setup compares to Odoo\'s traditional module-based ERP.',
     href: '/compare/samyojak-vs-odoo',
-    color: '#8B5CF6',
-    bg: '#EDE9FE',
+    color: '#4A38F2',
+    bg: '#ECEAFE',
   },
   {
     title: 'Samyojak vs Zoho',

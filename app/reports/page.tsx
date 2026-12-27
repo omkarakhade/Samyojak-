@@ -146,8 +146,8 @@ export default function Reports() {
               onClick={() => setActiveTab(tab.id as any)}
               className="px-4 py-2.5 text-sm font-bold border-b-2 transition-colors whitespace-nowrap"
               style={{
-                borderColor: activeTab === tab.id ? '#8B5CF6' : 'transparent',
-                color: activeTab === tab.id ? '#8B5CF6' : '#64748B',
+                borderColor: activeTab === tab.id ? '#4A38F2' : 'transparent',
+                color: activeTab === tab.id ? '#4A38F2' : '#64748B',
               }}>
               {tab.label}
             </button>
@@ -165,7 +165,7 @@ export default function Reports() {
               <div className="space-y-4">
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                   {[
-                    { label: 'Total Leads', value: totalLeads, icon: Users, color: '#8B5CF6', bg: '#EDE9FE' },
+                    { label: 'Total Leads', value: totalLeads, icon: Users, color: '#4A38F2', bg: '#ECEAFE' },
                     { label: 'Revenue Collected', value: `₹${totalRevenue.toLocaleString()}`, icon: TrendingUp, color: '#34D399', bg: '#D1FAE5' },
                     { label: 'Total Products', value: totalProducts, icon: Package, color: '#FBBF24', bg: '#FEF3C7' },
                     { label: 'Team Members', value: totalEmployees, icon: UserCheck, color: '#F472B6', bg: '#FCE7F3' },

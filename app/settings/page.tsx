@@ -127,8 +127,8 @@ export default function Settings() {
               onClick={() => { setActiveTab(tab.id as any); setSuccess(''); setError('') }}
               className="flex items-center gap-2 px-4 py-2.5 text-sm font-bold border-b-2 transition-colors whitespace-nowrap"
               style={{
-                borderColor: activeTab === tab.id ? '#8B5CF6' : 'transparent',
-                color: activeTab === tab.id ? '#8B5CF6' : '#64748B',
+                borderColor: activeTab === tab.id ? '#4A38F2' : 'transparent',
+                color: activeTab === tab.id ? '#4A38F2' : '#64748B',
               }}>
               <tab.icon size={15} />
               {tab.label}
@@ -194,10 +194,10 @@ export default function Settings() {
             {/* Onboarding reset — prominent */}
             <div className="mt-4 pt-4 border-t border-gray-100 dark:border-white/10">
               <div className="p-4 rounded-2xl"
-                style={{ background: '#EDE9FE', border: '2px solid #8B5CF6' }}>
+                style={{ background: '#ECEAFE', border: '2px solid #4A38F2' }}>
                 <div className="flex items-start gap-3">
                   <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
-                    style={{ background: '#8B5CF6' }}>
+                    style={{ background: '#4A38F2' }}>
                     <BookOpen size={20} className="text-white" />
                   </div>
                   <div className="flex-1">
@@ -210,7 +210,7 @@ export default function Settings() {
                     </p>
                     <button onClick={resetOnboarding}
                       className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold text-white hover:opacity-90 transition-opacity"
-                      style={{ background: '#8B5CF6' }}>
+                      style={{ background: '#4A38F2' }}>
                       <RefreshCw size={15} /> Restart Onboarding Tour
                     </button>
                   </div>
@@ -241,7 +241,7 @@ export default function Settings() {
                   <p className="text-xs text-gray-400 mt-0.5">{n.desc}</p>
                 </div>
                 <div className="w-10 h-6 rounded-full flex-shrink-0 cursor-pointer relative"
-                  style={{ background: '#8B5CF6' }}>
+                  style={{ background: '#4A38F2' }}>
                   <div className="w-4 h-4 bg-white rounded-full absolute top-1 right-1 shadow-sm" />
                 </div>
               </div>
@@ -288,15 +288,15 @@ export default function Settings() {
             </div>
 
             <div className="p-4 rounded-xl"
-              style={{ background: '#EDE9FE', border: '1.5px solid #8B5CF6' }}>
-              <p className="text-xs font-bold mb-1" style={{ color: '#8B5CF6' }}>
+              style={{ background: '#ECEAFE', border: '1.5px solid #4A38F2' }}>
+              <p className="text-xs font-bold mb-1" style={{ color: '#4A38F2' }}>
                 Security concerns?
               </p>
               <p className="text-xs" style={{ color: '#64748B' }}>
                 Report security issues immediately to{' '}
                 <a href={`mailto:${CORRECT_EMAIL}?subject=SECURITY`}
                   className="font-bold underline"
-                  style={{ color: '#8B5CF6' }}>
+                  style={{ color: '#4A38F2' }}>
                   {CORRECT_EMAIL}
                 </a>
               </p>
@@ -325,7 +325,7 @@ export default function Settings() {
                 </div>
                 <a href="/pricing"
                   className="px-4 py-2 rounded-xl text-sm font-bold hover:opacity-90 transition-opacity"
-                  style={{ background: '#8B5CF6', color: 'white' }}>
+                  style={{ background: '#4A38F2', color: 'white' }}>
                   Manage Plan
                 </a>
               </div>
@@ -342,7 +342,7 @@ export default function Settings() {
               </p>
               <a href={`mailto:${CORRECT_EMAIL}`}
                 className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold w-fit hover:opacity-80 transition-opacity"
-                style={{ background: '#EDE9FE', color: '#8B5CF6' }}>
+                style={{ background: '#ECEAFE', color: '#4A38F2' }}>
                 ✉️ {CORRECT_EMAIL}
               </a>
             </div>

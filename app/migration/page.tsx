@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 }
 
 const migrations = [
-  { title: 'From Excel', desc: 'Import your existing spreadsheets directly, columns preserved as-is.', href: '/migration/from-excel', icon: FileSpreadsheet, color: '#8B5CF6', bg: '#EDE9FE' },
+  { title: 'From Excel', desc: 'Import your existing spreadsheets directly, columns preserved as-is.', href: '/migration/from-excel', icon: FileSpreadsheet, color: '#4A38F2', bg: '#ECEAFE' },
   { title: 'From Odoo', desc: 'Export your Odoo data and bring it into Samyojak in minutes.', href: '/migration/from-odoo', icon: Building2, color: '#F472B6', bg: '#FCE7F3' },
   { title: 'From Zoho', desc: 'Move your Zoho CRM and Books data into one unified workspace.', href: '/migration/from-zoho', icon: Cloud, color: '#34D399', bg: '#D1FAE5' },
   { title: 'From Google Sheets', desc: 'Import directly from your Google Sheets exports, no reformatting needed.', href: '/migration/from-google-sheets', icon: Database, color: '#FBBF24', bg: '#FEF3C7' },

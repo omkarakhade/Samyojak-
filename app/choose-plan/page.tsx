@@ -84,7 +84,7 @@ export default function ChoosePlan() {
 
   const regionColors = {
     india: { bg: '#D1FAE5', border: '#34D399', color: '#065F46' },
-    western: { bg: '#EDE9FE', border: '#8B5CF6', color: '#5B21B6' },
+    western: { bg: '#ECEAFE', border: '#4A38F2', color: '#5B21B6' },
     global: { bg: '#FEF3C7', border: '#FBBF24', color: '#92400E' },
   }[region]
 
@@ -97,7 +97,7 @@ export default function ChoosePlan() {
           <Link href="/" className="inline-flex items-center gap-2 mb-6">
             <div
               className="w-10 h-10 rounded-xl flex items-center justify-center text-white font-black"
-              style={{ background: '#8B5CF6', border: '2px solid #1E293B', boxShadow: '3px 3px 0px #1E293B' }}
+              style={{ background: '#4A38F2', border: '2px solid #1E293B', boxShadow: '3px 3px 0px #1E293B' }}
             >
               S
             </div>
@@ -190,7 +190,7 @@ export default function ChoosePlan() {
               key={plan.name}
               className="relative p-6 rounded-2xl transition-all duration-300"
               style={{
-                background: plan.popular ? '#8B5CF6' : 'white',
+                background: plan.popular ? '#4A38F2' : 'white',
                 border: '2px solid #1E293B',
                 boxShadow: plan.popular
                   ? '8px 8px 0px #FBBF24'
@@ -331,10 +331,10 @@ export default function ChoosePlan() {
                   className="w-full py-3 rounded-full font-bold text-sm flex items-center justify-center gap-2 transition-all duration-300"
                   style={{
                     background: plan.popular ? 'white' : '#1E293B',
-                    color: plan.popular ? '#8B5CF6' : 'white',
+                    color: plan.popular ? '#4A38F2' : 'white',
                     border: '2px solid #1E293B',
                     fontFamily: 'Outfit',
-                    boxShadow: '3px 3px 0px ' + (plan.popular ? 'rgba(0,0,0,0.15)' : '#8B5CF6'),
+                    boxShadow: '3px 3px 0px ' + (plan.popular ? 'rgba(0,0,0,0.15)' : '#4A38F2'),
                     cursor: 'pointer',
                   }}
                 >
@@ -346,10 +346,10 @@ export default function ChoosePlan() {
                 className={`w-full py-3 rounded-full font-bold text-sm flex items-center justify-center gap-2 transition-all duration-300 ${hasSub ? '' : 'mt-2'}`}
                 style={hasSub ? {
                   background: plan.popular ? 'white' : '#1E293B',
-                  color: plan.popular ? '#8B5CF6' : 'white',
+                  color: plan.popular ? '#4A38F2' : 'white',
                   border: '2px solid #1E293B',
                   fontFamily: 'Outfit',
-                  boxShadow: '3px 3px 0px ' + (plan.popular ? 'rgba(0,0,0,0.15)' : '#8B5CF6'),
+                  boxShadow: '3px 3px 0px ' + (plan.popular ? 'rgba(0,0,0,0.15)' : '#4A38F2'),
                   cursor: 'pointer',
                 } : {
                   background: 'transparent',

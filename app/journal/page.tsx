@@ -11,7 +11,7 @@ export default function Journal() {
       requiredPlan="ERP Basic"
       addLabel="Add Entry"
       color="#A78BFA"
-      bg="#EDE9FE"
+      bg="#ECEAFE"
       shadow="#A78BFA"
       fields={[
         { key: 'Date', label: 'Date', type: 'date' },

@@ -20,7 +20,7 @@ export default function About() {
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
             <div className="w-10 h-10 rounded-xl flex items-center justify-center text-white font-black text-lg"
-              style={{ background: '#8B5CF6', border: '2px solid #1E293B', boxShadow: '3px 3px 0px #1E293B' }}>
+              style={{ background: '#4A38F2', border: '2px solid #1E293B', boxShadow: '3px 3px 0px #1E293B' }}>
               S
             </div>
             <span className="font-black text-xl" style={{ fontFamily: 'Outfit', color: '#1E293B' }}>Samyojak</span>
@@ -28,7 +28,7 @@ export default function About() {
           <div className="hidden md:flex items-center gap-6">
             <Link href="/features" className="text-sm font-medium hover:text-violet-600 transition-colors" style={{ color: '#64748B' }}>Features</Link>
             <Link href="/pricing" className="text-sm font-medium hover:text-violet-600 transition-colors" style={{ color: '#64748B' }}>Pricing</Link>
-            <Link href="/about" className="text-sm font-medium" style={{ color: '#8B5CF6' }}>About</Link>
+            <Link href="/about" className="text-sm font-medium" style={{ color: '#4A38F2' }}>About</Link>
             <Link href="/contact" className="text-sm font-medium hover:text-violet-600 transition-colors" style={{ color: '#64748B' }}>Contact</Link>
           </div>
           <Link href="/signup" className="candy-btn px-4 py-2 text-sm">Start Trial</Link>
@@ -39,14 +39,14 @@ export default function About() {
       <section className="px-6 py-20">
         <div className="max-w-4xl mx-auto">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6 text-sm font-semibold"
-            style={{ background: '#EDE9FE', border: '2px solid #8B5CF6', color: '#8B5CF6' }}>
+            style={{ background: '#ECEAFE', border: '2px solid #4A38F2', color: '#4A38F2' }}>
             🌍 Made for the world
           </div>
           <h1 className="text-5xl md:text-6xl font-black mb-6 leading-tight"
             style={{ fontFamily: 'Outfit', color: '#1E293B' }}>
             An ERP that
             <br />
-            <span style={{ color: '#8B5CF6' }}>adjusts to you.</span>
+            <span style={{ color: '#4A38F2' }}>adjusts to you.</span>
           </h1>
           <p className="text-xl leading-relaxed" style={{ color: '#64748B' }}>
             Most business software asks you to change how you work before it helps. Samyojak starts from what you already have: your spreadsheets, your columns, your habits. It does the repetitive admin, and nothing changes without your approval.
@@ -66,7 +66,7 @@ export default function About() {
             </p>
             <p>
               The name Samyojak comes from Sanskrit — meaning{' '}
-              <em style={{ color: '#C4B5FD' }}>"the one who coordinates and connects."</em>{' '}
+              <em style={{ color: '#C9C2FF' }}>"the one who coordinates and connects."</em>{' '}
               That is exactly what the product does: connects your CRM, invoicing, books, stock, purchasing, manufacturing, payroll, projects, and an AI assistant into one workspace.
             </p>
             <p>
@@ -86,8 +86,8 @@ export default function About() {
             Our vision
           </h2>
           <div className="p-8 rounded-2xl mb-8"
-            style={{ background: '#EDE9FE', border: '2px solid #8B5CF6', boxShadow: '6px 6px 0px #8B5CF6' }}>
-            <Brain size={36} className="mb-4" style={{ color: '#8B5CF6' }} />
+            style={{ background: '#ECEAFE', border: '2px solid #4A38F2', boxShadow: '6px 6px 0px #4A38F2' }}>
+            <Brain size={36} className="mb-4" style={{ color: '#4A38F2' }} />
             <p className="text-xl font-bold leading-relaxed" style={{ color: '#1E293B', fontFamily: 'Outfit' }}>
               "We are building a business system that works the way an owner thinks: ask, see the answer, approve the change. Every business is different, and every business deserves software that adapts to it."
             </p>
@@ -98,8 +98,8 @@ export default function About() {
                 icon: Brain,
                 title: 'AI-First',
                 desc: 'An assistant that reads your real data. Numbers are calculated from your records, and it asks before it changes anything.',
-                color: '#8B5CF6',
-                bg: '#EDE9FE',
+                color: '#4A38F2',
+                bg: '#ECEAFE',
               },
               {
                 icon: Globe,

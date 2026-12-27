@@ -18,11 +18,11 @@ export const metadata: Metadata = {
 }
 
 const topics = [
-  { title: 'What Is ERP?', desc: 'Definition, purpose, and examples of enterprise resource planning software.', href: '/learn/what-is-erp', icon: BookOpen, color: '#8B5CF6', bg: '#EDE9FE' },
+  { title: 'What Is ERP?', desc: 'Definition, purpose, and examples of enterprise resource planning software.', href: '/learn/what-is-erp', icon: BookOpen, color: '#4A38F2', bg: '#ECEAFE' },
   { title: 'What Is CRM?', desc: 'Definition, purpose, and examples of customer relationship management software.', href: '/learn/what-is-crm', icon: BookOpen, color: '#F472B6', bg: '#FCE7F3' },
   { title: 'What Is Adaptive ERP?', desc: 'How adaptive ERP differs from traditional, module-based ERP systems.', href: '/learn/what-is-adaptive-erp', icon: Sparkles, color: '#34D399', bg: '#D1FAE5' },
   { title: 'ERP vs CRM', desc: 'The difference between ERP and CRM, and when a business needs each.', href: '/learn/erp-vs-crm', icon: GitCompare, color: '#FBBF24', bg: '#FEF3C7' },
-  { title: 'ERP vs Spreadsheets', desc: 'When spreadsheets stop working and what an ERP does differently.', href: '/learn/erp-vs-spreadsheet', icon: GitCompare, color: '#8B5CF6', bg: '#EDE9FE' },
+  { title: 'ERP vs Spreadsheets', desc: 'When spreadsheets stop working and what an ERP does differently.', href: '/learn/erp-vs-spreadsheet', icon: GitCompare, color: '#4A38F2', bg: '#ECEAFE' },
   { title: 'How Does ERP Work?', desc: 'How data flows from entry to operations to reporting inside an ERP.', href: '/learn/how-does-erp-work', icon: Layers, color: '#F472B6', bg: '#FCE7F3' },
   { title: 'How to Choose an ERP', desc: 'A practical checklist for evaluating ERP software before you commit.', href: '/learn/how-to-choose-an-erp', icon: BookOpen, color: '#34D399', bg: '#D1FAE5' },
 ]

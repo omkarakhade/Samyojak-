@@ -21,13 +21,13 @@ export default function FlexibleImport({ userId, module, onSuccess, onClose }: P
   const fileRef = useRef<HTMLInputElement>(null)
 
   const moduleColors: Record<string, { color: string; bg: string }> = {
-    CRM: { color: '#8B5CF6', bg: '#EDE9FE' },
+    CRM: { color: '#4A38F2', bg: '#ECEAFE' },
     Invoices: { color: '#F472B6', bg: '#FCE7F3' },
     Inventory: { color: '#FBBF24', bg: '#FEF3C7' },
     HR: { color: '#34D399', bg: '#D1FAE5' },
-    Projects: { color: '#8B5CF6', bg: '#EDE9FE' },
+    Projects: { color: '#4A38F2', bg: '#ECEAFE' },
   }
-  const { color, bg } = moduleColors[module] || { color: '#8B5CF6', bg: '#EDE9FE' }
+  const { color, bg } = moduleColors[module] || { color: '#4A38F2', bg: '#ECEAFE' }
 
   const SOFTWARE_SOURCES = [
     { value: 'csv_import', label: 'Generic CSV / Excel' },

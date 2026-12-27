@@ -49,7 +49,7 @@ export default function MigrateFromZohoPage() {
           </p>
           <Link href="/signup"
             className="px-6 py-3 rounded-full text-sm font-black text-white inline-flex items-center gap-2 hover:opacity-90 transition-opacity"
-            style={{ background: '#8B5CF6', border: '2px solid #1E293B', boxShadow: '3px 3px 0px #1E293B' }}>
+            style={{ background: '#4A38F2', border: '2px solid #1E293B', boxShadow: '3px 3px 0px #1E293B' }}>
             Start Trial <ArrowRight size={16} />
           </Link>
         </div>
@@ -64,7 +64,7 @@ export default function MigrateFromZohoPage() {
             {steps.map((step, i) => (
               <li key={step} className="flex items-start gap-4">
                 <span className="flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-xs font-black text-white"
-                  style={{ background: '#8B5CF6' }}>
+                  style={{ background: '#4A38F2' }}>
                   {i + 1}
                 </span>
                 <span className="text-sm pt-0.5" style={{ color: '#475569' }}>{step}</span>
@@ -83,8 +83,8 @@ export default function MigrateFromZohoPage() {
 
       <section className="px-6 pb-16">
         <div className="max-w-4xl mx-auto flex flex-wrap gap-3">
-          <Link href="/compare/samyojak-vs-zoho" className="text-sm font-bold hover:underline" style={{ color: '#8B5CF6' }}>Compare Samyojak vs Zoho →</Link>
-          <Link href="/alternatives/zoho" className="text-sm font-bold hover:underline" style={{ color: '#8B5CF6' }}>Zoho alternative →</Link>
+          <Link href="/compare/samyojak-vs-zoho" className="text-sm font-bold hover:underline" style={{ color: '#4A38F2' }}>Compare Samyojak vs Zoho →</Link>
+          <Link href="/alternatives/zoho" className="text-sm font-bold hover:underline" style={{ color: '#4A38F2' }}>Zoho alternative →</Link>
         </div>
       </section>
 

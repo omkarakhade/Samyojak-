@@ -283,7 +283,7 @@ export default function Invoices() {
                     </div>
                     <div className="flex justify-between text-sm font-bold dark:text-white border-t dark:border-white/20 pt-1">
                       <span>Total</span>
-                      <span style={{ color: '#8B5CF6' }}>₹{total.toLocaleString()}</span>
+                      <span style={{ color: '#4A38F2' }}>₹{total.toLocaleString()}</span>
                     </div>
                   </div>
                 )}

@@ -18,8 +18,8 @@ const STEPS = [
   {
     step: 1,
     icon: Users,
-    color: '#8B5CF6',
-    bg: '#EDE9FE',
+    color: '#4A38F2',
+    bg: '#ECEAFE',
     title: 'Start with Leads',
     desc: 'Add your first lead manually or import your entire CRM from Zoho, Salesforce, or any CSV. Every column preserved.',
     action: 'Go to Leads',
@@ -69,8 +69,8 @@ const STEPS = [
   {
     step: 6,
     icon: UserPlus,
-    color: '#8B5CF6',
-    bg: '#EDE9FE',
+    color: '#4A38F2',
+    bg: '#ECEAFE',
     title: 'Track Hiring',
     desc: 'Manage candidates from Applied to Hired with a visual Kanban pipeline. Never lose track of a great candidate.',
     action: 'Open Recruiting',
@@ -90,8 +90,8 @@ const STEPS = [
   {
     step: 8,
     icon: BarChart3,
-    color: '#8B5CF6',
-    bg: '#EDE9FE',
+    color: '#4A38F2',
+    bg: '#ECEAFE',
     title: 'View BI Dashboard',
     desc: 'Live charts across all modules — revenue trends, pipeline, payroll, inventory stock levels.',
     action: 'View Charts',
@@ -127,7 +127,7 @@ export default function OnboardingTour({ onDismiss }: Props) {
     return (
       <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
         <div className="bg-white dark:bg-[#1a2740] rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto"
-          style={{ border: '2px solid #1E293B', boxShadow: '8px 8px 0px #8B5CF6' }}>
+          style={{ border: '2px solid #1E293B', boxShadow: '8px 8px 0px #4A38F2' }}>
           <div className="flex items-start justify-between p-5 border-b border-gray-100 dark:border-white/10">
             <div>
               <h3 className="font-black text-xl dark:text-white" style={{ fontFamily: 'Outfit' }}>Welcome to Samyojak</h3>
@@ -142,7 +142,7 @@ export default function OnboardingTour({ onDismiss }: Props) {
             <Link href="/migration" onClick={onDismiss}
               className="flex items-center gap-3 p-4 rounded-xl hover:bg-violet-50 dark:hover:bg-white/5 transition-colors"
               style={{ border: '2px solid #E2E8F0' }}>
-              <Upload size={22} style={{ color: '#8B5CF6' }} />
+              <Upload size={22} style={{ color: '#4A38F2' }} />
               <div>
                 <p className="font-black text-sm dark:text-white">Import my spreadsheet</p>
                 <p className="text-xs" style={{ color: '#64748B' }}>Bring Excel or CSV data. You see a preview first.</p>
@@ -167,7 +167,7 @@ export default function OnboardingTour({ onDismiss }: Props) {
               </div>
             </button>
             <div className="p-4 rounded-xl" style={{ background: '#F5F3FF' }}>
-              <p className="flex items-center gap-2 text-xs font-black uppercase tracking-wide mb-2" style={{ color: '#8B5CF6' }}>
+              <p className="flex items-center gap-2 text-xs font-black uppercase tracking-wide mb-2" style={{ color: '#4A38F2' }}>
                 <MessageCircle size={14} /> Try asking the assistant
               </p>
               <ul className="space-y-1">
@@ -197,7 +197,7 @@ export default function OnboardingTour({ onDismiss }: Props) {
   return (
     <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
       <div className="bg-white dark:bg-[#1a2740] rounded-2xl w-full max-w-lg"
-        style={{ border: '2px solid #1E293B', boxShadow: '8px 8px 0px #8B5CF6' }}>
+        style={{ border: '2px solid #1E293B', boxShadow: '8px 8px 0px #4A38F2' }}>
 
         {/* Header */}
         <div className="flex items-center justify-between p-5 border-b border-gray-100 dark:border-white/10">
@@ -222,7 +222,7 @@ export default function OnboardingTour({ onDismiss }: Props) {
               onClick={() => setCurrentStep(i)}
               className="flex-1 h-1.5 rounded-full cursor-pointer transition-all"
               style={{
-                background: completed.includes(i) ? '#34D399' : i === currentStep ? '#8B5CF6' : '#E2E8F0',
+                background: completed.includes(i) ? '#34D399' : i === currentStep ? '#4A38F2' : '#E2E8F0',
               }} />
           ))}
         </div>

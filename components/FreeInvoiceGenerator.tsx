@@ -62,7 +62,7 @@ export default function FreeInvoiceGenerator({ slug, country }: { slug: string; 
               </div>
             ))}
             <button type="button" onClick={() => setLines(p => [...p, { desc: '', qty: '1', price: '' }])}
-              className="text-sm font-bold inline-flex items-center gap-1" style={{ color: '#8B5CF6' }}>
+              className="text-sm font-bold inline-flex items-center gap-1" style={{ color: '#4A38F2' }}>
               <Plus size={14} /> Add item
             </button>
             <div>
@@ -120,7 +120,7 @@ export default function FreeInvoiceGenerator({ slug, country }: { slug: string; 
                 Samyojak keeps every invoice, works out stock and tax, and lets you create the next one by typing a sentence. 14 days free.
               </p>
               <Link href="/signup" className="px-5 py-2 rounded-full text-sm font-black text-white inline-flex items-center gap-2"
-                style={{ background: '#8B5CF6', border: '2px solid #1E293B', boxShadow: '3px 3px 0px #1E293B' }}>
+                style={{ background: '#4A38F2', border: '2px solid #1E293B', boxShadow: '3px 3px 0px #1E293B' }}>
                 Keep my invoices <ArrowRight size={14} />
               </Link>
             </div>

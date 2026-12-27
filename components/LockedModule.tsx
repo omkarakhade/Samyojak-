@@ -11,8 +11,8 @@ export default function LockedModule({ moduleName, requiredPlan }: Props) {
   return (
     <div className="flex items-center justify-center min-h-96">
       <div className="text-center max-w-md p-8 rounded-2xl" style={{ background: 'white', border: '2px solid #1E293B', boxShadow: '8px 8px 0px #F472B6' }}>
-        <div className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-6" style={{ background: '#EDE9FE', border: '2px solid #8B5CF6' }}>
-          <Lock size={32} style={{ color: '#8B5CF6' }} />
+        <div className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-6" style={{ background: '#ECEAFE', border: '2px solid #4A38F2' }}>
+          <Lock size={32} style={{ color: '#4A38F2' }} />
         </div>
         <h2 className="text-2xl font-black mb-3" style={{ fontFamily: 'Outfit', color: '#1E293B' }}>
           {moduleName} is Locked

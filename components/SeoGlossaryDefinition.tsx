@@ -20,7 +20,7 @@ export default function SeoGlossaryDefinition({ term, shortDefinition, paragraph
           <h1 className="text-4xl md:text-5xl font-black mb-4" style={{ fontFamily: 'Outfit', color: '#1E293B' }}>
             {term}
           </h1>
-          <p className="text-lg font-semibold mb-8" style={{ color: '#8B5CF6' }}>
+          <p className="text-lg font-semibold mb-8" style={{ color: '#4A38F2' }}>
             {shortDefinition}
           </p>
           {paragraphs.map((p, i) => (
@@ -39,7 +39,7 @@ export default function SeoGlossaryDefinition({ term, shortDefinition, paragraph
               {related.map(r => (
                 <Link key={r.href} href={r.href}
                   className="px-4 py-2 rounded-full text-sm font-bold transition-colors"
-                  style={{ background: '#EDE9FE', color: '#8B5CF6' }}>
+                  style={{ background: '#ECEAFE', color: '#4A38F2' }}>
                   {r.label}
                 </Link>
               ))}

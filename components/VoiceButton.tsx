@@ -67,7 +67,7 @@ export default function VoiceButton({
         className="px-4 py-4 rounded-2xl font-bold text-sm disabled:opacity-40"
         style={listening
           ? { background: '#EF4444', color: 'white', border: '1.5px solid #EF4444' }
-          : { background: '#EDE9FE', color: '#8B5CF6', border: '1.5px solid #C4B5FD' }}>
+          : { background: '#ECEAFE', color: '#4A38F2', border: '1.5px solid #C9C2FF' }}>
         {listening ? <Square size={18} /> : <Mic size={18} />}
       </button>
       <button

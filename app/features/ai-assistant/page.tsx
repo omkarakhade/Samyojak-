@@ -50,7 +50,7 @@ export default function AiAssistantFeaturePage() {
           </p>
           <Link href="/signup"
             className="px-6 py-3 rounded-full text-sm font-black text-white inline-flex items-center gap-2 hover:opacity-90 transition-opacity"
-            style={{ background: '#8B5CF6', border: '2px solid #1E293B', boxShadow: '3px 3px 0px #1E293B' }}>
+            style={{ background: '#4A38F2', border: '2px solid #1E293B', boxShadow: '3px 3px 0px #1E293B' }}>
             Start Trial <ArrowRight size={16} />
           </Link>
         </div>
@@ -99,8 +99,8 @@ export default function AiAssistantFeaturePage() {
 
       <section className="px-6 pb-16">
         <div className="max-w-4xl mx-auto flex flex-wrap gap-3">
-          <Link href="/features/business-intelligence" className="text-sm font-bold hover:underline" style={{ color: '#8B5CF6' }}>See BI dashboard features →</Link>
-          <Link href="/pricing" className="text-sm font-bold hover:underline" style={{ color: '#8B5CF6' }}>See pricing →</Link>
+          <Link href="/features/business-intelligence" className="text-sm font-bold hover:underline" style={{ color: '#4A38F2' }}>See BI dashboard features →</Link>
+          <Link href="/pricing" className="text-sm font-bold hover:underline" style={{ color: '#4A38F2' }}>See pricing →</Link>
         </div>
       </section>
 

@@ -115,8 +115,8 @@ export default function WhatIsErpPage() {
             for details:
           </p>
           <p className="mb-8">
-            <Link href="/alternatives" className="text-sm font-bold hover:underline" style={{ color: '#8B5CF6' }}>ERP alternatives →</Link>{' '}
-            <Link href="/compare/samyojak-vs-zoho" className="text-sm font-bold hover:underline ml-3" style={{ color: '#8B5CF6' }}>Samyojak vs Zoho →</Link>
+            <Link href="/alternatives" className="text-sm font-bold hover:underline" style={{ color: '#4A38F2' }}>ERP alternatives →</Link>{' '}
+            <Link href="/compare/samyojak-vs-zoho" className="text-sm font-bold hover:underline ml-3" style={{ color: '#4A38F2' }}>Samyojak vs Zoho →</Link>
           </p>
 
           <h2 className="text-2xl font-black mt-10 mb-4" style={h2}>Signs you have outgrown spreadsheets</h2>
@@ -125,9 +125,9 @@ export default function WhatIsErpPage() {
           </ul>
           <p className="text-lg mb-8" style={para}>
             If two or three of these are true, an ERP will save you time. Our{' '}
-            <Link href="/learn/erp-vs-spreadsheet" className="font-bold hover:underline" style={{ color: '#8B5CF6' }}>ERP vs spreadsheet guide</Link>{' '}
+            <Link href="/learn/erp-vs-spreadsheet" className="font-bold hover:underline" style={{ color: '#4A38F2' }}>ERP vs spreadsheet guide</Link>{' '}
             compares them honestly, and{' '}
-            <Link href="/learn/how-to-choose-an-erp" className="font-bold hover:underline" style={{ color: '#8B5CF6' }}>how to choose an ERP</Link>{' '}
+            <Link href="/learn/how-to-choose-an-erp" className="font-bold hover:underline" style={{ color: '#4A38F2' }}>how to choose an ERP</Link>{' '}
             lists what to check before you buy.
           </p>
 
@@ -139,16 +139,16 @@ export default function WhatIsErpPage() {
             tax are created for you to confirm.
           </p>
           <p className="mb-2">
-            <Link href="/learn/what-is-adaptive-erp" className="text-sm font-bold hover:underline" style={{ color: '#8B5CF6' }}>What is adaptive ERP? →</Link>
+            <Link href="/learn/what-is-adaptive-erp" className="text-sm font-bold hover:underline" style={{ color: '#4A38F2' }}>What is adaptive ERP? →</Link>
           </p>
           <p className="mb-2">
-            <Link href="/features/ai-agent" className="text-sm font-bold hover:underline" style={{ color: '#8B5CF6' }}>Record by chat with the AI agent →</Link>
+            <Link href="/features/ai-agent" className="text-sm font-bold hover:underline" style={{ color: '#4A38F2' }}>Record by chat with the AI agent →</Link>
           </p>
           <p className="mb-2">
-            <Link href="/features/photo-to-records" className="text-sm font-bold hover:underline" style={{ color: '#8B5CF6' }}>Turn a photo of a bill into records →</Link>
+            <Link href="/features/photo-to-records" className="text-sm font-bold hover:underline" style={{ color: '#4A38F2' }}>Turn a photo of a bill into records →</Link>
           </p>
           <p className="mb-8">
-            <Link href="/tax" className="text-sm font-bold hover:underline" style={{ color: '#8B5CF6' }}>GST, VAT and sales tax by country →</Link>
+            <Link href="/tax" className="text-sm font-bold hover:underline" style={{ color: '#4A38F2' }}>GST, VAT and sales tax by country →</Link>
           </p>
         </div>
       </section>
@@ -162,10 +162,10 @@ export default function WhatIsErpPage() {
 
       <section className="px-6 pb-16">
         <div className="max-w-3xl mx-auto flex flex-wrap gap-3">
-          <Link href="/learn/what-is-crm" className="text-sm font-bold hover:underline" style={{ color: '#8B5CF6' }}>What is CRM? →</Link>
-          <Link href="/learn/erp-vs-crm" className="text-sm font-bold hover:underline" style={{ color: '#8B5CF6' }}>ERP vs CRM →</Link>
-          <Link href="/learn/how-does-erp-work" className="text-sm font-bold hover:underline" style={{ color: '#8B5CF6' }}>How does ERP work? →</Link>
-          <Link href="/pricing" className="text-sm font-bold hover:underline" style={{ color: '#8B5CF6' }}>Pricing →</Link>
+          <Link href="/learn/what-is-crm" className="text-sm font-bold hover:underline" style={{ color: '#4A38F2' }}>What is CRM? →</Link>
+          <Link href="/learn/erp-vs-crm" className="text-sm font-bold hover:underline" style={{ color: '#4A38F2' }}>ERP vs CRM →</Link>
+          <Link href="/learn/how-does-erp-work" className="text-sm font-bold hover:underline" style={{ color: '#4A38F2' }}>How does ERP work? →</Link>
+          <Link href="/pricing" className="text-sm font-bold hover:underline" style={{ color: '#4A38F2' }}>Pricing →</Link>
         </div>
       </section>
 

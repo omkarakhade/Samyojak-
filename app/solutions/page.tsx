@@ -18,11 +18,11 @@ export const metadata: Metadata = {
 }
 
 const solutions = [
-  { title: 'Small Business', desc: 'ERP and business management built for small business needs and budgets.', href: '/solutions/small-business', icon: Building2, color: '#8B5CF6', bg: '#EDE9FE' },
+  { title: 'Small Business', desc: 'ERP and business management built for small business needs and budgets.', href: '/solutions/small-business', icon: Building2, color: '#4A38F2', bg: '#ECEAFE' },
   { title: 'Startups', desc: 'Move fast without spending weeks configuring business software.', href: '/solutions/startups', icon: Rocket, color: '#F472B6', bg: '#FCE7F3' },
   { title: 'Growing Businesses', desc: 'Manage more clients, more staff, and more data without breaking your workflow.', href: '/solutions/growing-businesses', icon: TrendingUp, color: '#34D399', bg: '#D1FAE5' },
   { title: 'Replace Spreadsheets', desc: 'Move your CRM, invoicing, and inventory data out of Excel and into one system.', href: '/solutions/replace-spreadsheets', icon: FileSpreadsheet, color: '#FBBF24', bg: '#FEF3C7' },
-  { title: 'Replace Multiple Tools', desc: 'Consolidate disconnected apps into one adaptive workspace.', href: '/solutions/replace-multiple-tools', icon: Layers, color: '#8B5CF6', bg: '#EDE9FE' },
+  { title: 'Replace Multiple Tools', desc: 'Consolidate disconnected apps into one adaptive workspace.', href: '/solutions/replace-multiple-tools', icon: Layers, color: '#4A38F2', bg: '#ECEAFE' },
   { title: 'Business Automation', desc: 'Automate recurring invoices, lead scoring, and reporting.', href: '/solutions/business-automation', icon: Zap, color: '#F472B6', bg: '#FCE7F3' },
   { title: 'Centralized Management', desc: 'CRM, invoices, inventory, HR, projects, and reports in one place.', href: '/solutions/centralized-business-management', icon: LayoutGrid, color: '#34D399', bg: '#D1FAE5' },
 ]

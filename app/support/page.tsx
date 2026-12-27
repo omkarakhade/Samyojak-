@@ -13,7 +13,7 @@ const PRIORITY_COLORS: Record<string, { bg: string; color: string }> = {
 }
 
 const STATUS_COLORS: Record<string, { bg: string; color: string }> = {
-  Open: { bg: '#EDE9FE', color: '#8B5CF6' },
+  Open: { bg: '#ECEAFE', color: '#4A38F2' },
   'In Progress': { bg: '#FEF3C7', color: '#92400E' },
   Resolved: { bg: '#D1FAE5', color: '#065F46' },
   Closed: { bg: '#F1F5F9', color: '#64748B' },
@@ -154,8 +154,8 @@ export default function Support() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="flex items-start gap-3">
               <div className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
-                style={{ background: '#EDE9FE' }}>
-                <MessageSquare size={18} style={{ color: '#8B5CF6' }} />
+                style={{ background: '#ECEAFE' }}>
+                <MessageSquare size={18} style={{ color: '#4A38F2' }} />
               </div>
               <div>
                 <p className="text-xs font-bold text-gray-400 uppercase tracking-wide mb-0.5">
@@ -277,7 +277,7 @@ export default function Support() {
         {showModal && (
           <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
             <div className="bg-white dark:bg-[#1a2740] rounded-2xl p-6 w-full max-w-md max-h-[90vh] overflow-y-auto"
-              style={{ border: '2px solid #1E293B', boxShadow: '8px 8px 0px #8B5CF6' }}>
+              style={{ border: '2px solid #1E293B', boxShadow: '8px 8px 0px #4A38F2' }}>
 
               <h3 className="font-black text-lg mb-1 dark:text-white" style={{ fontFamily: 'Outfit' }}>
                 Submit Support Ticket

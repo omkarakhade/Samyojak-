@@ -7,7 +7,7 @@ const services = [
     title: 'CRM & Lead Management',
     desc: 'Capture leads from any source, score them with AI, track every interaction, and never miss a follow-up. Pipeline automation turns converted leads into invoices automatically.',
     features: ['AI Lead Scoring 0-100', 'Kanban Pipeline View', 'Follow-up Reminders', 'WhatsApp Integration', 'CSV Export'],
-    color: '#8B5CF6', bg: '#EDE9FE', emoji: '👥',
+    color: '#4A38F2', bg: '#ECEAFE', emoji: '👥',
   },
   {
     icon: FileText,
@@ -35,7 +35,7 @@ const services = [
     title: 'Project Management',
     desc: 'A Kanban board to track all your projects from Planning to Done. Move each project between stages, keep client and deadline on every card, and never miss a deadline.',
     features: ['Kanban Board', 'Client on every project', 'Deadline Tracking', 'Timesheets'],
-    color: '#8B5CF6', bg: '#EDE9FE', emoji: '🎯',
+    color: '#4A38F2', bg: '#ECEAFE', emoji: '🎯',
   },
   {
     icon: BarChart3,
@@ -52,7 +52,7 @@ export default function Services() {
       <nav className="px-6 py-4" style={{ borderBottom: '2px solid #E2E8F0', background: '#FFFDF5' }}>
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
-            <div className="w-10 h-10 rounded-xl flex items-center justify-center text-white font-black" style={{ background: '#8B5CF6', border: '2px solid #1E293B', boxShadow: '3px 3px 0px #1E293B' }}>S</div>
+            <div className="w-10 h-10 rounded-xl flex items-center justify-center text-white font-black" style={{ background: '#4A38F2', border: '2px solid #1E293B', boxShadow: '3px 3px 0px #1E293B' }}>S</div>
             <span className="font-black text-xl" style={{ fontFamily: 'Outfit', color: '#1E293B' }}>Samyojak</span>
           </Link>
           <Link href="/" className="outline-btn px-4 py-2 text-sm">← Back</Link>
@@ -109,7 +109,7 @@ export default function Services() {
           <div className="text-5xl mb-6 float">💎</div>
           <h2 className="text-4xl font-black text-white mb-6" style={{ fontFamily: 'Outfit' }}>All six modules included in every plan</h2>
           <p className="text-white/70 mb-8" style={{ fontFamily: 'Plus Jakarta Sans' }}>No per-module pricing. No hidden fees. Get everything from day one.</p>
-          <Link href="/signup" className="inline-flex items-center gap-3 px-8 py-4 rounded-full font-bold text-lg" style={{ background: '#8B5CF6', color: 'white', border: '2px solid #8B5CF6', boxShadow: '4px 4px 0px #FBBF24', fontFamily: 'Outfit' }}>
+          <Link href="/signup" className="inline-flex items-center gap-3 px-8 py-4 rounded-full font-bold text-lg" style={{ background: '#4A38F2', color: 'white', border: '2px solid #4A38F2', boxShadow: '4px 4px 0px #FBBF24', fontFamily: 'Outfit' }}>
             Start Free Trial <ArrowRight size={20} />
           </Link>
         </div>

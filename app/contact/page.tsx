@@ -39,14 +39,14 @@ export default function Contact() {
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
             <div className="w-10 h-10 rounded-xl flex items-center justify-center text-white font-black"
-              style={{ background: '#8B5CF6', border: '2px solid #1E293B', boxShadow: '3px 3px 0px #1E293B' }}>S</div>
+              style={{ background: '#4A38F2', border: '2px solid #1E293B', boxShadow: '3px 3px 0px #1E293B' }}>S</div>
             <span className="font-black text-xl" style={{ fontFamily: 'Outfit', color: '#1E293B' }}>Samyojak</span>
           </Link>
           <div className="hidden md:flex items-center gap-6">
             <Link href="/features" className="text-sm font-medium hover:text-violet-600" style={{ color: '#64748B' }}>Features</Link>
             <Link href="/pricing" className="text-sm font-medium hover:text-violet-600" style={{ color: '#64748B' }}>Pricing</Link>
             <Link href="/about" className="text-sm font-medium hover:text-violet-600" style={{ color: '#64748B' }}>About</Link>
-            <Link href="/contact" className="text-sm font-medium" style={{ color: '#8B5CF6' }}>Contact</Link>
+            <Link href="/contact" className="text-sm font-medium" style={{ color: '#4A38F2' }}>Contact</Link>
           </div>
           <Link href="/signup" className="candy-btn px-4 py-2 text-sm">Start Trial</Link>
         </div>
@@ -88,13 +88,13 @@ export default function Contact() {
 
                   {/* Email */}
                   <div className="flex flex-col items-center text-center p-4 rounded-2xl"
-                    style={{ background: '#EDE9FE', border: '2px solid #8B5CF6' }}>
+                    style={{ background: '#ECEAFE', border: '2px solid #4A38F2' }}>
                     <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-3"
-                      style={{ background: 'white', border: '2px solid #8B5CF6' }}>
-                      <Mail size={22} strokeWidth={2.5} style={{ color: '#8B5CF6' }} />
+                      style={{ background: 'white', border: '2px solid #4A38F2' }}>
+                      <Mail size={22} strokeWidth={2.5} style={{ color: '#4A38F2' }} />
                     </div>
                     <p className="text-xs font-bold uppercase tracking-wide mb-1"
-                      style={{ color: '#8B5CF6', fontFamily: 'Outfit' }}>Email Us</p>
+                      style={{ color: '#4A38F2', fontFamily: 'Outfit' }}>Email Us</p>
                     <p className="text-sm font-semibold break-all"
                       style={{ color: '#1E293B', fontFamily: 'Plus Jakarta Sans' }}>
                       hello@samyojak-erp.com
@@ -122,7 +122,7 @@ export default function Contact() {
                   <p className="text-sm" style={{ color: '#64748B', fontFamily: 'Plus Jakarta Sans' }}>
                     💬 We typically respond within <strong>24 hours</strong> on business days.
                     For urgent matters email directly at{' '}
-                    <a href="mailto:hello@samyojak-erp.com" style={{ color: '#8B5CF6', fontWeight: 700 }}>
+                    <a href="mailto:hello@samyojak-erp.com" style={{ color: '#4A38F2', fontWeight: 700 }}>
                       hello@samyojak-erp.com
                     </a>
                   </p>
@@ -130,7 +130,7 @@ export default function Contact() {
               </div>
 
               <div className="p-8 rounded-2xl"
-                style={{ background: '#8B5CF6', border: '2px solid #1E293B', boxShadow: '6px 6px 0px #FBBF24' }}>
+                style={{ background: '#4A38F2', border: '2px solid #1E293B', boxShadow: '6px 6px 0px #FBBF24' }}>
                 <div className="text-4xl mb-4">🚀</div>
                 <h2 className="text-2xl font-black text-white mb-3" style={{ fontFamily: 'Outfit' }}>
                   Ready to get started?
@@ -140,7 +140,7 @@ export default function Contact() {
                 </p>
                 <Link href="/signup"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-bold transition-all hover:scale-105"
-                  style={{ background: 'white', color: '#8B5CF6', fontFamily: 'Outfit' }}>
+                  style={{ background: 'white', color: '#4A38F2', fontFamily: 'Outfit' }}>
                   Start Trial <ArrowRight size={18} />
                 </Link>
               </div>
@@ -158,7 +158,7 @@ export default function Contact() {
                   <p className="mb-2" style={{ color: '#64748B' }}>
                     We will get back to you within 24 hours at
                   </p>
-                  <p className="font-bold mb-6" style={{ color: '#8B5CF6' }}>{form.email}</p>
+                  <p className="font-bold mb-6" style={{ color: '#4A38F2' }}>{form.email}</p>
                   <button
                     onClick={() => { setSent(false); setForm({ name: '', email: '', company: '', subject: '', message: '' }) }}
                     className="outline-btn px-6 py-2 text-sm">
@@ -198,7 +198,7 @@ export default function Contact() {
                           onChange={e => setForm({ ...form, [f.key]: e.target.value })}
                           className="w-full px-4 py-3 rounded-xl outline-none transition-all"
                           style={{ border: '2px solid #E2E8F0', fontFamily: 'Plus Jakarta Sans', color: '#1E293B', background: '#FAFBFF' }}
-                          onFocus={e => { e.target.style.borderColor = '#8B5CF6'; e.target.style.boxShadow = '3px 3px 0px #8B5CF6' }}
+                          onFocus={e => { e.target.style.borderColor = '#4A38F2'; e.target.style.boxShadow = '3px 3px 0px #4A38F2' }}
                           onBlur={e => { e.target.style.borderColor = '#E2E8F0'; e.target.style.boxShadow = 'none' }}
                         />
                       </div>
@@ -217,7 +217,7 @@ export default function Contact() {
                         rows={5}
                         className="w-full px-4 py-3 rounded-xl outline-none transition-all resize-none"
                         style={{ border: '2px solid #E2E8F0', fontFamily: 'Plus Jakarta Sans', color: '#1E293B', background: '#FAFBFF' }}
-                        onFocus={e => { e.target.style.borderColor = '#8B5CF6'; e.target.style.boxShadow = '3px 3px 0px #8B5CF6' }}
+                        onFocus={e => { e.target.style.borderColor = '#4A38F2'; e.target.style.boxShadow = '3px 3px 0px #4A38F2' }}
                         onBlur={e => { e.target.style.borderColor = '#E2E8F0'; e.target.style.boxShadow = 'none' }}
                       />
                     </div>

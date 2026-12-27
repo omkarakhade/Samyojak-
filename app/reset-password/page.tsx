@@ -65,7 +65,7 @@ export default function ResetPassword() {
           <h1 className="text-3xl font-black mb-2" style={{ fontFamily: 'Outfit', color: '#1E293B' }}>Set a new password</h1>
           <p className="text-sm" style={{ color: '#64748B' }}>Choose something only you would think of. A short phrase works well.</p>
         </div>
-        <div className="p-8 rounded-2xl" style={{ background: 'white', border: '2px solid #1E293B', boxShadow: '8px 8px 0px #8B5CF6' }}>
+        <div className="p-8 rounded-2xl" style={{ background: 'white', border: '2px solid #1E293B', boxShadow: '8px 8px 0px #4A38F2' }}>
           {done ? (
             <p className="text-sm font-bold" style={{ color: '#16A34A' }}>Password updated. Taking you to your dashboard...</p>
           ) : !ready ? (
@@ -97,7 +97,7 @@ export default function ResetPassword() {
             </form>
           )}
           <p className="text-center text-sm mt-4" style={{ color: '#94A3B8' }}>
-            <Link href="/login" className="font-bold hover:underline" style={{ color: '#8B5CF6' }}>Back to sign in</Link>
+            <Link href="/login" className="font-bold hover:underline" style={{ color: '#4A38F2' }}>Back to sign in</Link>
           </p>
         </div>
       </div>

@@ -124,14 +124,14 @@ export default function Login() {
         <div className="text-center mb-8">
           <Link href="/" className="inline-flex items-center gap-2 mb-6">
             <div className="w-10 h-10 rounded-xl flex items-center justify-center text-white font-black"
-              style={{ background: '#8B5CF6', border: '2px solid #1E293B', boxShadow: '3px 3px 0px #1E293B' }}>S</div>
+              style={{ background: '#4A38F2', border: '2px solid #1E293B', boxShadow: '3px 3px 0px #1E293B' }}>S</div>
             <span className="font-black text-xl" style={{ fontFamily: 'Outfit', color: '#1E293B' }}>Samyojak</span>
           </Link>
           <h1 className="text-3xl font-black mb-2" style={{ fontFamily: 'Outfit', color: '#1E293B' }}>Welcome back</h1>
           <p className="text-sm" style={{ color: '#64748B' }}>Sign in to your Samyojak workspace</p>
         </div>
 
-        <div className="p-8 rounded-2xl" style={{ background: 'white', border: '2px solid #1E293B', boxShadow: '8px 8px 0px #8B5CF6' }}>
+        <div className="p-8 rounded-2xl" style={{ background: 'white', border: '2px solid #1E293B', boxShadow: '8px 8px 0px #4A38F2' }}>
           {locked && (
             <div className="bg-red-50 border border-red-200 text-red-700 rounded-xl p-4 mb-4 text-sm text-center">
               🔒 Too many attempts. Try again in {Math.floor(lockTimer / 60)}:{String(lockTimer % 60).padStart(2, '0')}
@@ -183,7 +183,7 @@ export default function Login() {
               />
             </div>
             <div className="text-right -mt-2">
-              <button type="button" onClick={forgotPassword} className="text-xs font-bold hover:underline" style={{ color: '#8B5CF6' }}>
+              <button type="button" onClick={forgotPassword} className="text-xs font-bold hover:underline" style={{ color: '#4A38F2' }}>
                 Forgot password?
               </button>
             </div>
@@ -197,7 +197,7 @@ export default function Login() {
 
           <p className="text-center text-gray-500 text-sm mt-6">
             No account?{' '}
-            <Link href="/signup" className="font-bold hover:underline" style={{ color: '#8B5CF6' }}>Create one</Link>
+            <Link href="/signup" className="font-bold hover:underline" style={{ color: '#4A38F2' }}>Create one</Link>
           </p>
         </div>
 

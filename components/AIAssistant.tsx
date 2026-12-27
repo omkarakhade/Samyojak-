@@ -66,7 +66,7 @@ export default function AIAssistant() {
       <button
         onClick={() => setOpen(true)}
         className="fixed bottom-24 right-4 md:bottom-6 md:right-6 z-40 w-14 h-14 rounded-full flex items-center justify-center text-white shadow-lg hover:scale-110 transition-transform"
-        style={{ background: '#8B5CF6', border: '3px solid #1E293B', boxShadow: '4px 4px 0px #1E293B' }}
+        style={{ background: '#4A38F2', border: '3px solid #1E293B', boxShadow: '4px 4px 0px #1E293B' }}
         aria-label="Open AI Assistant"
       >
         <Brain size={24} />
@@ -77,12 +77,12 @@ export default function AIAssistant() {
   return (
     <div
       className="fixed bottom-24 right-4 md:bottom-6 md:right-6 z-40 w-80 md:w-96 rounded-2xl overflow-hidden"
-      style={{ border: '2px solid #1E293B', boxShadow: '8px 8px 0px #8B5CF6' }}
+      style={{ border: '2px solid #1E293B', boxShadow: '8px 8px 0px #4A38F2' }}
     >
       {/* Header */}
       <div className="flex items-center gap-3 p-4" style={{ background: '#0F172A' }}>
         <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0"
-          style={{ background: '#8B5CF6' }}>
+          style={{ background: '#4A38F2' }}>
           <Brain size={16} className="text-white" />
         </div>
         <div className="flex-1 min-w-0">
@@ -109,7 +109,7 @@ export default function AIAssistant() {
                 <div
                   className="max-w-[85%] px-3 py-2 rounded-xl text-sm leading-relaxed"
                   style={{
-                    background: msg.role === 'user' ? '#8B5CF6' : 'white',
+                    background: msg.role === 'user' ? '#4A38F2' : 'white',
                     color: msg.role === 'user' ? 'white' : '#1E293B',
                     border: msg.role === 'user' ? 'none' : '1px solid #E2E8F0',
                     fontFamily: 'Plus Jakarta Sans',
@@ -140,7 +140,7 @@ export default function AIAssistant() {
                 key={q}
                 onClick={() => send(q)}
                 className="px-2 py-1 rounded-full text-xs font-medium whitespace-nowrap hover:opacity-80 flex-shrink-0"
-                style={{ background: '#EDE9FE', color: '#8B5CF6', border: '1px solid #8B5CF6' }}
+                style={{ background: '#ECEAFE', color: '#4A38F2', border: '1px solid #4A38F2' }}
               >
                 {q}
               </button>
@@ -156,14 +156,14 @@ export default function AIAssistant() {
               placeholder="Ask about your business..."
               className="flex-1 px-3 py-2 rounded-xl text-sm outline-none"
               style={{ border: '1.5px solid #E2E8F0', fontFamily: 'Plus Jakarta Sans' }}
-              onFocus={e => e.target.style.borderColor = '#8B5CF6'}
+              onFocus={e => e.target.style.borderColor = '#4A38F2'}
               onBlur={e => e.target.style.borderColor = '#E2E8F0'}
             />
             <button
               onClick={() => send(input)}
               disabled={loading || !input.trim()}
               className="p-2 rounded-xl text-white disabled:opacity-40"
-              style={{ background: '#8B5CF6' }}
+              style={{ background: '#4A38F2' }}
             >
               <Send size={18} />
             </button>

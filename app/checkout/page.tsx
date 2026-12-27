@@ -76,7 +76,7 @@ function CheckoutContent() {
         <div className="text-center mb-8">
           <Link href="/" className="inline-flex items-center gap-2 mb-6">
             <div className="w-10 h-10 rounded-xl flex items-center justify-center text-white font-black"
-              style={{ background: '#8B5CF6', border: '2px solid #1E293B', boxShadow: '3px 3px 0px #1E293B' }}>
+              style={{ background: '#4A38F2', border: '2px solid #1E293B', boxShadow: '3px 3px 0px #1E293B' }}>
               S
             </div>
             <span className="font-black text-xl" style={{ fontFamily: 'Outfit', color: '#1E293B' }}>
@@ -93,9 +93,9 @@ function CheckoutContent() {
 
         {/* Order Summary */}
         <div className="p-6 rounded-2xl mb-6"
-          style={{ background: '#EDE9FE', border: '2px solid #8B5CF6' }}>
+          style={{ background: '#ECEAFE', border: '2px solid #4A38F2' }}>
           <p className="text-xs font-bold uppercase tracking-wide mb-3"
-            style={{ color: '#8B5CF6', fontFamily: 'Outfit' }}>
+            style={{ color: '#4A38F2', fontFamily: 'Outfit' }}>
             Order Summary
           </p>
           <div className="flex items-center justify-between">
@@ -110,7 +110,7 @@ function CheckoutContent() {
             </div>
             <div className="text-right">
               <p className="font-black text-3xl"
-                style={{ fontFamily: 'Outfit', color: '#8B5CF6' }}>
+                style={{ fontFamily: 'Outfit', color: '#4A38F2' }}>
                 {price}
               </p>
               <p className="text-xs" style={{ color: '#7C3AED' }}>per {period}</p>
@@ -128,7 +128,7 @@ function CheckoutContent() {
           <div className="space-y-3">
             <div className="flex items-center gap-3 p-3 rounded-xl"
               style={{ background: '#F8FAFC', border: '1.5px solid #E2E8F0' }}>
-              <User size={18} style={{ color: '#8B5CF6' }} />
+              <User size={18} style={{ color: '#4A38F2' }} />
               <div>
                 <p className="text-xs text-gray-400">Name</p>
                 <p className="text-sm font-semibold" style={{ color: '#1E293B' }}>
@@ -138,7 +138,7 @@ function CheckoutContent() {
             </div>
             <div className="flex items-center gap-3 p-3 rounded-xl"
               style={{ background: '#F8FAFC', border: '1.5px solid #E2E8F0' }}>
-              <Mail size={18} style={{ color: '#8B5CF6' }} />
+              <Mail size={18} style={{ color: '#4A38F2' }} />
               <div>
                 <p className="text-xs text-gray-400">Email</p>
                 <p className="text-sm font-semibold" style={{ color: '#1E293B' }}>
@@ -216,7 +216,7 @@ function CheckoutContent() {
 
         <p className="text-center mt-4">
           <Link href="/choose-plan" className="text-sm hover:underline"
-            style={{ color: '#8B5CF6', fontFamily: 'Plus Jakarta Sans' }}>
+            style={{ color: '#4A38F2', fontFamily: 'Plus Jakarta Sans' }}>
             ← Change plan
           </Link>
         </p>

@@ -26,14 +26,14 @@ const SOFTWARE_SOURCES = [
 ]
 
 const MODULE_COLORS: Record<string, { color: string; bg: string }> = {
-  Leads: { color: '#8B5CF6', bg: '#EDE9FE' },
-  CRM: { color: '#8B5CF6', bg: '#EDE9FE' },
+  Leads: { color: '#4A38F2', bg: '#ECEAFE' },
+  CRM: { color: '#4A38F2', bg: '#ECEAFE' },
   Invoices: { color: '#F472B6', bg: '#FCE7F3' },
   Products: { color: '#FBBF24', bg: '#FEF3C7' },
   Inventory: { color: '#FBBF24', bg: '#FEF3C7' },
   Employees: { color: '#34D399', bg: '#D1FAE5' },
   HR: { color: '#34D399', bg: '#D1FAE5' },
-  Projects: { color: '#8B5CF6', bg: '#EDE9FE' },
+  Projects: { color: '#4A38F2', bg: '#ECEAFE' },
 }
 
 type Step = 'upload' | 'preview' | 'importing' | 'done'
@@ -83,7 +83,7 @@ export default function ImportModal({ module, onClose, onSuccess }: Props) {
   const [error, setError] = useState('')
   const fileRef = useRef<HTMLInputElement>(null)
 
-  const { color, bg } = MODULE_COLORS[module] || { color: '#8B5CF6', bg: '#EDE9FE' }
+  const { color, bg } = MODULE_COLORS[module] || { color: '#4A38F2', bg: '#ECEAFE' }
 
   const readPreview = (f: File) => {
     const reader = new FileReader()
@@ -310,7 +310,7 @@ export default function ImportModal({ module, onClose, onSuccess }: Props) {
               {/* File stats */}
               <div className="grid grid-cols-3 gap-3">
                 {[
-                  { label: 'Total Rows', value: preview.totalRows, color: '#8B5CF6', bg: '#EDE9FE' },
+                  { label: 'Total Rows', value: preview.totalRows, color: '#4A38F2', bg: '#ECEAFE' },
                   { label: 'Total Columns', value: preview.headers.length, color: '#34D399', bg: '#D1FAE5' },
                   { label: 'Data Loss', value: 'Zero', color: '#FBBF24', bg: '#FEF3C7' },
                 ].map(s => (
@@ -480,7 +480,7 @@ export default function ImportModal({ module, onClose, onSuccess }: Props) {
               )}
 
               <div className="p-3 rounded-xl mb-5"
-                style={{ background: '#EDE9FE', border: '1.5px solid #8B5CF6' }}>
+                style={{ background: '#ECEAFE', border: '1.5px solid #4A38F2' }}>
                 <p className="text-xs text-violet-700">
                   📂 Your records now appear in the table on this page. All {result.totalColumns} original columns are preserved exactly.
                 </p>

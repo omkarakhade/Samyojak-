@@ -73,8 +73,8 @@ export default function HowToChooseAnErpPage() {
 
       <section className="px-6 pb-16">
         <div className="max-w-3xl mx-auto flex flex-wrap gap-3">
-          <Link href="/best/erp-for-small-business" className="text-sm font-bold hover:underline" style={{ color: '#8B5CF6' }}>Best ERP for small business →</Link>
-          <Link href="/pricing" className="text-sm font-bold hover:underline" style={{ color: '#8B5CF6' }}>See pricing →</Link>
+          <Link href="/best/erp-for-small-business" className="text-sm font-bold hover:underline" style={{ color: '#4A38F2' }}>Best ERP for small business →</Link>
+          <Link href="/pricing" className="text-sm font-bold hover:underline" style={{ color: '#4A38F2' }}>See pricing →</Link>
         </div>
       </section>
 

@@ -11,7 +11,7 @@ export default function Approvals() {
       requiredPlan="ERP Basic"
       addLabel="Add Request"
       color="#A78BFA"
-      bg="#EDE9FE"
+      bg="#ECEAFE"
       shadow="#A78BFA"
       fields={[
         { key: 'Request', label: 'What needs approval', type: 'text', required: true, placeholder: '10% discount for Mehta' },

@@ -65,14 +65,14 @@ export default function Signup() {
         <div className="text-center mb-8">
           <Link href="/" className="inline-flex items-center gap-2 mb-6">
             <div className="w-10 h-10 rounded-xl flex items-center justify-center text-white font-black"
-              style={{ background: '#8B5CF6', border: '2px solid #1E293B', boxShadow: '3px 3px 0px #1E293B' }}>S</div>
+              style={{ background: '#4A38F2', border: '2px solid #1E293B', boxShadow: '3px 3px 0px #1E293B' }}>S</div>
             <span className="font-black text-xl" style={{ fontFamily: 'Outfit', color: '#1E293B' }}>Samyojak</span>
           </Link>
           <h1 className="text-3xl font-black mb-2" style={{ fontFamily: 'Outfit', color: '#1E293B' }}>Create your account</h1>
           <p className="text-sm" style={{ color: '#64748B' }}>Step 1 of 2 — Account details</p>
         </div>
 
-        <div className="p-8 rounded-2xl" style={{ background: 'white', border: '2px solid #1E293B', boxShadow: '8px 8px 0px #8B5CF6' }}>
+        <div className="p-8 rounded-2xl" style={{ background: 'white', border: '2px solid #1E293B', boxShadow: '8px 8px 0px #4A38F2' }}>
           {error && (
             <div className="p-3 rounded-xl mb-4 text-sm font-medium" style={{ background: '#FEE2E2', color: '#DC2626', border: '2px solid #FCA5A5' }}>
               {error}
@@ -95,7 +95,7 @@ export default function Signup() {
                   onChange={e => setForm({ ...form, [f.key]: e.target.value })}
                   className="w-full px-4 py-3 rounded-xl outline-none transition-all"
                   style={{ border: '2px solid #CBD5E1', background: 'white', fontFamily: 'Plus Jakarta Sans', color: '#1E293B' }}
-                  onFocus={e => { e.target.style.borderColor = '#8B5CF6'; e.target.style.boxShadow = '4px 4px 0px #8B5CF6' }}
+                  onFocus={e => { e.target.style.borderColor = '#4A38F2'; e.target.style.boxShadow = '4px 4px 0px #4A38F2' }}
                   onBlur={e => { e.target.style.borderColor = '#CBD5E1'; e.target.style.boxShadow = 'none' }}
                 />
                 {f.key === 'password' && form.password.length > 0 && (() => {
@@ -117,7 +117,7 @@ export default function Signup() {
           </form>
           <p className="text-center text-sm mt-4" style={{ color: '#94A3B8' }}>
             Already have an account?{' '}
-            <Link href="/login" className="font-bold hover:underline" style={{ color: '#8B5CF6' }}>Sign in</Link>
+            <Link href="/login" className="font-bold hover:underline" style={{ color: '#4A38F2' }}>Sign in</Link>
           </p>
         </div>
       </div>

@@ -29,7 +29,7 @@ export default async function OpengraphImage() {
             width: 100,
             height: 100,
             borderRadius: 24,
-            background: '#8B5CF6',
+            background: '#4A38F2',
             border: '4px solid #1E293B',
             display: 'flex',
             alignItems: 'center',
@@ -56,7 +56,7 @@ export default async function OpengraphImage() {
           style={{
             fontSize: 40,
             fontWeight: 700,
-            background: 'linear-gradient(135deg, #8B5CF6, #F472B6)',
+            background: 'linear-gradient(135deg, #4A38F2, #F472B6)',
             backgroundClip: 'text',
             color: 'transparent',
             marginTop: 12,

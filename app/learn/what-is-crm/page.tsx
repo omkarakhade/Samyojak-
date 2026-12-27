@@ -62,8 +62,8 @@ export default function WhatIsCrmPage() {
 
       <section className="px-6 pb-16">
         <div className="max-w-3xl mx-auto flex flex-wrap gap-3">
-          <Link href="/learn/what-is-erp" className="text-sm font-bold hover:underline" style={{ color: '#8B5CF6' }}>What is ERP? →</Link>
-          <Link href="/best/crm-software" className="text-sm font-bold hover:underline" style={{ color: '#8B5CF6' }}>Best CRM software →</Link>
+          <Link href="/learn/what-is-erp" className="text-sm font-bold hover:underline" style={{ color: '#4A38F2' }}>What is ERP? →</Link>
+          <Link href="/best/crm-software" className="text-sm font-bold hover:underline" style={{ color: '#4A38F2' }}>Best CRM software →</Link>
         </div>
       </section>
 

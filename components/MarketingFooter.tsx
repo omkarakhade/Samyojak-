@@ -9,7 +9,7 @@ export default function MarketingFooter() {
           <div className="col-span-2 md:col-span-1">
             <div className="flex items-center gap-2 mb-3">
               <div className="w-8 h-8 rounded-lg flex items-center justify-center text-white font-black text-sm"
-                style={{ background: '#8B5CF6', border: '2px solid #334155' }}>
+                style={{ background: '#4A38F2', border: '2px solid #334155' }}>
                 S
               </div>
               <span className="font-black text-white" style={{ fontFamily: 'Outfit' }}>Samyojak</span>

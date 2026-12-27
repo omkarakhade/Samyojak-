@@ -17,7 +17,7 @@ export default function SeoCtaSection({ heading, subheading }: SeoCtaSectionProp
       </p>
       <Link href="/signup"
         className="px-10 py-5 text-xl rounded-full font-black text-white inline-flex items-center gap-2 hover:opacity-90 transition-opacity"
-        style={{ background: '#8B5CF6', border: '2px solid white', boxShadow: '4px 4px 0px rgba(255,255,255,0.3)' }}>
+        style={{ background: '#4A38F2', border: '2px solid white', boxShadow: '4px 4px 0px rgba(255,255,255,0.3)' }}>
         Start Trial <ArrowRight size={20} />
       </Link>
     </section>

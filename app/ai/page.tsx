@@ -161,7 +161,7 @@ function PreviewTable({ actions }: { actions: ProposedAction[] }) {
         return (
           <div key={i} className="rounded-xl overflow-hidden" style={{ border: '1.5px solid #E2E8F0' }}>
             <div className="px-3 py-1.5 text-xs font-black uppercase tracking-wide"
-              style={{ background: '#EDE9FE', color: '#8B5CF6' }}>
+              style={{ background: '#ECEAFE', color: '#4A38F2' }}>
               Add · {action.module} · {recs.length} record{recs.length > 1 ? 's' : ''}
             </div>
             <div className="overflow-x-auto">
@@ -203,7 +203,7 @@ function BarList({ items }: { items: { label: string; value: number }[] }) {
         <div key={i.label} className="flex items-center gap-2 text-xs">
           <span className="w-24 truncate text-right" style={{ color: '#64748B' }} title={i.label}>{i.label}</span>
           <div className="flex-1 h-4 rounded" style={{ background: '#F1F5F9' }}>
-            <div className="h-4 rounded" style={{ width: `${Math.max(2, (i.value / max) * 100)}%`, background: '#8B5CF6' }} />
+            <div className="h-4 rounded" style={{ width: `${Math.max(2, (i.value / max) * 100)}%`, background: '#4A38F2' }} />
           </div>
           <span className="w-20 font-bold" style={{ color: '#1E293B' }}>{i.value.toLocaleString('en-US')}</span>
         </div>
@@ -216,10 +216,10 @@ function InsightView({ card, pinned, onTogglePin }: { card: InsightCard; pinned:
   return (
     <div className="mt-3 rounded-xl overflow-hidden" style={{ border: '1.5px solid #E2E8F0' }}>
       <div className="px-3 py-2 flex items-center justify-between gap-2" style={{ background: '#F8FAFC' }}>
-        <span className="text-xs font-black uppercase tracking-wide" style={{ color: '#8B5CF6' }}>{card.title}</span>
+        <span className="text-xs font-black uppercase tracking-wide" style={{ color: '#4A38F2' }}>{card.title}</span>
         <button onClick={onTogglePin}
           className="flex items-center gap-1 text-xs font-bold px-2 py-1 rounded-full"
-          style={{ background: pinned ? '#EDE9FE' : 'white', color: '#8B5CF6', border: '1.5px solid #C4B5FD' }}>
+          style={{ background: pinned ? '#ECEAFE' : 'white', color: '#4A38F2', border: '1.5px solid #C9C2FF' }}>
           {pinned ? <PinOff size={12} /> : <Pin size={12} />} {pinned ? 'Unpin' : 'Pin'}
         </button>
       </div>
@@ -279,9 +279,9 @@ function MigrationView({
   const editable = status === 'pending' && !busy
   return (
     <div className="mt-3 rounded-xl overflow-hidden" style={{ border: '1.5px solid #E2E8F0' }}>
-      <div className="px-3 py-2 flex items-center gap-2 flex-wrap" style={{ background: '#EDE9FE' }}>
-        <FileText size={14} style={{ color: '#8B5CF6' }} />
-        <span className="text-xs font-black" style={{ color: '#8B5CF6' }}>{plan.fileName}</span>
+      <div className="px-3 py-2 flex items-center gap-2 flex-wrap" style={{ background: '#ECEAFE' }}>
+        <FileText size={14} style={{ color: '#4A38F2' }} />
+        <span className="text-xs font-black" style={{ color: '#4A38F2' }}>{plan.fileName}</span>
         <span className="text-xs" style={{ color: '#64748B' }}>· {plan.total.toLocaleString('en-US')} rows · {plan.headers.length} columns</span>
       </div>
       <div className="px-3 py-3 space-y-3">
@@ -289,7 +289,7 @@ function MigrationView({
           <span className="text-xs font-bold" style={{ color: '#64748B' }}>Move into</span>
           <select value={plan.module} disabled={!editable} onChange={e => onModuleChange(e.target.value)}
             className="text-xs font-bold rounded-lg px-2 py-1 outline-none"
-            style={{ border: '1.5px solid #C4B5FD', color: '#8B5CF6', background: 'white' }}>
+            style={{ border: '1.5px solid #C9C2FF', color: '#4A38F2', background: 'white' }}>
             {Object.keys(MODULE_FIELDS).map(m => <option key={m} value={m}>{MODULE_LABELS[m] || m}</option>)}
           </select>
           {plan.confidence > 0 && (
@@ -1064,8 +1064,8 @@ export default function AIAssistant() {
         <div className="rounded-2xl overflow-hidden text-center p-10"
           style={{ background: '#1E293B', border: '2px solid #334155' }}>
           <div className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-5"
-            style={{ background: 'rgba(139,92,246,0.2)', border: '2px solid rgba(139,92,246,0.4)' }}>
-            <Lock size={28} style={{ color: '#8B5CF6' }} />
+            style={{ background: 'rgba(74,56,242,0.2)', border: '2px solid rgba(74,56,242,0.4)' }}>
+            <Lock size={28} style={{ color: '#4A38F2' }} />
           </div>
           <h2 className="text-2xl font-black text-white mb-3" style={{ fontFamily: 'Outfit' }}>
             {ent?.status === 'expired' ? 'Your free trial has ended' : 'Start with a plan'}
@@ -1078,7 +1078,7 @@ export default function AIAssistant() {
           </p>
           <a href="/choose-plan"
             className="inline-flex items-center gap-2 px-8 py-3 rounded-full text-sm font-black text-white hover:opacity-90 transition-opacity"
-            style={{ background: '#8B5CF6', border: '2px solid rgba(139,92,246,0.5)' }}>
+            style={{ background: '#4A38F2', border: '2px solid rgba(74,56,242,0.5)' }}>
             <Zap size={16} /> Choose a plan
           </a>
         </div>
@@ -1093,11 +1093,9 @@ export default function AIAssistant() {
 
         {/* Header */}
         <div className="flex items-center gap-3 mb-4 flex-shrink-0">
-          <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: '#8B5CF6' }}>
-            <Brain size={20} className="text-white" />
-          </div>
+          <div className="orb w-10 h-10 flex-shrink-0" aria-hidden />
           <div>
-            <h2 className="text-xl font-black text-gray-900 dark:text-white" style={{ fontFamily: 'Outfit' }}>
+            <h2 className="serif text-[26px] leading-none text-gray-900 dark:text-white">
               Samyojak
             </h2>
             <div className="flex items-center gap-1.5">
@@ -1133,7 +1131,7 @@ export default function AIAssistant() {
             {pins.map(id => (
               <button key={id} onClick={() => showPinned(id)}
                 className="flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold"
-                style={{ background: '#EDE9FE', color: '#8B5CF6', border: '1.5px solid #C4B5FD' }}>
+                style={{ background: '#ECEAFE', color: '#4A38F2', border: '1.5px solid #C9C2FF' }}>
                 <Pin size={11} /> {PIN_LABELS[id]}
               </button>
             ))}
@@ -1153,26 +1151,26 @@ export default function AIAssistant() {
                 <span className="text-xs text-gray-500">Analyzing your data...</span>
               </div>
             ) : (
-              <p className="text-sm leading-relaxed" style={{ color: '#C4B5FD' }}>{plainText(greeting)}</p>
+              <p className="text-sm leading-relaxed" style={{ color: '#C9C2FF' }}>{plainText(greeting)}</p>
             )}
           </div>
         )}
 
         {/* First visit with an empty account */}
         {messages.length === 0 && summary && !summary.hasData && !welcomeDone && (
-          <div className="p-4 rounded-2xl mb-4 flex-shrink-0" style={{ background: '#FFFFFF', border: '2px solid #1E293B', boxShadow: '4px 4px 0px #8B5CF6' }}>
+          <div className="p-4 rounded-2xl mb-4 flex-shrink-0" style={{ background: '#FCFAF4', border: '1px solid #E6DECD' }}>
             <p className="text-sm font-black mb-1" style={{ color: '#1E293B', fontFamily: 'Outfit' }}>Welcome to Samyojak</p>
             <p className="text-sm mb-3" style={{ color: '#475569' }}>Do you already have business records somewhere (a spreadsheet, another software), or are you starting fresh?</p>
             <div className="flex flex-col sm:flex-row gap-2">
               <button onClick={chooseNewUser} className="candy-btn px-4 py-2.5 text-sm">I'm new, starting fresh</button>
-              <button onClick={chooseMigrate} className="px-4 py-2.5 rounded-xl text-sm font-bold" style={{ background: '#EDE9FE', color: '#6D28D9', border: '2px solid #C4B5FD' }}>I have old data to bring in</button>
+              <button onClick={chooseMigrate} className="px-4 py-2.5 rounded-xl text-sm font-bold" style={{ background: '#ECEAFE', color: '#6D28D9', border: '2px solid #C9C2FF' }}>I have old data to bring in</button>
             </div>
             <p className="text-xs font-bold uppercase tracking-wide mt-4 mb-2" style={{ color: '#94A3B8' }}>Not sure what to type? Tap one to see it work</p>
             <div className="flex flex-wrap gap-2">
               {FIRST_STEPS.map(s => (
                 <button key={s} onClick={() => { finishWelcome(); sendMessage(s) }}
                   className="px-3 py-1.5 rounded-full text-xs font-bold"
-                  style={{ background: 'white', color: '#6D28D9', border: '1.5px solid #C4B5FD' }}>
+                  style={{ background: 'white', color: '#6D28D9', border: '1.5px solid #C9C2FF' }}>
                   {s}
                 </button>
               ))}
@@ -1216,7 +1214,7 @@ export default function AIAssistant() {
                 <button key={q}
                   onClick={() => sendMessage(q, true)}
                   className="px-3 py-1.5 rounded-full text-xs font-medium hover:opacity-80 transition-opacity"
-                  style={{ background: '#EDE9FE', color: '#8B5CF6', border: '1.5px solid #C4B5FD' }}>
+                  style={{ background: '#ECEAFE', color: '#4A38F2', border: '1.5px solid #C9C2FF' }}>
                   {q}
                 </button>
               ))}
@@ -1230,7 +1228,7 @@ export default function AIAssistant() {
             <div key={i} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
               {msg.role === 'ai' && (
                 <div className="w-7 h-7 rounded-lg flex items-center justify-center mr-2 flex-shrink-0 mt-1"
-                  style={{ background: '#8B5CF6' }}>
+                  style={{ background: '#4A38F2' }}>
                   <Brain size={14} className="text-white" />
                 </div>
               )}
@@ -1239,7 +1237,7 @@ export default function AIAssistant() {
                   msg.actions || msg.card || msg.migration ? 'w-full max-w-full md:max-w-4xl' : 'max-w-[88%] md:max-w-3xl'
                 } ${msg.role === 'user' ? 'text-white' : 'dark:text-gray-200 text-gray-800'}`}
                 style={{
-                  background: msg.role === 'user' ? '#8B5CF6' : 'white',
+                  background: msg.role === 'user' ? '#4A38F2' : 'white',
                   border: msg.role === 'ai' ? '1.5px solid #E2E8F0' : 'none',
                 }}>
                 {msg.role === 'ai' ? plainText(msg.text) : msg.text}
@@ -1311,7 +1309,7 @@ export default function AIAssistant() {
                       {msg.suggestions.map(s => (
                         <button key={s.label} onClick={() => useSuggestion(s)}
                           className="px-3 py-1.5 rounded-full text-xs font-medium hover:opacity-80"
-                          style={{ background: '#EDE9FE', color: '#6D28D9', border: '1.5px solid #C4B5FD' }}>
+                          style={{ background: '#ECEAFE', color: '#6D28D9', border: '1.5px solid #C9C2FF' }}>
                           {s.label}
                         </button>
                       ))}
@@ -1323,7 +1321,7 @@ export default function AIAssistant() {
                   <div className="flex flex-wrap gap-2 mt-3">
                     <button onClick={() => { setTimeout(() => inputRef.current?.focus(), 0) }}
                       className="px-3 py-1.5 rounded-full text-xs font-bold"
-                      style={{ background: '#EDE9FE', color: '#6D28D9', border: '1.5px solid #C4B5FD' }}>
+                      style={{ background: '#ECEAFE', color: '#6D28D9', border: '1.5px solid #C9C2FF' }}>
                       I have it, let me type it
                     </button>
                     <button onClick={() => sendMessage(DONT_HAVE_IT)}
@@ -1349,7 +1347,7 @@ export default function AIAssistant() {
           {loading && (
             <div className="flex justify-start">
               <div className="w-7 h-7 rounded-lg flex items-center justify-center mr-2 flex-shrink-0"
-                style={{ background: '#8B5CF6' }}>
+                style={{ background: '#4A38F2' }}>
                 <Brain size={14} className="text-white" />
               </div>
               <div className="px-4 py-3 rounded-2xl" style={{ background: 'white', border: '1.5px solid #E2E8F0' }}>
@@ -1400,7 +1398,7 @@ export default function AIAssistant() {
             aria-label="Attach a file"
             title="Attach a sheet, a PDF, or a photo of a bill or stock list"
             className="px-4 py-4 rounded-2xl font-bold text-sm disabled:opacity-40 flex-shrink-0"
-            style={{ background: '#EDE9FE', color: '#8B5CF6', border: '1.5px solid #C4B5FD' }}>
+            style={{ background: '#ECEAFE', color: '#4A38F2', border: '1.5px solid #C9C2FF' }}>
             <Paperclip size={18} />
           </button>
           <VoiceButton getText={() => input} setText={setInput} disabled={loading} />
@@ -1416,7 +1414,7 @@ export default function AIAssistant() {
             onClick={() => sendMessage()}
             disabled={!input.trim() || loading}
             className="px-5 py-4 rounded-2xl text-white font-bold text-sm disabled:opacity-40 transition-opacity hover:opacity-90 flex-shrink-0"
-            style={{ background: '#8B5CF6' }}>
+            style={{ background: '#4A38F2' }}>
             <Send size={18} />
           </button>
         </div>
@@ -1436,7 +1434,7 @@ export default function AIAssistant() {
             ].map(l => (
               <a key={l.href} href={l.href}
                 className="flex items-center gap-2 text-sm font-medium hover:opacity-80"
-                style={{ color: '#8B5CF6' }}>
+                style={{ color: '#4A38F2' }}>
                 <LayoutDashboard size={14} /> {l.label}
               </a>
             ))}
@@ -1452,7 +1450,7 @@ export default function AIAssistant() {
                 <button key={id} onClick={() => showPinned(id)}
                   className="w-full flex items-center gap-2 text-sm font-medium text-left hover:opacity-80"
                   style={{ color: '#1E293B' }}>
-                  <Pin size={13} style={{ color: '#8B5CF6' }} /> {PIN_LABELS[id]}
+                  <Pin size={13} style={{ color: '#4A38F2' }} /> {PIN_LABELS[id]}
                 </button>
               ))}
             </div>

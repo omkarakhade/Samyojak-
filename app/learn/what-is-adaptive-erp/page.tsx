@@ -62,8 +62,8 @@ export default function WhatIsAdaptiveErpPage() {
 
       <section className="px-6 pb-16">
         <div className="max-w-3xl mx-auto flex flex-wrap gap-3">
-          <Link href="/best/adaptive-erp" className="text-sm font-bold hover:underline" style={{ color: '#8B5CF6' }}>Best adaptive ERP →</Link>
-          <Link href="/features/csv-import-export" className="text-sm font-bold hover:underline" style={{ color: '#8B5CF6' }}>See CSV import features →</Link>
+          <Link href="/best/adaptive-erp" className="text-sm font-bold hover:underline" style={{ color: '#4A38F2' }}>Best adaptive ERP →</Link>
+          <Link href="/features/csv-import-export" className="text-sm font-bold hover:underline" style={{ color: '#4A38F2' }}>See CSV import features →</Link>
         </div>
       </section>
 

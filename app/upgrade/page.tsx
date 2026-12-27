@@ -56,14 +56,14 @@ export default function UpgradePage() {
         <Link
           href="/pricing"
           className="w-full flex items-center justify-center gap-2 py-4 rounded-full font-black text-base mb-4"
-          style={{ background: '#8B5CF6', color: 'white', border: '2px solid #1E293B', boxShadow: '4px 4px 0px #1E293B' }}
+          style={{ background: '#4A38F2', color: 'white', border: '2px solid #1E293B', boxShadow: '4px 4px 0px #1E293B' }}
         >
           Choose a Plan <ArrowRight className="h-4 w-4" />
         </Link>
 
         <p className="text-xs" style={{ color: '#94A3B8' }}>
           Questions?{' '}
-          <a href="mailto:hello@samyojak-erp.com" style={{ color: '#8B5CF6', fontWeight: 700 }}>Talk to us</a>
+          <a href="mailto:hello@samyojak-erp.com" style={{ color: '#4A38F2', fontWeight: 700 }}>Talk to us</a>
         </p>
       </div>
     </div>
