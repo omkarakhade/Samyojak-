@@ -181,15 +181,17 @@ export default function Home() {
           style={{ background: 'rgba(252,250,244,0.86)', backdropFilter: 'blur(16px)', border: '1px solid #E6DECD', boxShadow: '0 12px 40px rgba(60,40,140,.08)', isolation: 'isolate' }}>
           <div className="flex items-center justify-between">
             <Link href="/" className="flex items-center gap-2.5">
-              <span className="w-[30px] h-[30px] rounded-[9px] grid place-items-center serif italic text-[19px]" style={{ background: '#14120F', color: '#F4EFE4' }}>S</span>
+              <span className="w-9 h-9 rounded-xl grid place-items-center text-white font-black text-base flex-shrink-0" style={{ background: '#4A38F2' }}>S</span>
               <span className="serif text-[24px]" style={{ color: '#14120F' }}>Samyojak</span>
             </Link>
             <div className="hidden md:flex items-center gap-8 text-[13.5px]" style={{ color: '#3b382f' }}>
               {navLinks.map(l => <Link key={l.label} href={l.href} className="hover:opacity-60 transition-opacity">{l.label}</Link>)}
             </div>
             <div className="flex items-center gap-2">
-              <Link href="/login" className="pill p-out hidden md:inline-flex">Sign in</Link>
-              <Link href="/signup" className="pill p-ink hidden sm:inline-flex" onClick={() => trackEvent('nav_cta_click')}>Start free trial <ArrowRight size={15} /></Link>
+              <div className="hidden md:flex items-center gap-2">
+                <Link href="/login" className="pill p-out">Sign in</Link>
+                <Link href="/signup" className="pill p-ink" onClick={() => trackEvent('nav_cta_click')}>Start free trial <ArrowRight size={15} /></Link>
+              </div>
               <button onClick={() => setMobileMenu(!mobileMenu)} aria-label="Menu" className="md:hidden p-2 rounded-xl" style={{ border: '1px solid #E6DECD', background: '#FCFAF4' }}>
                 {mobileMenu ? <X size={20} /> : <Menu size={20} />}
               </button>

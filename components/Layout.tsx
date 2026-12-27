@@ -148,8 +148,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       {/* Logo */}
       <div className="flex items-center gap-3 px-4 py-5 border-b dark:border-white/10 border-gray-100">
         <div
-          className="w-9 h-9 rounded-[11px] flex items-center justify-center serif italic text-[22px] flex-shrink-0"
-          style={{ background: '#14120F', color: '#F4EFE4' }}>
+          className="w-9 h-9 rounded-xl flex items-center justify-center text-white font-black text-base flex-shrink-0"
+          style={{ background: '#4A38F2' }}>
           S
         </div>
         {!collapsed && (
@@ -322,8 +322,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </button>
           <div className="flex items-center gap-2">
             <div
-              className="w-7 h-7 rounded-lg flex items-center justify-center serif italic text-[18px]"
-              style={{ background: '#14120F', color: '#F4EFE4' }}>
+              className="w-7 h-7 rounded-lg flex items-center justify-center text-white font-black text-sm"
+              style={{ background: '#4A38F2' }}>
               S
             </div>
             <span
