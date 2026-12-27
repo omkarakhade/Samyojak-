@@ -5,7 +5,7 @@ import { supabase } from '@/lib/supabase'
 import { useRouter } from 'next/navigation'
 import {
   Users, FileText, Package, UserCheck, FolderOpen,
-  Brain, Send, Star, TrendingUp, Lock,
+  Send, Star, TrendingUp, Lock,
   FileCheck, BarChart3, UserPlus, RefreshCw, BookOpen
 } from 'lucide-react'
 import { getPlanFromMetadata } from '@/lib/planAccess'
@@ -151,23 +151,23 @@ export default function Dashboard() {
 
   // ALL modules including new ones
   const moduleCards = [
-    { label: 'Leads', value: stats.leads, sub: `${stats.convertedLeads} converted`, icon: Users, color: '#8B5CF6', bg: '#EDE9FE', path: '/crm' },
-    { label: 'Quotations', value: stats.quotations, sub: 'sales quotes', icon: FileCheck, color: '#34D399', bg: '#D1FAE5', path: '/quotations', badge: '🆕' },
-    { label: 'Invoices', value: stats.invoices, sub: `${stats.paidInvoices} paid`, icon: FileText, color: '#F472B6', bg: '#FCE7F3', path: '/invoices' },
-    { label: 'Products', value: stats.products, sub: 'in inventory', icon: Package, color: '#FBBF24', bg: '#FEF3C7', path: '/inventory' },
-    { label: 'Employees', value: stats.employees, sub: 'team members', icon: UserCheck, color: '#34D399', bg: '#D1FAE5', path: '/hr' },
-    { label: 'Candidates', value: stats.recruiting, sub: 'in pipeline', icon: UserPlus, color: '#8B5CF6', bg: '#EDE9FE', path: '/recruiting', badge: '🆕' },
-    { label: 'Projects', value: stats.projects, sub: 'being tracked', icon: FolderOpen, color: '#F472B6', bg: '#FCE7F3', path: '/projects' },
-    { label: 'BI Charts', value: '↗', sub: 'live analytics', icon: BarChart3, color: '#FBBF24', bg: '#FEF3C7', path: '/bi', badge: '🆕' },
+    { label: 'Leads', value: stats.leads, sub: `${stats.convertedLeads} converted`, icon: Users, color: '#4A38F2', bg: '#ECEAFE', path: '/crm' },
+    { label: 'Quotations', value: stats.quotations, sub: 'sales quotes', icon: FileCheck, color: '#1F7A45', bg: '#E4F6D9', path: '/quotations', badge: '🆕' },
+    { label: 'Invoices', value: stats.invoices, sub: `${stats.paidInvoices} paid`, icon: FileText, color: '#C0452E', bg: '#FBE6DF', path: '/invoices' },
+    { label: 'Products', value: stats.products, sub: 'in inventory', icon: Package, color: '#B26A00', bg: '#FBEFD2', path: '/inventory' },
+    { label: 'Employees', value: stats.employees, sub: 'team members', icon: UserCheck, color: '#1F7A45', bg: '#E4F6D9', path: '/hr' },
+    { label: 'Candidates', value: stats.recruiting, sub: 'in pipeline', icon: UserPlus, color: '#4A38F2', bg: '#ECEAFE', path: '/recruiting', badge: '🆕' },
+    { label: 'Projects', value: stats.projects, sub: 'being tracked', icon: FolderOpen, color: '#C0452E', bg: '#FBE6DF', path: '/projects' },
+    { label: 'BI Charts', value: '↗', sub: 'live analytics', icon: BarChart3, color: '#B26A00', bg: '#FBEFD2', path: '/bi', badge: '🆕' },
   ]
 
   const quickActions = [
-    { label: 'Add Lead', path: '/crm', color: '#8B5CF6', bg: '#EDE9FE', emoji: '👥' },
-    { label: 'New Quote', path: '/quotations', color: '#34D399', bg: '#D1FAE5', emoji: '📋' },
-    { label: 'Invoice', path: '/invoices', color: '#F472B6', bg: '#FCE7F3', emoji: '📄' },
-    { label: 'Inventory', path: '/inventory', color: '#FBBF24', bg: '#FEF3C7', emoji: '📦' },
-    { label: 'Hiring', path: '/recruiting', color: '#8B5CF6', bg: '#EDE9FE', emoji: '🧑‍💼' },
-    { label: 'BI Charts', path: '/bi', color: '#F472B6', bg: '#FCE7F3', emoji: '📊' },
+    { label: 'Add Lead', path: '/crm', color: '#4A38F2', bg: '#ECEAFE', emoji: '👥' },
+    { label: 'New Quote', path: '/quotations', color: '#1F7A45', bg: '#E4F6D9', emoji: '📋' },
+    { label: 'Invoice', path: '/invoices', color: '#C0452E', bg: '#FBE6DF', emoji: '📄' },
+    { label: 'Inventory', path: '/inventory', color: '#B26A00', bg: '#FBEFD2', emoji: '📦' },
+    { label: 'Hiring', path: '/recruiting', color: '#4A38F2', bg: '#ECEAFE', emoji: '🧑‍💼' },
+    { label: 'BI Charts', path: '/bi', color: '#C0452E', bg: '#FBE6DF', emoji: '📊' },
   ]
 
   return (
@@ -186,10 +186,11 @@ export default function Dashboard() {
         {/* Header */}
         <div className="flex items-start justify-between gap-4 flex-wrap">
           <div>
-            <h2 className="text-2xl font-black text-gray-900 dark:text-white" style={{ fontFamily: 'Outfit' }}>
-              {greeting()}, {user?.user_metadata?.full_name?.split(' ')[0] || 'there'} 👋
+            <div className="lab mb-1">{greeting()}</div>
+            <h2 className="serif text-[40px] sm:text-[52px] leading-[0.95] text-gray-900 dark:text-white">
+              Namaste, <i>{user?.user_metadata?.full_name?.split(' ')[0] || 'there'}</i>
             </h2>
-            <p className="text-gray-500 text-sm mt-1">
+            <p className="text-sm mt-2" style={{ color: '#7A7466' }}>
               {new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
             </p>
           </div>
@@ -197,16 +198,16 @@ export default function Dashboard() {
             {isAdmin && (
               <a href="/admin"
                 className="px-3 py-1.5 rounded-full text-xs font-black hover:opacity-80 transition-opacity"
-                style={{ background: '#EF4444', color: 'white' }}>
-                🛡️ Admin Panel
+                style={{ background: '#C0452E', color: 'white' }}>
+                Admin Panel
               </a>
             )}
             <span className={`px-3 py-1.5 rounded-full text-xs font-bold ${
-              plan === 'Complete' ? 'bg-purple-100 text-purple-700' :
-              plan === 'Business' ? 'bg-blue-100 text-blue-700' :
-              plan === 'ERP Basic' ? 'bg-green-100 text-green-700' :
-              plan === 'CRM Starter' ? 'bg-yellow-100 text-yellow-700' :
-              'bg-gray-100 text-gray-600'
+              plan === 'Complete' ? 'bg-[#14120F] text-white' :
+              plan === 'Business' ? 'bg-[#E4F6D9] text-[#1F7A45]' :
+              plan === 'ERP Basic' ? 'bg-[#FBEFD2] text-[#9A6A12]' :
+              plan === 'CRM Starter' ? 'bg-[#ECEAFE] text-[#4A38F2]' :
+              'bg-[#EFE9DA] text-[#6b665a]'
             }`}>
               {plan}
             </span>
@@ -216,7 +217,7 @@ export default function Dashboard() {
                 setShowOnboarding(true)
               }}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold hover:opacity-80 transition-opacity"
-              style={{ background: '#EDE9FE', color: '#8B5CF6' }}>
+              style={{ background: '#ECEAFE', color: '#4A38F2' }}>
               <BookOpen size={12} /> Tour
             </button>
           </div>
@@ -224,22 +225,22 @@ export default function Dashboard() {
 
         {/* NEW FEATURES BANNER */}
         <div className="p-4 rounded-2xl"
-          style={{ background: '#0F172A', border: '2px solid #334155' }}>
-          <p className="text-xs font-black mb-3" style={{ color: '#8B5CF6' }}>🆕 NEW FEATURES ADDED</p>
+          style={{ background: '#FCFAF4', border: '1px solid #E6DECD' }}>
+          <p className="lab mb-3">Also inside</p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             {[
               { emoji: '📋', title: 'Sales Quotations', desc: 'Build quotes, PDF download', path: '/quotations', color: '#34D399' },
-              { emoji: '📊', title: 'BI Dashboard', desc: 'Live charts all modules', path: '/bi', color: '#8B5CF6' },
+              { emoji: '📊', title: 'BI Dashboard', desc: 'Live charts all modules', path: '/bi', color: '#4A38F2' },
               { emoji: '🔄', title: 'Recurring Invoices', desc: 'Auto-billing on schedule', path: '/invoices', color: '#F472B6' },
               { emoji: '🧑‍💼', title: 'Recruiting', desc: 'Applied → Hired pipeline', path: '/recruiting', color: '#FBBF24' },
             ].map(f => (
               <a key={f.title} href={f.path}
                 className="flex items-start gap-2 p-3 rounded-xl hover:opacity-80 transition-opacity cursor-pointer"
-                style={{ background: 'rgba(255,255,255,0.05)', border: `1px solid ${f.color}30` }}>
+                style={{ background: '#fff', border: '1px solid #E6DECD' }}>
                 <span className="text-lg flex-shrink-0">{f.emoji}</span>
                 <div>
-                  <p className="text-xs font-bold text-white" style={{ fontFamily: 'Outfit' }}>{f.title}</p>
-                  <p className="text-xs" style={{ color: '#64748B' }}>{f.desc}</p>
+                  <p className="text-xs font-semibold" style={{ color: '#14120F' }}>{f.title}</p>
+                  <p className="text-xs" style={{ color: '#7A7466' }}>{f.desc}</p>
                 </div>
               </a>
             ))}
@@ -249,47 +250,44 @@ export default function Dashboard() {
         {/* AI SECTION */}
         {canUseAI ? (
           <div className="rounded-2xl overflow-hidden"
-            style={{ background: '#0F172A', border: '2px solid #334155', boxShadow: '6px 6px 0px #8B5CF6' }}>
-            <div className="p-5">
+            style={{ background: '#14120F', boxShadow: '0 30px 60px rgba(20,18,15,.22)' }}>
+            <div className="p-5 sm:p-6">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
-                  style={{ background: '#8B5CF6' }}>
-                  <Brain size={20} className="text-white" />
-                </div>
+                <div className="orb w-11 h-11 flex-shrink-0" aria-hidden />
                 <div>
-                  <p className="font-black text-white" style={{ fontFamily: 'Outfit' }}>
-                    AI Business Intelligence
+                  <p className="serif text-[22px] leading-none text-white">
+                    Ask your <i style={{ color: '#8BEA6B' }}>business</i>
                   </p>
-                  <p className="text-xs text-green-400">Reading your live data in real-time</p>
+                  <p className="text-xs mt-1" style={{ color: '#B9B4A6' }}>Reads your live data</p>
                 </div>
                 <div className="ml-auto flex items-center gap-1.5 flex-shrink-0">
-                  <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse"></div>
-                  <span className="text-xs text-green-400">Live</span>
+                  <div className="w-2 h-2 rounded-full animate-pulse" style={{ background: '#8BEA6B' }}></div>
+                  <span className="text-xs" style={{ color: '#8BEA6B' }}>Live</span>
                 </div>
               </div>
 
               {aiLoading ? (
                 <div className="flex items-center gap-2 py-2 mb-4">
                   {[0, 150, 300].map(d => (
-                    <div key={d} className="w-2 h-2 rounded-full bg-violet-400 animate-bounce"
+                    <div key={d} className="w-2 h-2 rounded-full bg-[#8BEA6B] animate-bounce"
                       style={{ animationDelay: `${d}ms` }} />
                   ))}
                   <span className="text-xs text-gray-500">Analyzing your data...</span>
                 </div>
               ) : aiGreeting ? (
                 <p className="text-sm leading-relaxed mb-4"
-                  style={{ color: '#C4B5FD', fontFamily: 'Plus Jakarta Sans' }}>
+                  style={{ color: '#E8E3D6' }}>
                   {aiGreeting}
                 </p>
               ) : null}
 
               {(aiReply || aiChatLoading) && (
                 <div className="mb-4 p-3 rounded-xl text-sm leading-relaxed"
-                  style={{ background: 'rgba(139,92,246,0.15)', color: '#E9D5FF', border: '1px solid rgba(139,92,246,0.3)' }}>
+                  style={{ background: 'rgba(255,255,255,.07)', color: '#F4EFE4', border: '1px solid rgba(255,255,255,.14)' }}>
                   {aiChatLoading ? (
                     <div className="flex items-center gap-2">
                       {[0, 150, 300].map(d => (
-                        <div key={d} className="w-2 h-2 rounded-full bg-violet-400 animate-bounce"
+                        <div key={d} className="w-2 h-2 rounded-full bg-[#8BEA6B] animate-bounce"
                           style={{ animationDelay: `${d}ms` }} />
                       ))}
                     </div>
@@ -303,7 +301,7 @@ export default function Dashboard() {
                   onChange={e => setAiInput(e.target.value)}
                   onKeyDown={e => e.key === 'Enter' && !e.shiftKey && askAI()}
                   placeholder="Ask AI about your business..."
-                  className="flex-1 px-3 py-2 rounded-xl text-sm outline-none"
+                  className="flex-1 px-4 py-2.5 rounded-full text-sm outline-none"
                   style={{
                     background: 'rgba(255,255,255,0.08)',
                     border: '1px solid rgba(255,255,255,0.15)',
@@ -313,8 +311,8 @@ export default function Dashboard() {
                 <button
                   onClick={askAI}
                   disabled={aiChatLoading || !aiInput.trim()}
-                  className="px-4 py-2 rounded-xl text-white font-bold text-sm disabled:opacity-40 flex-shrink-0"
-                  style={{ background: '#8B5CF6' }}>
+                  className="px-4 py-2 rounded-full font-bold text-sm disabled:opacity-40 flex-shrink-0"
+                  style={{ background: '#8BEA6B', color: '#14120F' }}>
                   <Send size={16} />
                 </button>
               </div>
@@ -325,9 +323,9 @@ export default function Dashboard() {
                     onClick={() => { setAiInput(q); setTimeout(() => askAI(), 50) }}
                     className="px-2 py-1 rounded-full text-xs font-medium hover:opacity-80 transition-opacity"
                     style={{
-                      background: 'rgba(139,92,246,0.2)',
-                      color: '#C4B5FD',
-                      border: '1px solid rgba(139,92,246,0.3)',
+                      background: 'rgba(255,255,255,.08)',
+                      color: '#E8E3D6',
+                      border: '1px solid rgba(255,255,255,.16)',
                     }}>
                     {q}
                   </button>
@@ -337,23 +335,23 @@ export default function Dashboard() {
           </div>
         ) : (
           <div className="rounded-2xl overflow-hidden"
-            style={{ background: '#1E293B', border: '2px solid #334155' }}>
+            style={{ background: '#14120F' }}>
             <div className="p-5 flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0"
-                style={{ background: 'rgba(139,92,246,0.2)', border: '2px solid rgba(139,92,246,0.3)' }}>
-                <Lock size={22} style={{ color: '#8B5CF6' }} />
+              <div className="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0"
+                style={{ background: 'rgba(255,255,255,.08)', border: '1px solid rgba(255,255,255,.16)' }}>
+                <Lock size={20} style={{ color: '#8BEA6B' }} />
               </div>
               <div className="flex-1">
-                <p className="font-black text-white" style={{ fontFamily: 'Outfit' }}>
-                  AI Business Intelligence
+                <p className="serif text-[22px] leading-none text-white">
+                  Ask your <i style={{ color: '#8BEA6B' }}>business</i>
                 </p>
-                <p className="text-sm text-gray-500">
+                <p className="text-sm mt-1" style={{ color: '#B9B4A6' }}>
                   Upgrade to Complete plan to unlock AI that reads your live data
                 </p>
               </div>
               <a href="/pricing"
-                className="px-4 py-2 rounded-xl text-sm font-bold flex-shrink-0 hover:opacity-90 transition-opacity"
-                style={{ background: '#8B5CF6', color: 'white' }}>
+                className="px-4 py-2 rounded-full text-sm font-bold flex-shrink-0 hover:opacity-90 transition-opacity"
+                style={{ background: '#8BEA6B', color: '#14120F' }}>
                 Upgrade
               </a>
             </div>
@@ -363,28 +361,28 @@ export default function Dashboard() {
         {/* ALL MODULE STATS including new ones */}
         {loading ? (
           <div className="flex justify-center py-8">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-violet-500"></div>
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#4A38F2]"></div>
           </div>
         ) : (
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {moduleCards.map(m => (
               <a key={m.label} href={m.path}
-                className="block bg-white dark:bg-[#1a2740] rounded-2xl p-4 hover:shadow-lg transition-all hover:-translate-y-0.5 relative"
-                style={{ border: '2px solid #E2E8F0', boxShadow: '4px 4px 0px #E2E8F0' }}>
+                className="bcard block p-4 transition-transform hover:-translate-y-1 relative"
+                style={{ borderRadius: 22 }}>
                 {m.badge && (
                   <span className="absolute top-2 right-2 text-xs font-black px-1.5 py-0.5 rounded-full"
-                    style={{ background: '#D1FAE5', color: '#065F46', fontSize: '9px' }}>
-                    {m.badge}
+                    style={{ background: '#8BEA6B', color: '#14120F', fontSize: '9px' }}>
+                    New
                   </span>
                 )}
                 <div className="w-9 h-9 rounded-xl flex items-center justify-center mb-3"
-                  style={{ background: m.bg, border: `2px solid ${m.color}` }}>
+                  style={{ background: m.bg }}>
                   <m.icon size={18} style={{ color: m.color }} />
                 </div>
-                <p className="text-gray-500 dark:text-gray-400 text-xs uppercase font-semibold mb-1">
+                <p className="lab mb-1">
                   {m.label}
                 </p>
-                <p className="text-2xl font-black text-gray-900 dark:text-white" style={{ fontFamily: 'Outfit' }}>
+                <p className="serif text-[40px] leading-none text-gray-900 dark:text-white">
                   {m.value}
                 </p>
                 <p className="text-xs mt-0.5" style={{ color: m.color }}>{m.sub}</p>
@@ -396,7 +394,7 @@ export default function Dashboard() {
         {/* Overdue alert */}
         {stats.overdueInvoices > 0 && (
           <div className="p-4 rounded-xl flex items-center gap-3"
-            style={{ background: '#FEF2F2', border: '1.5px solid #FCA5A5' }}>
+            style={{ background: '#FBE6DF', border: '1px solid #E8B5A8' }}>
             <span className="text-lg">⚠️</span>
             <div>
               <p className="text-sm font-bold text-red-800">
@@ -411,11 +409,10 @@ export default function Dashboard() {
         )}
 
         {/* Business Snapshot */}
-        <div className="bg-white dark:bg-[#1a2740] rounded-2xl p-5"
-          style={{ border: '2px solid #E2E8F0', boxShadow: '4px 4px 0px #E2E8F0' }}>
+        <div className="bcard p-5">
           <div className="flex items-center gap-2 mb-4">
-            <TrendingUp size={18} style={{ color: '#34D399' }} />
-            <h3 className="font-bold text-gray-900 dark:text-white text-sm" style={{ fontFamily: 'Outfit' }}>
+            <TrendingUp size={18} style={{ color: '#1F7A45' }} />
+            <h3 className="serif text-[22px] text-gray-900 dark:text-white">
               Business Snapshot
             </h3>
           </div>
@@ -424,18 +421,18 @@ export default function Dashboard() {
               {
                 label: 'Conversion Rate',
                 value: stats.leads > 0 ? `${Math.round((stats.convertedLeads / stats.leads) * 100)}%` : '0%',
-                color: '#8B5CF6',
+                color: '#4A38F2',
               },
-              { label: 'Paid Invoices', value: `${stats.paidInvoices}/${stats.invoices}`, color: '#34D399' },
+              { label: 'Paid Invoices', value: `${stats.paidInvoices}/${stats.invoices}`, color: '#1F7A45' },
               {
                 label: 'Overdue',
                 value: stats.overdueInvoices,
-                color: stats.overdueInvoices > 0 ? '#EF4444' : '#34D399',
+                color: stats.overdueInvoices > 0 ? '#C0452E' : '#1F7A45',
               },
-              { label: 'Team Size', value: stats.employees, color: '#FBBF24' },
+              { label: 'Team Size', value: stats.employees, color: '#B26A00' },
             ].map(s => (
               <div key={s.label} className="text-center">
-                <p className="text-2xl font-black" style={{ fontFamily: 'Outfit', color: s.color }}>
+                <p className="serif text-[36px] leading-none" style={{ color: s.color }}>
                   {s.value}
                 </p>
                 <p className="text-xs text-gray-500 mt-1">{s.label}</p>
@@ -446,11 +443,10 @@ export default function Dashboard() {
 
         {/* Plan Progress */}
         {plan !== 'Complete' && !isAdmin && (
-          <div className="bg-white dark:bg-[#1a2740] rounded-2xl p-5"
-            style={{ border: '2px solid #E2E8F0', boxShadow: '4px 4px 0px #E2E8F0' }}>
+          <div className="bcard p-5">
             <div className="flex items-center gap-2 mb-3">
-              <Star size={18} style={{ color: '#FBBF24' }} />
-              <h3 className="font-bold text-gray-900 dark:text-white text-sm" style={{ fontFamily: 'Outfit' }}>
+              <Star size={18} style={{ color: '#B26A00' }} />
+              <h3 className="serif text-[22px] text-gray-900 dark:text-white">
                 Upgrade Your Plan
               </h3>
             </div>
@@ -459,20 +455,20 @@ export default function Dashboard() {
                 <div key={p} className="flex items-center gap-1">
                   <div className={`px-2 py-1 rounded-full text-xs font-bold ${
                     i <= planIndex
-                      ? 'bg-violet-600 text-white'
+                      ? 'bg-[#14120F] text-white'
                       : 'bg-gray-100 dark:bg-white/10 text-gray-400'
                   }`}>
                     {p}
                   </div>
                   {i < planOrder.length - 1 && (
-                    <div className={`w-3 h-0.5 ${i < planIndex ? 'bg-violet-600' : 'bg-gray-200'}`} />
+                    <div className={`w-3 h-0.5 ${i < planIndex ? 'bg-[#14120F]' : 'bg-gray-200'}`} />
                   )}
                 </div>
               ))}
             </div>
             <p className="text-xs text-gray-400">
               Upgrade to{' '}
-              <strong style={{ color: '#8B5CF6' }}>{planOrder[planIndex + 1] || 'Complete'}</strong>
+              <strong style={{ color: '#4A38F2' }}>{planOrder[planIndex + 1] || 'Complete'}</strong>
               {' '}to unlock AI assistant and more modules
             </p>
           </div>
@@ -480,16 +476,16 @@ export default function Dashboard() {
 
         {/* Quick Actions */}
         <div>
-          <h3 className="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-3">
+          <h3 className="lab mb-3">
             Quick Actions
           </h3>
           <div className="grid grid-cols-3 md:grid-cols-6 gap-3">
             {quickActions.map(a => (
               <a key={a.label} href={a.path}
-                className="block p-3 rounded-2xl text-center hover:shadow-md transition-all hover:-translate-y-0.5"
-                style={{ background: a.bg, border: `2px solid ${a.color}` }}>
+                className="block p-3 rounded-2xl text-center transition-transform hover:-translate-y-1"
+                style={{ background: a.bg, border: '1px solid #E6DECD' }}>
                 <span className="text-xl block mb-1">{a.emoji}</span>
-                <span className="text-xs font-bold" style={{ color: a.color, fontFamily: 'Outfit' }}>
+                <span className="text-xs font-semibold" style={{ color: a.color }}>
                   {a.label}
                 </span>
               </a>
